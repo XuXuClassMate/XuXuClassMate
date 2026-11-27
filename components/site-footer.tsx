@@ -71,6 +71,16 @@ const TAGLINE: Localized = {
   es: "Ingeniero QA · SDET · Pruebas con IA",
 };
 
+/** 版权行右侧短句，与 Data / Demo / Watch 页脚一致 */
+const PROTECT: Localized = {
+  en: "Protected by Cloudflare",
+  zh: "由 Cloudflare 提供保护",
+  ar: "محمي بواسطة Cloudflare",
+  fr: "Protégé par Cloudflare",
+  ru: "Защищено Cloudflare",
+  es: "Protegido por Cloudflare",
+};
+
 export function SiteFooter() {
   return (
     <footer className="bg-[var(--color-surface)] text-[13px] text-muted">
@@ -100,6 +110,16 @@ export function SiteFooter() {
             <span>
               © 2026 XuXuClassMate. <T {...TAGLINE} />
             </span>
+          </p>
+          <p className="text-[12px]">
+            <a
+              href="https://www.cloudflare.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-ink"
+            >
+              <T {...PROTECT} />
+            </a>
           </p>
         </div>
       </div>
