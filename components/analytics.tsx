@@ -17,6 +17,12 @@ function isMuted(): boolean {
     const u = new URL(window.location.href);
     if (u.searchParams.get("me") === "1") localStorage.setItem("xxcm_notrack", "1");
     if (u.searchParams.get("me") === "0") localStorage.removeItem("xxcm_notrack");
+    // 开关写入 localStorage 后立刻从地址栏去掉 me，避免测试参数一直挂在域名 URL 上
+    if (u.searchParams.has("me")) {
+      u.searchParams.delete("me");
+      const qs = u.searchParams.toString();
+      history.replaceState(null, "", `${u.pathname}${qs ? `?${qs}` : ""}${u.hash}`);
+    }
     return localStorage.getItem("xxcm_notrack") === "1";
   } catch {
     return false;
