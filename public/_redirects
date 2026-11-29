@@ -1,0 +1,67 @@
+# Google 仍在抓旧 Astro 站的语言前缀 URL（/en/now、/en/learn、/es/open-source 等）。
+# 点进 sitelink 会落到 Next 的 404 空壳。这里 301 到现站无前缀路由。
+# Cloudflare Pages 按文件顺序、首次匹配生效；已下线的 slug 必须一跳落到活页。
+
+# —— Google 已展示的 sitelink（一跳，避免先落到 /now 再 404）——
+/en/now                            /                    301
+/zh/now                            /                    301
+/en/learn                          /ai-workflow         301
+/zh/learn                          /ai-workflow         301
+/en/about                          /about               301
+/zh/about                          /about               301
+/es/open-source                    /open-source         301
+/zh/open-source                    /open-source         301
+/en/open-source                    /open-source         301
+
+# —— 语言根 ——
+/en    /  301
+/zh    /  301
+/es    /  301
+/hi    /  301
+/ar    /  301
+/pt    /  301
+/fr    /  301
+/ru    /  301
+/ja    /  301
+/de    /  301
+/en/   /  301
+/zh/   /  301
+/es/   /  301
+/hi/   /  301
+/ar/   /  301
+/pt/   /  301
+/fr/   /  301
+/ru/   /  301
+/ja/   /  301
+/de/   /  301
+
+# —— 已下线的无前缀 slug（locale splat 之后的第二跳，或书签直达）——
+/now                               /                    301
+/learn                             /ai-workflow         301
+/work                              /products            301
+/work/globalpulse                  https://pulse.xuxuclassmate.com/  301
+/work/*                            /products/:splat     301
+/blog                              /notes               301
+/blog/*                            /notes               301
+/ai-testing                        /ai-workflow         301
+/demo/ai-testcase-generator        /products/testcase-generator  301
+/design-lab                        /                    301
+/infrastructure                    /                    301
+/innonestx                         /open-source         301
+/playground                        /                    301
+/playwright                        /notes/playwright-at-scale  301
+/playwright.html                   /notes/playwright-at-scale  301
+/learning.html                     /notes               301
+/learning                          /notes               301
+
+# —— 剥掉其余 /:locale/... ，落到现站同名路径（/en/products → /products）——
+/en/*  /:splat  301
+/zh/*  /:splat  301
+/es/*  /:splat  301
+/hi/*  /:splat  301
+/ar/*  /:splat  301
+/pt/*  /:splat  301
+/fr/*  /:splat  301
+/ru/*  /:splat  301
+/ja/*  /:splat  301
+/de/*  /:splat  301
