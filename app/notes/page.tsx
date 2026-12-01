@@ -4,12 +4,14 @@ import { NOTES } from "@/lib/notes";
 import { Reveal } from "@/components/reveal";
 import { Aurora } from "@/components/aurora";
 import { T, LocalDate } from "@/components/i18n";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Engineering Notes — XuXuClassMate",
   description:
     "Field notes on performance budgets, Playwright flake, disposable test databases, permissions, and AI in QA — written from real work.",
-};
+  path: "/notes",
+});
 
 export default function NotesPage() {
   return (

@@ -22,12 +22,14 @@ import {
   EXAMPLE_INTRO,
   EXAMPLE_STEPS,
 } from "@/lib/ai-workflow-content";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "AI collaboration workflow — XuXuClassMate",
   description:
     "A one-person test team run with AI: a lead dispatches to role-split assistants (test execution, defects, notifications, code, docs) across a 23-skill library, tied together by handoff rules, memory, and safety redlines. The skills are plain Markdown and run on any agent runtime — OpenClaw, Cursor, ChatGPT, Claude, GrokBot.",
-};
+  path: "/ai-workflow",
+});
 
 export default function AiWorkflowPage() {
   return (

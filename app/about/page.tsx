@@ -7,12 +7,14 @@ import { T, type Localized } from "@/components/i18n";
 import { Icon } from "@/components/icons";
 import { HUES } from "@/lib/hues";
 import { CAPABILITIES, AI_ROLES, AI_HUMAN_NOTE, OUTPUTS } from "@/lib/about-content";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "About — XuXuClassMate",
   description:
     "QA Engineer and SDET focused on test automation, AI testing, and shipping quality tools that run in production.",
-};
+  path: "/about",
+});
 
 const CONTACT_CHANNELS: {
   name: Localized;

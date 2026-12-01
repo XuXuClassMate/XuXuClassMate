@@ -6,12 +6,14 @@ import { LiveStat } from "@/components/live-stat";
 import { StatBars } from "@/components/stat-bars";
 import { PRODUCTS, GROUP_LABEL } from "@/lib/products";
 import { T } from "@/components/i18n";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Open Source — XuXuClassMate",
   description:
     "Open-source QA and developer-infrastructure projects: test-case generation, test-database images, Docker Hub tooling, and agent skills.",
-};
+  path: "/open-source",
+});
 
 const LINKS = [
   { label: "GitHub · InnoNestX", href: "https://github.com/InnoNestX" },

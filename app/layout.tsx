@@ -6,9 +6,7 @@ import { ThemeProvider } from "@/components/theme";
 import { I18nProvider, T } from "@/components/i18n";
 import { Analytics } from "@/components/analytics";
 import { ClientErrorBoundary } from "@/components/client-error-boundary";
-
-const DESCRIPTION =
-  "Turn requirements into structured, reviewable test cases, and run them on pullable test databases. QA Engineer · SDET · AI testing.";
+import { PERSON_ID, SHARE_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo";
 
 // Sets the theme class before first paint so there is no light-mode flash.
 const NO_FLASH = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();`;
@@ -19,21 +17,24 @@ const JSON_LD = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://www.xuxuclassmate.com/#website",
-      url: "https://www.xuxuclassmate.com",
-      name: "XuXuClassMate",
-      description: DESCRIPTION,
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      description: SITE_DESCRIPTION,
       inLanguage: ["en", "zh", "ar", "fr", "ru", "es"],
+      publisher: { "@id": PERSON_ID },
     },
     {
       "@type": "Person",
-      "@id": "https://www.xuxuclassmate.com/#person",
-      name: "XuXuClassMate",
+      "@id": PERSON_ID,
+      name: SITE_NAME,
       jobTitle: "QA Engineer · SDET",
-      url: "https://www.xuxuclassmate.com",
+      url: SITE_URL,
       sameAs: [
         "https://github.com/XuXuClassMate",
+        "https://github.com/InnoNestX",
         "https://hub.docker.com/u/xuxuclassmate",
+        "https://clawhub.ai/xuxuclassmate",
       ],
     },
   ],
@@ -47,20 +48,25 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+// Site-wide fallback (the 404 page, anything without its own). Each page sets its
+// own title, canonical and link preview through pageMeta() in lib/seo.ts; a
+// canonical here would be inherited by every page and point them all at "/".
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.xuxuclassmate.com"),
-  title: "XuXuClassMate — AI testing tools for QA teams",
-  description: DESCRIPTION,
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   openGraph: {
-    title: "XuXuClassMate — AI testing tools for QA teams",
-    description: DESCRIPTION,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     type: "website",
-    siteName: "XuXuClassMate",
+    siteName: SITE_NAME,
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "XuXuClassMate — AI testing tools for QA teams",
-    description: DESCRIPTION,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [SHARE_IMAGE],
   },
 };
 

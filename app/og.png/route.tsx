@@ -1,13 +1,17 @@
 import { ImageResponse } from "next/og";
 
-// Generate at build time (required for output: "export").
+// The share image, built once at `next build` (required for output: "export").
+//
+// It lives at a path with a file extension on purpose. The `opengraph-image`
+// file convention exports a file with no extension, and a static host serves
+// that as application/octet-stream, which link-preview crawlers that check the
+// content type refuse. `/og.png` is served as image/png everywhere.
+// lib/seo.ts points every page's og:image and twitter:image here.
 export const dynamic = "force-static";
 
-export const alt = "XuXuClassMate — AI testing tools for QA teams";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+const SIZE = { width: 1200, height: 630 };
 
-export default async function OpengraphImage() {
+export async function GET() {
   return new ImageResponse(
     (
       <div
@@ -45,6 +49,6 @@ export default async function OpengraphImage() {
         </div>
       </div>
     ),
-    { ...size },
+    { ...SIZE },
   );
 }

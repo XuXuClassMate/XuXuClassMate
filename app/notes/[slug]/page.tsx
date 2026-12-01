@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { NOTES, getNote } from "@/lib/notes";
 import { Reveal } from "@/components/reveal";
 import { T, LocalDate } from "@/components/i18n";
+import { breadcrumbLd, pageMeta, PERSON_ID, SHARE_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 export function generateStaticParams() {
   return NOTES.map((n) => ({ slug: n.slug }));
@@ -17,7 +18,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const n = getNote(slug);
   if (!n) return { title: "Note — XuXuClassMate" };
-  return { title: `${n.title.en} — XuXuClassMate`, description: n.excerpt.en };
+  return pageMeta({
+    title: `${n.title.en} — XuXuClassMate`,
+    description: n.excerpt.en,
+    path: `/notes/${n.slug}`,
+    publishedTime: `${n.date}T00:00:00Z`,
+  });
 }
 
 export default async function NotePage({
@@ -29,8 +35,37 @@ export default async function NotePage({
   const n = getNote(slug);
   if (!n) notFound();
 
+  const url = `${SITE_URL}/notes/${n.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: n.title.en,
+        description: n.excerpt.en,
+        datePublished: n.date,
+        dateModified: n.date,
+        articleSection: n.category.en,
+        inLanguage: "en",
+        url,
+        mainEntityOfPage: url,
+        image: `${SITE_URL}${SHARE_IMAGE.url}`,
+        author: { "@type": "Person", "@id": PERSON_ID, name: SITE_NAME, url: SITE_URL },
+        publisher: { "@id": PERSON_ID },
+      },
+      breadcrumbLd([
+        { name: "Engineering notes", path: "/notes" },
+        { name: n.title.en, path: `/notes/${n.slug}` },
+      ]),
+    ],
+  };
+
   return (
     <article className="pt-[calc(var(--nav-h)+72px)]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="container-ap">
         <div className="mx-auto max-w-[720px]">
           <Reveal>

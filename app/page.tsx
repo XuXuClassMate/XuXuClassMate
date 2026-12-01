@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { Hero } from "@/components/hero";
 import { ProductPin } from "@/components/product-pin";
 import { LiveStats } from "@/components/live-stats";
@@ -9,6 +10,9 @@ import { T, type Localized } from "@/components/i18n";
 import { Icon, type IconName } from "@/components/icons";
 import { Aurora } from "@/components/aurora";
 import { AI_ROLES, AI_HUMAN_NOTE } from "@/lib/about-content";
+import { pageMeta, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
+
+export const metadata: Metadata = pageMeta({ title: SITE_TITLE, description: SITE_DESCRIPTION, path: "/" });
 
 const FAMILIES: {
   icon: IconName;

@@ -8,6 +8,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { FeatureVisual } from "@/components/feature-visual";
 import { LiveStat } from "@/components/live-stat";
 import { T, type Localized } from "@/components/i18n";
+import { breadcrumbLd, pageMeta, PERSON_ID, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 type StatCfg = {
   kind: "docker-pulls" | "api-calls" | "claw-skill";
@@ -47,7 +48,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = getProduct(slug);
   if (!p) return { title: "Product — XuXuClassMate" };
-  return { title: `${p.name.en} — XuXuClassMate`, description: p.summary.en };
+  return pageMeta({
+    title: `${p.name.en} — XuXuClassMate`,
+    description: p.summary.en,
+    path: `/products/${p.slug}`,
+  });
 }
 
 export default async function ProductPage({
@@ -65,14 +70,23 @@ export default async function ProductPage({
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: p.name.en,
-    description: p.summary.en,
-    applicationCategory: "DeveloperApplication",
-    operatingSystem: "Cross-platform",
-    url: `https://www.xuxuclassmate.com/products/${p.slug}`,
-    author: { "@type": "Person", name: "XuXuClassMate" },
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        name: p.name.en,
+        description: p.summary.en,
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "Cross-platform",
+        url: `${SITE_URL}/products/${p.slug}`,
+        // The same author node the layout declares, so the product is tied to one entity.
+        author: { "@type": "Person", "@id": PERSON_ID, name: SITE_NAME },
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      },
+      breadcrumbLd([
+        { name: "Products", path: "/products" },
+        { name: p.name.en, path: `/products/${p.slug}` },
+      ]),
+    ],
   };
 
   return (

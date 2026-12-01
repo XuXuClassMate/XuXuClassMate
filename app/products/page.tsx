@@ -5,6 +5,7 @@ import { Reveal } from "@/components/reveal";
 import { Aurora } from "@/components/aurora";
 import { T } from "@/components/i18n";
 import { Icon, type IconName } from "@/components/icons";
+import { pageMeta } from "@/lib/seo";
 
 const GROUP_ICON: Record<ProductGroup, IconName> = {
   "Quality Engineering": "quality",
@@ -18,11 +19,12 @@ const GROUP_COLOR: Record<ProductGroup, string> = {
   "AI / Agent": "var(--c-purple)",
 };
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Products — XuXuClassMate",
   description:
-    "AI testing tools and developer infrastructure, built to install and run: the test-case generator, test-database images, and more.",
-};
+    "AI testing tools and developer infrastructure, built to install and run: the test-case generator, a live QA portal, test-database images, and more.",
+  path: "/products",
+});
 
 export default function ProductsPage() {
   return (
