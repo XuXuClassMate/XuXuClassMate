@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { subscribeMediaQuery } from "@/lib/media-query";
 import { useTx, type Localized } from "@/components/i18n";
 import { ThemeToggle, LangMenu } from "@/components/site-controls";
 
@@ -41,6 +42,26 @@ export function SiteNav() {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  // While the menu is open, Escape closes it, and so does growing past the
+  // mobile breakpoint (a rotated tablet, a resized window). Without the second
+  // one the panel disappears through CSS while the page behind stays scroll-locked.
+  useEffect(() => {
+    if (!open) return;
+    const close = () => setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const unsubscribe = subscribeMediaQuery(desktop, () => {
+      if (desktop.matches) close();
+    });
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      unsubscribe();
     };
   }, [open]);
 

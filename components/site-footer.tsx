@@ -13,6 +13,10 @@ const COLS: {
         href: "/products/testcase-generator",
       },
       {
+        label: { en: "Lyra Quality Portal", zh: "Lyra 质量门户", ar: "بوابة الجودة Lyra", fr: "Portail qualité Lyra", ru: "Портал качества Lyra", es: "Portal de calidad Lyra" },
+        href: "/products/lyra-portal",
+      },
+      {
         label: { en: "Test DB Docker Suite", zh: "测试数据库 Docker 套件", ar: "حزمة Docker لقواعد بيانات الاختبار", fr: "Suite Docker de bases de test", ru: "Docker-набор тестовых БД", es: "Suite Docker de bases de prueba" },
         href: "/products/docker-suite",
       },

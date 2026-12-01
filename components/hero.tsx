@@ -61,7 +61,7 @@ function HeroLiveStat() {
 
   return (
     <Link
-      href="/#overview"
+      href="/#stats"
       title={title}
       className="group inline-flex min-w-0 max-w-full items-center gap-2 rounded-full border border-[var(--color-line)] bg-[var(--color-surface)] px-3.5 py-2 text-[14px] transition-colors hover:border-[color-mix(in_srgb,var(--color-accent)_45%,transparent)] sm:gap-2.5 sm:px-4"
     >
@@ -192,6 +192,13 @@ function ToolboxWindow() {
       href: "/products/testcase-generator",
     },
     {
+      name: "lyra-portal",
+      kind: { en: "A QA report portal with real scheduled runs", zh: "带真实定时跑测的 QA 报告门户", ar: "بوابة تقارير جودة بتشغيلات مجدولة حقيقية", fr: "Portail de rapports QA avec de vrais runs planifiés", ru: "Портал QA-отчётов с реальными прогонами по расписанию", es: "Portal de informes QA con ejecuciones reales programadas" },
+      tag: "Playwright",
+      accent: "#6fd39a",
+      href: "/products/lyra-portal",
+    },
+    {
       name: "test-db-suite",
       kind: { en: "Pullable, seeded test databases", zh: "可拉取、带种子数据的测试库", ar: "قواعد بيانات اختبار قابلة للسحب ومُهيّأة", fr: "Bases de test récupérables et amorcées", ru: "Загружаемые тестовые БД с данными", es: "Bases de prueba descargables con datos" },
       tag: "Docker",
@@ -261,15 +268,17 @@ function ToolboxWindow() {
               {t.name.slice(0, 2)}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate font-mono text-[13px]" style={{ color: t.accent }}>{t.name}</p>
+              {/* 手机上不截断产品名(窄屏放不下时在连字符处换行),≥sm 才单行省略。 */}
+              <p className="font-mono text-[13px] sm:truncate" style={{ color: t.accent }}>{t.name}</p>
               <p className="mt-0.5 text-[14px] text-[#f5f5f7]">{tx(t.kind)}</p>
             </div>
             <span className="shrink-0 rounded-full border border-white/10 px-2.5 py-0.5 font-mono text-[11px] text-[#a1a1a6] transition-colors duration-300 group-hover:border-[color-mix(in_srgb,var(--acc)_45%,transparent)] group-hover:text-[#f5f5f7]">
               {t.tag}
             </span>
+            {/* 悬停才出现的箭头:触屏上永远看不到,却会挤占产品名的宽度,窄屏直接不渲染。 */}
             <span
               aria-hidden="true"
-              className="-ml-1 shrink-0 translate-x-[-6px] font-mono text-[15px] opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+              className="-ml-1 hidden shrink-0 translate-x-[-6px] font-mono text-[15px] opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 sm:block"
               style={{ color: t.accent }}
             >
               →

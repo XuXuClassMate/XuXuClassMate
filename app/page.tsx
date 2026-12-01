@@ -24,15 +24,15 @@ const FAMILIES: {
   {
     icon: "quality",
     color: "var(--c-blue)",
-    href: "/products/testcase-generator",
+    href: "/products",
     title: { en: "Quality Engineering", zh: "质量工程", ar: "هندسة الجودة", fr: "Ingénierie qualité", ru: "Инженерия качества", es: "Ingeniería de calidad" },
     desc: {
-      en: "AI test-case generation with a scored human review before anything ships.",
-      zh: "AI 生成测试用例,交付前经过量化的人工评审。",
-      ar: "توليد حالات اختبار بالذكاء الاصطناعي مع مراجعة بشرية مُقيَّمة قبل أي تسليم.",
-      fr: "Génération de cas de test par IA avec une revue humaine notée avant toute livraison.",
-      ru: "ИИ-генерация тест-кейсов с оценочной проверкой человеком до любой поставки.",
-      es: "Generación de casos de prueba con IA y una revisión humana puntuada antes de entregar.",
+      en: "AI test-case generation with a scored human review, and a QA report portal with real scheduled runs.",
+      zh: "AI 生成测试用例并经量化的人工评审,外加一个带真实定时跑测的 QA 报告门户。",
+      ar: "توليد حالات اختبار بالذكاء الاصطناعي مع مراجعة بشرية مُقيَّمة، وبوابة تقارير جودة بتشغيلات مجدولة حقيقية.",
+      fr: "Génération de cas de test par IA avec revue humaine notée, et un portail de rapports QA avec de vrais runs planifiés.",
+      ru: "ИИ-генерация тест-кейсов с оценочной проверкой человеком и портал QA-отчётов с реальными прогонами по расписанию.",
+      es: "Generación de casos de prueba con IA y revisión humana puntuada, más un portal de informes QA con ejecuciones reales programadas.",
     },
   },
   {

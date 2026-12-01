@@ -344,7 +344,8 @@ export function LiveStats() {
   ];
 
   return (
-    <section className="bg-[var(--color-surface)]">
+    // #stats: the hero's live number links down here.
+    <section id="stats" className="bg-[var(--color-surface)]">
       <div ref={ref} className="container-ap py-28">
         <span className="inline-flex items-center gap-2 rounded-full border border-[var(--color-line)] bg-[var(--color-bg)] px-3 py-1 text-[13px] font-medium text-ink">
           <span className="relative flex h-1.5 w-1.5" aria-hidden="true">

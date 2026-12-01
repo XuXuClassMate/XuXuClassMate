@@ -109,10 +109,13 @@ export default async function ProductPage({
             <p className="lead mx-auto mt-5 max-w-[42ch]">
               <T {...p.tagline} />
             </p>
+            {/* The label promises this product's own action ("Try the generator",
+                "Open the live portal"), so it goes where the button at the foot of
+                the page goes, not to the home page. */}
             <div className="mt-7 flex justify-center">
-              <Link href="/#try" className="link-ap">
+              <a href={p.cta.href} target="_blank" rel="noopener noreferrer" className="link-ap">
                 <T {...p.cta.label} />
-              </Link>
+              </a>
             </div>
             {PRODUCT_STAT[p.slug] && (
               <div className="mt-8 flex justify-center">
