@@ -3,16 +3,20 @@
 /* First-party analytics beacon -> open.xuxuclassmate.com /api/track.
    The owner silences their own browser by visiting any page with ?me=1
    (clear with ?me=0). Nothing identifying is sent — only path, language,
-   device class, theme, referrer host and dwell time. */
+   device class, theme, referrer host and dwell time.
+   Only the real site reports: local dev, preview builds and pages.dev copies
+   never count as visits. */
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { useLang } from "@/components/i18n";
+import { detectLang } from "@/components/i18n";
 
 const GW = "https://open.xuxuclassmate.com";
 const SITE = "www";
+const PRODUCTION_HOST = /(^|\.)xuxuclassmate\.com$/;
 
 function isMuted(): boolean {
+  if (!PRODUCTION_HOST.test(window.location.hostname)) return true;
   try {
     const u = new URL(window.location.href);
     if (u.searchParams.get("me") === "1") localStorage.setItem("xxcm_notrack", "1");
@@ -36,9 +40,6 @@ function deviceClass(): string {
 
 export function Analytics() {
   const pathname = usePathname();
-  const { lang } = useLang();
-  const langRef = useRef(lang);
-  langRef.current = lang;
   const enter = useRef(0);
   const current = useRef("");
 
@@ -50,7 +51,11 @@ export function Analytics() {
       event: "view",
       site: SITE,
       path: pathname,
-      lang: langRef.current,
+      // Asked for at send time. The language held in context is still the "en"
+      // default when this effect first runs (a child's effects run before the
+      // provider's, which is where the real language is resolved), so every
+      // visitor's first view used to be reported as English.
+      lang: detectLang(),
       ref: document.referrer || "",
       device: deviceClass(),
       theme,

@@ -51,7 +51,13 @@ function isLang(v: string | null): v is Lang {
   return !!v && (LANGS as string[]).includes(v);
 }
 
-function detectLang(): Lang {
+/**
+ * The language this visitor gets: their saved choice, else the browser's, else
+ * English. Exported for code that needs the real language before the provider
+ * has resolved it (analytics reports the first page view from an effect that
+ * runs ahead of the provider's).
+ */
+export function detectLang(): Lang {
   if (typeof window === "undefined") return "en";
   try {
     const saved = localStorage.getItem("lang");
