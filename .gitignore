@@ -25,6 +25,11 @@
 .DS_Store
 *.pem
 
+# local tool output (old Astro cache, IDE settings, Playwright MCP captures)
+/.astro/
+/.idea/
+/.playwright-mcp/
+
 # debug
 npm-debug.log*
 yarn-debug.log*

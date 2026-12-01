@@ -71,7 +71,12 @@ const FALLBACK: Stats = {
 function useCountUp(target: number, reduce: boolean) {
   const [n, setN] = useState(target); // SSR / first paint = fallback (never a bare 0)
   const targetRef = useRef(target);
-  targetRef.current = target;
+  // Refreshed from a layout effect declared ahead of the sweep (refs are not
+  // written during render), so every frame and the late-update effect below
+  // still read the newest target.
+  useIsoLayoutEffect(() => {
+    targetRef.current = target;
+  }, [target]);
   const done = useRef(false);
 
   useIsoLayoutEffect(() => {
@@ -107,7 +112,6 @@ function useCountUp(target: number, reduce: boolean) {
       clearTimeout(safety);
       document.removeEventListener("visibilitychange", onHide);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // keep in sync with a late/updated value once the sweep has finished (no re-run)

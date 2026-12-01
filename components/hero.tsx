@@ -33,7 +33,9 @@ function HeroLiveStat() {
   }, []);
 
   useEffect(() => {
-    if (reduce) { setShown(pulls); fromRef.current = pulls; return; }
+    // Reduced motion: nothing to animate. The value is taken straight from
+    // `pulls` at render (see `display`), so there is no state to push here.
+    if (reduce) { fromRef.current = pulls; return; }
     const from = fromRef.current;
     let raf = 0;
     const start = performance.now();
@@ -48,6 +50,7 @@ function HeroLiveStat() {
     return () => cancelAnimationFrame(raf);
   }, [pulls, reduce]);
 
+  const display = reduce ? pulls : shown;
   const exact = formatCount(pulls, lang);
   // 胶囊宽度锁在文案截断上:数字用万/K 缩写,标签超出省略,精确值放 title。
   const title = `${exact} · ${tx({
@@ -70,7 +73,7 @@ function HeroLiveStat() {
         <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#34c759]" />
       </span>
       <span className="shrink-0 font-mono font-semibold tabular-nums text-ink" dir="ltr">
-        {formatCompactCount(shown, lang)}
+        {formatCompactCount(display, lang)}
       </span>
       <span className="min-w-0 truncate text-muted">
         {tx({

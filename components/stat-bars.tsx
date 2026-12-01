@@ -1,8 +1,5 @@
 "use client";
 
-/* Bar widths animate from a live fetch (external source) by design. */
-/* eslint-disable react-hooks/set-state-in-effect */
-
 import { useEffect, useRef, useState } from "react";
 
 const GW = "https://docker-hub-pull-counter.vercel.app";

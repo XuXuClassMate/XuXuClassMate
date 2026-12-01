@@ -1,8 +1,5 @@
 "use client";
 
-/* Reveal syncs from IntersectionObserver / reduced-motion (external sources). */
-/* eslint-disable react-hooks/set-state-in-effect */
-
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
