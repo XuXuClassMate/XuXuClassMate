@@ -39,7 +39,11 @@
 /now                               /                    301
 /learn                             /ai-workflow         301
 /work                              /products            301
-/work/globalpulse                  https://pulse.xuxuclassmate.com/  301
+# 控制台对爬虫 403；公开介绍页在 /products/globalpulse
+/work/globalpulse                  /products/globalpulse  301
+# 旧 Astro 案例页，现站没有同名产品；必须写在 /work/* 之前，否则会落到 /products/trading-assistant 404
+/work/trading-assistant            /products            301
+/products/trading-assistant        /products            301
 /work/*                            /products/:splat     301
 /blog                              /notes               301
 /blog/*                            /notes               301
@@ -53,6 +57,12 @@
 /playwright.html                   /notes/playwright-at-scale  301
 /learning.html                     /notes               301
 /learning                          /notes               301
+/life                              /                    301
+/life.html                         /                    301
+/index2.html                       /                    301
+# 旧站残留的搜索路径（百度风格 /s?wd=），不是现站功能
+/s                                 /                    301
+# /api/* 的 410 由 functions/api/[[path]].ts 返回（_redirects 不支持 410）
 
 # —— 剥掉其余 /:locale/... ，落到现站同名路径（/en/products → /products）——
 /en/*  /:splat  301

@@ -1,0 +1,3 @@
+# 假 API 路径不应进索引；与 _redirects 的 /api/* 410 一起生效
+/api/*
+  X-Robots-Tag: noindex, nofollow
