@@ -196,7 +196,7 @@ function ToolboxWindow() {
     },
     {
       name: "lyra-portal",
-      kind: { en: "A QA report portal with real scheduled runs", zh: "带真实定时跑测的 QA 报告门户", ar: "بوابة تقارير جودة بتشغيلات مجدولة حقيقية", fr: "Portail de rapports QA avec de vrais runs planifiés", ru: "Портал QA-отчётов с реальными прогонами по расписанию", es: "Portal de informes QA con ejecuciones reales programadas" },
+      kind: { en: "Demo QA report portal with real Playwright reports", zh: "QA 报告门户演示,内含真实 Playwright 报告", ar: "عرض بوابة تقارير جودة بتقارير Playwright حقيقية", fr: "Démo de portail QA avec de vrais rapports Playwright", ru: "Демо портала QA с реальными отчётами Playwright", es: "Demo de portal QA con informes reales de Playwright" },
       tag: "Playwright",
       accent: "#6fd39a",
       href: "/products/lyra-portal",

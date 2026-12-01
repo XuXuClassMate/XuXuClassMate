@@ -783,33 +783,34 @@ export const PRODUCTS: Product[] = [
       ru: "Портал QA-отчётов, который действительно можно открыть.",
       es: "Un portal de informes de QA que de verdad puedes abrir.",
     },
-    // Keep this honest: only the inspection, i18n and API suites are real runs
-    // (published by Lookout); the other dashboards are seeded sample data.
+    // Keep this honest. The portal is a demo: its inspection, i18n and API
+    // reports are real Lookout output, but it replays them on a schedule, and the
+    // other dashboards are seeded sample data. Claim real reports, never a cadence.
     summary: {
-      en: "A public demo of a QA report portal. Real Playwright runs — inspection, i18n audit and API checks — are published to it on a schedule, on top of sample data for a shop and wallet.",
-      zh: "一个公开的 QA 报告门户演示。真实的 Playwright 跑测——巡检、i18n 审计与 API 检查——按计划发布到门户,其余页面以一套店铺与钱包的示例数据填充。",
-      ar: "عرض عام لبوابة تقارير جودة. تُنشَر إليها وفق جدول تشغيلات Playwright حقيقية — الفحص وتدقيق التعريب وفحوص الواجهات — فوق بيانات نموذجية لمتجر ومحفظة.",
-      fr: "Une démo publique d'un portail de rapports QA. De vrais runs Playwright — inspection, audit i18n et contrôles d'API — y sont publiés selon un calendrier, sur fond de données d'exemple pour une boutique et un portefeuille.",
-      ru: "Публичное демо портала QA-отчётов. Реальные прогоны Playwright — инспекция, аудит i18n и проверки API — публикуются в него по расписанию поверх демонстрационных данных магазина и кошелька.",
-      es: "Una demo pública de un portal de informes de QA. Ejecuciones reales de Playwright — inspección, auditoría i18n y comprobaciones de API — se publican en él según un horario, sobre datos de ejemplo de una tienda y un monedero.",
+      en: "A public demo of a QA report portal. Sign in with one click and open inspection, i18n and API reports produced by real Playwright runs, alongside sample data for a shop and wallet.",
+      zh: "一个公开的 QA 报告门户演示。一键登录,即可查看由真实 Playwright 跑测产出的巡检、i18n 审计与 API 报告,其余页面以一套店铺与钱包的示例数据填充。",
+      ar: "عرض عام لبوابة تقارير جودة. سجّل الدخول بنقرة واحدة وافتح تقارير الفحص وتدقيق التعريب والواجهات الناتجة عن تشغيلات Playwright حقيقية، إلى جانب بيانات نموذجية لمتجر ومحفظة.",
+      fr: "Une démo publique d'un portail de rapports QA. Connectez-vous en un clic et ouvrez les rapports d'inspection, d'audit i18n et d'API issus de vrais runs Playwright, à côté de données d'exemple pour une boutique et un portefeuille.",
+      ru: "Публичное демо портала QA-отчётов. Войдите в один клик и откройте отчёты инспекции, аудита i18n и API, полученные реальными прогонами Playwright, рядом с демонстрационными данными магазина и кошелька.",
+      es: "Una demo pública de un portal de informes de QA. Entra con un clic y abre los informes de inspección, auditoría i18n y API generados por ejecuciones reales de Playwright, junto a datos de ejemplo de una tienda y un monedero.",
     },
     features: [
       {
         title: {
-          en: "Real runs, on a schedule",
-          zh: "真实跑测,按计划进行",
-          ar: "تشغيلات حقيقية، وفق جدول",
-          fr: "De vrais runs, planifiés",
-          ru: "Реальные прогоны по расписанию",
-          es: "Ejecuciones reales, programadas",
+          en: "Real Playwright reports",
+          zh: "真实的 Playwright 报告",
+          ar: "تقارير Playwright حقيقية",
+          fr: "De vrais rapports Playwright",
+          ru: "Реальные отчёты Playwright",
+          es: "Informes reales de Playwright",
         },
         body: {
-          en: "Lookout, the open-source pipeline behind the portal, inspects every page, the sign-in flow and API health, then publishes the result. A red run gets a taxonomy, not a retry until it turns green.",
-          zh: "门户背后的开源流水线 Lookout 会巡检每个页面、登录流程与 API 健康,然后发布结果。失败的跑测会被归因分类,而不是一路重试到变绿。",
-          ar: "يفحص Lookout، خط المعالجة مفتوح المصدر وراء البوابة، كل صفحة وتدفّق تسجيل الدخول وصحّة الواجهات ثم ينشر النتيجة. التشغيل الفاشل يُصنَّف، لا يُعاد حتى يتحوّل أخضر.",
-          fr: "Lookout, le pipeline open source derrière le portail, inspecte chaque page, le flux de connexion et la santé des API, puis publie le résultat. Un run rouge reçoit une taxonomie, pas une reprise jusqu'au vert.",
-          ru: "Lookout, открытый пайплайн за порталом, проверяет каждую страницу, вход и здоровье API, а затем публикует результат. Красный прогон получает таксономию, а не повтор до зелёного.",
-          es: "Lookout, el pipeline de código abierto detrás del portal, inspecciona cada página, el inicio de sesión y la salud de las API, y luego publica el resultado. Una ejecución roja recibe una taxonomía, no un reintento hasta ponerse verde.",
+          en: "The inspection, i18n and API reports come from Lookout, the open-source pipeline behind the portal: it inspects every page, the sign-in flow and API health. A red run gets a taxonomy, not a retry until it turns green.",
+          zh: "巡检、i18n 与 API 报告出自门户背后的开源流水线 Lookout:它会巡检每个页面、登录流程与 API 健康。失败的跑测会被归因分类,而不是一路重试到变绿。",
+          ar: "تقارير الفحص والتعريب والواجهات تأتي من Lookout، خط المعالجة مفتوح المصدر وراء البوابة: يفحص كل صفحة وتدفّق تسجيل الدخول وصحّة الواجهات. التشغيل الفاشل يُصنَّف، لا يُعاد حتى يتحوّل أخضر.",
+          fr: "Les rapports d'inspection, i18n et d'API viennent de Lookout, le pipeline open source derrière le portail : il inspecte chaque page, le flux de connexion et la santé des API. Un run rouge reçoit une taxonomie, pas une reprise jusqu'au vert.",
+          ru: "Отчёты инспекции, i18n и API созданы Lookout, открытым пайплайном за порталом: он проверяет каждую страницу, вход и здоровье API. Красный прогон получает таксономию, а не повтор до зелёного.",
+          es: "Los informes de inspección, i18n y API vienen de Lookout, el pipeline de código abierto detrás del portal: inspecciona cada página, el inicio de sesión y la salud de las API. Una ejecución roja recibe una taxonomía, no un reintento hasta ponerse verde.",
         },
       },
       {
@@ -884,7 +885,7 @@ export const PRODUCTS: Product[] = [
         value: { en: "Playwright", zh: "Playwright", ar: "Playwright", fr: "Playwright", ru: "Playwright", es: "Playwright" },
       },
       {
-        label: { en: "Real suites", zh: "真实套件", ar: "المجموعات الحقيقية", fr: "Suites réelles", ru: "Реальные наборы", es: "Suites reales" },
+        label: { en: "Lookout suites", zh: "Lookout 套件", ar: "مجموعات Lookout", fr: "Suites Lookout", ru: "Наборы Lookout", es: "Suites de Lookout" },
         value: {
           en: "Inspection · i18n · API",
           zh: "巡检 · i18n · API",
