@@ -245,9 +245,9 @@ export default function Home() {
               <Link href="/products" className={buttonVariants({ size: "lg" })}>
                 <T en="See the products" zh="查看产品" ar="شاهد المنتجات" fr="Voir les produits" ru="Смотреть продукты" es="Ver los productos" />
               </Link>
-              <Link href="/products/testcase-generator" className={buttonVariants({ size: "lg", variant: "secondary" })}>
-                <T en="Try the generator" zh="试用生成器" ar="جرّب المولّد" fr="Essayer le générateur" ru="Попробовать генератор" es="Probar el generador" />
-              </Link>
+              <a href="https://demo.xuxuclassmate.com" target="_blank" rel="noreferrer" className={buttonVariants({ size: "lg", variant: "secondary" })}>
+                <T en="Open the live demo" zh="打开在线 Demo" ar="افتح العرض المباشر" fr="Ouvrir la démo en direct" ru="Открыть живое демо" es="Abrir la demo en vivo" />
+              </a>
             </div>
           </Reveal>
         </div>
