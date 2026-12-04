@@ -21,12 +21,13 @@
 
 ### About
 
-- 🧪 Exploring **automation testing**, **test development**, and system quality
-- 🚀 Building **AI testing tools** — a test-case generator and pullable test-DB Docker images
-- 🐳 Built a **Docker Hub Analytics API** (REST + SVG stats card)
-- 🌐 Currently learning **Web3 testing** and **Kubernetes**
-- 📈 Focused on **business testing** and achieving personal OKRs
-- 🔎 You can find me as `xuxuclassmate` across platforms
+- 🧪 Exploring **automation testing**, **test development**, and **software quality engineering**
+- 🚀 Building **AI-powered testing tools** — intelligent test-case generation and pullable test-DB Docker images
+- 🤖 Exploring **AI-driven testing** — integrating AI more deeply into test design, execution, and quality analysis
+- 🧠 Working alongside **Claude** to push the boundaries of **open-source models** — exploring capability limits, constraint removal, and model enhancement
+- 🐳 Built a **Docker Hub Analytics API** (REST API + SVG stats card)
+- 📈 Focused on **business-driven testing**, engineering efficiency, and achieving personal OKRs
+- 🔎 Find me across platforms as **`xuxuclassmate`**
 
 <details>
 <summary>&nbsp;A little more about me</summary>
