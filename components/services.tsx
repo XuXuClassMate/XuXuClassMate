@@ -114,14 +114,7 @@ const TITLE: Localized = {
   ru: "Сервисы",
   es: "Servicios",
 };
-const LEAD: Localized = {
-  en: "These sites all run under this name.",
-  zh: "这些站点都在这个名字下面运行。",
-  ar: "كل هذه المواقع تعمل تحت هذا الاسم.",
-  fr: "Tous ces sites tournent sous ce nom.",
-  ru: "Все эти сайты работают под этим именем.",
-  es: "Todos estos sitios funcionan bajo este nombre.",
-};
+const LEAD: Localized = { en: "The servers and dashboards behind this site. Several are private and ask for a login.", zh: "支撑本站的服务器与后台。其中有几个是私有的，需要登录才能进入。", ar: "الخوادم ولوحات التحكم التي تقف خلف هذا الموقع. بعضها خاص ويطلب تسجيل الدخول.", fr: "Les serveurs et tableaux de bord derrière ce site. Plusieurs sont privés et demandent une connexion.", ru: "Серверы и панели, на которых держится этот сайт. Некоторые закрыты и требуют входа.", es: "Los servidores y paneles que hay detrás de este sitio. Varios son privados y piden iniciar sesión." };
 const OPEN: Localized = {
   en: "Open",
   zh: "打开",

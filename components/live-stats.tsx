@@ -3,64 +3,16 @@
 /* Count-up runs once on mount and retargets in-flight as the live fetch lands,
    so numbers sweep up a single time to their final value — never stuck at 0,
    never a second climb when the second request returns. */
-/* eslint-disable react-hooks/set-state-in-effect */
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
-import { useLang, useTx } from "@/components/i18n";
+import Link from "next/link";
+import { HTML_LANG, useLang, useTx } from "@/components/i18n";
+import { SCAN_SNAPSHOT, useLiveNumbers } from "@/components/use-live-numbers";
 import { formatCompactCount, formatCount } from "@/lib/format-number";
 import { Icon, type IconName } from "@/components/icons";
 
-const GW = "https://open.xuxuclassmate.com";
-// All stats (Docker + ClawHub + GitHub + page views + security) are aggregated and
-// cached in Redis by the gateway; the site just pulls the latest value.
-
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
-
-type Stats = {
-  pulls: number;
-  images: number;
-  apiCalls: number;
-  monthDelta: number;
-  clawDownloads: number;
-  clawSkills: number;
-  clawPlugins: number;
-  ghIssues: number;
-  ghPRs: number;
-  pageViews: number;
-  pvLast30d: number;
-  pvHistory: number[];
-  scans30d: number;
-  history: number[];
-};
-
-// Fallbacks sit CLOSE to the live values so static HTML (no-JS / SEO / iOS) shows
-// real-looking numbers, and the single count-up retargets to the fetched value
-// without any visible jump.
-const FALLBACK: Stats = {
-  pulls: 86600,
-  images: 14,
-  apiCalls: 6200,
-  monthDelta: 7460,
-  clawDownloads: 11000,
-  clawSkills: 11,
-  clawPlugins: 1,
-  ghIssues: 147,
-  ghPRs: 33,
-  pageViews: 686000,
-  pvLast30d: 238000,
-  pvHistory: [
-    1690, 4390, 1170, 3450, 4770, 6530, 4140, 7330, 11400, 9290, 7750, 7150,
-    3470, 6000, 4310, 6660, 6180, 5460, 8710, 19160, 8960, 7020, 7850, 6970,
-    6340, 5810, 9830, 14060, 28510, 14550,
-  ],
-  scans30d: 400960,
-  history: [
-    79009, 79352, 79482, 79567, 79647, 79871, 80016, 80343, 80499, 80679,
-    80812, 80926, 81148, 81474, 81637, 81895, 82080, 82293, 82570, 82848,
-    83104, 83332, 83661, 84109, 84390, 84569, 84846, 85135, 85636, 86471,
-  ],
-};
 
 // One count-up, on mount: 0 -> target with ease-out. `targetRef` is read every
 // frame, so when a fetch updates the target mid-sweep the animation glides to the
@@ -195,6 +147,18 @@ function Chip({ name, color = "var(--color-accent)" }: { name: IconName; color?:
   );
 }
 
+/** The arrow that says a card leads to its breakdown; the words show where there is room. */
+function Go({ label, compact }: { label: string; compact?: boolean }) {
+  return (
+    <span className="ms-auto flex items-center gap-1 text-[13px] font-medium text-[var(--color-accent)]">
+      <span className={compact ? "sr-only" : "max-sm:sr-only"}>{label}</span>
+      <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1">
+        →
+      </span>
+    </span>
+  );
+}
+
 const HERO_NUM =
   "mt-5 text-[clamp(38px,5vw,70px)] font-semibold leading-[0.95] tracking-tight text-ink tabular-nums whitespace-nowrap";
 
@@ -202,75 +166,7 @@ export function LiveStats() {
   const tx = useTx();
   const { lang } = useLang();
   const reduce = useReducedMotion() ?? false;
-  const ref = useRef<HTMLDivElement>(null);
-  const [data, setData] = useState<Stats>(FALLBACK);
-  const [live, setLive] = useState(false);
-
-  useEffect(() => {
-    const ac = new AbortController();
-    const sig = ac.signal;
-    try {
-      const cached = Number(sessionStorage.getItem("stat-page-views"));
-      if (cached > 0) setData((d) => ({ ...d, pageViews: cached }));
-    } catch {
-      /* private mode */
-    }
-
-    fetch(`${GW}/api/portfolio`, { signal: sig })
-      .then((r) => r.json())
-      .then((p) => {
-        if (sig.aborted || !p) return;
-        const healthy = Number(p.clawSkills) > 0 || Number(p.pulls) > 0;
-        if (!healthy) return;
-        const hist = Array.isArray(p.history)
-          ? p.history.map(Number).filter(Number.isFinite)
-          : [];
-        setData((d) => ({
-          ...d,
-          pulls: Number(p.pulls) || d.pulls,
-          images: Number(p.images) || d.images,
-          apiCalls: Number(p.apiCalls) || d.apiCalls,
-          monthDelta: Number(p.monthDelta) || d.monthDelta,
-          history: hist.length > 1 ? hist : d.history,
-          clawDownloads: Number(p.clawDownloads) || d.clawDownloads,
-          clawSkills: Number(p.clawSkills) || d.clawSkills,
-          clawPlugins: Number(p.clawPlugins) || d.clawPlugins,
-          ghIssues: Number(p.ghIssues) || d.ghIssues,
-          ghPRs: Number(p.ghPRs) || d.ghPRs,
-        }));
-        setLive(true);
-      })
-      .catch(() => {});
-
-    fetch(`${GW}/api/views`, { signal: sig })
-      .then((r) => r.json())
-      .then((v) => {
-        if (sig.aborted || !v) return;
-        const views = Number(v.total) || 0;
-        const scans = Number(v.scans30d) || 0;
-        const last30 = Number(v.last30d) || 0;
-        const pvHist = Array.isArray(v.history)
-          ? v.history.map(Number).filter(Number.isFinite)
-          : [];
-        if (views > 0) {
-          try {
-            sessionStorage.setItem("stat-page-views", String(views));
-          } catch {
-            /* ignore */
-          }
-        }
-        setData((d) => ({
-          ...d,
-          pageViews: views > 0 ? views : d.pageViews,
-          pvLast30d: last30 > 0 ? last30 : d.pvLast30d,
-          pvHistory: pvHist.length > 1 ? pvHist : d.pvHistory,
-          scans30d: scans > 0 ? scans : d.scans30d,
-        }));
-      })
-      .catch(() => {});
-
-    return () => ac.abort();
-  }, []);
+  const { data, live } = useLiveNumbers();
 
   const pulls = useCountUp(data.pulls, reduce);
   const images = useCountUp(data.images, reduce);
@@ -292,7 +188,7 @@ export function LiveStats() {
     title: tx({ en: "Proof, in real numbers.", zh: "用真实数据说话。", ar: "دليلٌ بأرقام حقيقية.", fr: "La preuve, en chiffres réels.", ru: "Доказательство — в реальных цифрах.", es: "La prueba, en números reales." }),
     sub: tx({
       en: "Pulled live through the open API gateway — Docker Hub, ClawHub, GitHub, and traffic across every domain.",
-      zh: "经由开放 API 网关实时汇总:Docker Hub、ClawHub、GitHub,以及所有域名的访问量。",
+      zh: "经由开放 API 网关实时汇总：Docker Hub、ClawHub、GitHub，以及所有域名的访问量。",
       ar: "مسحوبة مباشرةً عبر بوابة الـAPI المفتوحة — من Docker Hub وClawHub وGitHub، وحركة المرور عبر كل النطاقات.",
       fr: "Récupéré en direct via la passerelle API ouverte — Docker Hub, ClawHub, GitHub et le trafic de tous les domaines.",
       ru: "Собрано вживую через открытый API-шлюз — Docker Hub, ClawHub, GitHub и трафик по всем доменам.",
@@ -301,10 +197,18 @@ export function LiveStats() {
     dockerPulls: tx({ en: "Docker pulls", zh: "Docker 拉取次数", ar: "عمليات سحب Docker", fr: "Pulls Docker", ru: "Docker-загрузок", es: "Pulls de Docker" }),
     pageViews: tx({ en: "Page views", zh: "页面浏览量", ar: "مشاهدات الصفحة", fr: "Pages vues", ru: "Просмотров страниц", es: "Vistas de página" }),
     last30: tx({ en: "last 30 days", zh: "近 30 天", ar: "آخر 30 يوماً", fr: "30 derniers jours", ru: "за 30 дней", es: "últimos 30 días" }),
-    today: tx({ en: "today", zh: "今日", ar: "اليوم", fr: "aujourd'hui", ru: "сегодня", es: "hoy" }),
+    detail: tx({ en: "See the breakdown", zh: "查看明细", ar: "عرض التفاصيل", fr: "Voir le détail", ru: "Подробная разбивка", es: "Ver el desglose" }),
     allDomains: tx({ en: "across all domains", zh: "覆盖全部域名", ar: "عبر كل النطاقات", fr: "sur tous les domaines", ru: "по всем доменам", es: "en todos los dominios" }),
     publicImages: tx({ en: data.images === 1 ? "public image" : "public images", zh: "个公开镜像", ar: "صورة عامة", fr: data.images === 1 ? "image publique" : "images publiques", ru: "публичных образов", es: data.images === 1 ? "imagen pública" : "imágenes públicas" }),
   };
+
+  const day = new Intl.DateTimeFormat(HTML_LANG[lang], { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(SCAN_SNAPSHOT.date));
+  const scanSpan = tx({ en: `30 days to ${day}`, zh: `截至${day}的 30 天`, ar: `30 يوماً حتى ${day}`, fr: `30 jours jusqu'au ${day}`, ru: `30 дней до ${day}`, es: `30 días hasta el ${day}` });
+  const today = formatCount(data.pvToday, lang);
+  const pvToday = tx({ en: `${today} today`, zh: `今天 ${today} 次`, ar: `${today} اليوم`, fr: `${today} aujourd'hui`, ru: `${today} сегодня`, es: `${today} hoy` });
+  const added = data.history.length > 1 ? data.history[data.history.length - 1] - data.history[data.history.length - 2] : 0;
+  const plus = formatCount(added, lang);
+  const pullsToday = tx({ en: `+${plus} in the last day`, zh: `最近一天 +${plus}`, ar: `+${plus} في آخر يوم`, fr: `+${plus} sur un jour`, ru: `+${plus} за день`, es: `+${plus} en el último día` });
 
   const small: {
     icon: IconName;
@@ -313,17 +217,20 @@ export function LiveStats() {
     exact: string;
     label: string;
     sub?: string;
+    href: string;
   }[] = [
     {
       icon: "permissions",
+      href: "/stats#security",
       color: "var(--c-indigo)",
       value: fmt(scans),
       exact: formatCount(data.scans30d, lang),
       label: tx({ en: "Malicious scans blocked", zh: "恶意扫描拦截", ar: "عمليات فحص خبيثة محظورة", fr: "Scans malveillants bloqués", ru: "Заблокировано сканирований", es: "Escaneos maliciosos bloqueados" }),
-      sub: `${t.last30} · ${t.allDomains}`,
+      sub: data.scans30d === SCAN_SNAPSHOT.value ? scanSpan : `${t.last30} · ${t.allDomains}`,
     },
     {
       icon: "download",
+      href: "/stats#clawhub",
       color: "var(--c-purple)",
       value: fmt(claw),
       exact: formatCount(data.clawDownloads, lang),
@@ -332,13 +239,16 @@ export function LiveStats() {
     },
     {
       icon: "api",
+      href: "/stats#api",
       color: "var(--c-amber)",
       value: fmt(apiCalls),
       exact: formatCount(data.apiCalls, lang),
       label: tx({ en: "API calls served", zh: "API 调用量", ar: "طلبات API مُخدّمة", fr: "Appels API servis", ru: "Обработано API-запросов", es: "Llamadas API servidas" }),
+      sub: tx({ en: "21 public endpoints", zh: "21 个公开接口", ar: "21 نقطة وصول عامة", fr: "21 points d'accès publics", ru: "21 публичный эндпоинт", es: "21 endpoints públicos" }),
     },
     {
       icon: "code",
+      href: "/stats#github",
       color: "var(--c-teal)",
       value: fmt(ghIssues),
       exact: formatCount(data.ghIssues, lang),
@@ -350,7 +260,7 @@ export function LiveStats() {
   return (
     // #stats: the hero's live number links down here.
     <section id="stats" className="bg-[var(--color-surface)]">
-      <div ref={ref} className="container-ap py-28">
+      <div className="container-ap py-28">
         <span className="inline-flex items-center gap-2 rounded-full border border-[var(--color-line)] bg-[var(--color-bg)] px-3 py-1 text-[13px] font-medium text-ink">
           <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
             {live && (
@@ -367,10 +277,11 @@ export function LiveStats() {
           {/* Two headline cards: page-view scale + Docker momentum */}
           <div className="grid gap-6 md:grid-cols-2">
             {/* Page views — the biggest number */}
-            <article className={`${CARD} flex flex-col`} style={GLOW}>
+            <Link href="/stats#views" className={`${CARD} group flex flex-col`} style={GLOW}>
               <div className="flex items-center gap-3">
                 <Chip name="analytics" color="var(--c-pink)" />
                 <p className="text-[15px] text-muted">{t.pageViews}</p>
+                <Go label={t.detail} />
               </div>
               <div className={HERO_NUM} title={formatCount(data.pageViews, lang)} dir="ltr">
                 {fmtTotal(views)}
@@ -380,17 +291,21 @@ export function LiveStats() {
                   ↑ {fmt(pvLast30)} · {t.last30}
                 </span>
                 <span className="font-mono text-[12px] text-muted">{t.allDomains}</span>
+                <span className="font-mono text-[12px] text-muted">
+                  {pvToday}
+                </span>
               </div>
               <div className="mt-auto pt-6">
                 <Sparkline values={data.pvHistory} color="var(--c-pink)" gradId="spark-pv" className="h-[80px] w-full" />
               </div>
-            </article>
+            </Link>
 
             {/* Docker pulls — momentum + sparkline */}
-            <article className={`${CARD} flex flex-col`} style={GLOW}>
+            <Link href="/stats#docker" className={`${CARD} group flex flex-col`} style={GLOW}>
               <div className="flex items-center gap-3">
                 <Chip name="box" color="var(--c-blue)" />
                 <p className="text-[15px] text-muted">{t.dockerPulls}</p>
+                <Go label={t.detail} />
               </div>
               <div className={HERO_NUM} title={formatCount(data.pulls, lang)} dir="ltr">
                 {fmtHero(pulls)}
@@ -402,18 +317,26 @@ export function LiveStats() {
                 <span className="font-mono text-[12px] text-muted">
                   {fmt(images)} {t.publicImages}
                 </span>
+                {added > 0 && (
+                  <span className="font-mono text-[12px] text-muted">
+                    {pullsToday}
+                  </span>
+                )}
               </div>
               <div className="mt-auto pt-6">
                 <Sparkline values={data.history} className="h-[80px] w-full" />
               </div>
-            </article>
+            </Link>
           </div>
 
           {/* Supporting stats, ordered by magnitude */}
           <div className="grid gap-6 grid-cols-2 lg:grid-cols-4">
             {small.map((s) => (
-              <article key={s.label} className={CARD.replace("p-8", "p-6")} style={GLOW}>
-                <Chip name={s.icon} color={s.color} />
+              <Link key={s.label} href={s.href} className={`${CARD.replace("p-8", "p-5 sm:p-6")} group`} style={GLOW}>
+                <div className="flex items-center">
+                  <Chip name={s.icon} color={s.color} />
+                  <Go label={t.detail} compact />
+                </div>
                 <div
                   className="mt-5 truncate text-[clamp(26px,2.4vw,36px)] font-semibold leading-none tracking-tight text-ink tabular-nums"
                   title={s.exact}
@@ -423,7 +346,7 @@ export function LiveStats() {
                 </div>
                 <p className="mt-3 text-[16px] text-muted">{s.label}</p>
                 {s.sub && <p className="mt-1 font-mono text-[12px] text-muted">{s.sub}</p>}
-              </article>
+              </Link>
             ))}
           </div>
         </div>

@@ -27,7 +27,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "A one-person test team run with AI — XuXuClassMate",
   description:
-    "A lead dispatches to role-split AI assistants across a 23-skill library, tied together by handoff rules, memory and safety redlines. Runs on any agent runtime.",
+    "A lead dispatches to role-split AI assistants across a 24-skill library, tied together by handoff rules, memory and safety redlines. Runs on any agent runtime.",
   path: "/ai-workflow",
 });
 
@@ -43,7 +43,7 @@ export default function AiWorkflowPage() {
               <T en="AI collaboration" zh="AI 协作" ar="التعاون مع الذكاء الاصطناعي" fr="Collaboration IA" ru="Работа с ИИ" es="Colaboración con IA" />
             </p>
             <h1 className="display-1 mx-auto mt-3 max-w-[18ch]">
-              <T en="A one-person test team, run with AI." zh="用 AI 带起来的一人测试团队。" ar="فريق اختبار من شخص واحد، يُدار بالذكاء الاصطناعي." fr="Une équipe de test d'une personne, menée avec l'IA." ru="Команда тестирования из одного человека — на базе ИИ." es="Un equipo de pruebas de una persona, gestionado con IA." />
+              <T en="A one-person test team, run with AI." zh={"用\u00a0AI\u00a0带起来的\u200b一人测试团队。"} ar="فريق اختبار من شخص واحد، يُدار بالذكاء الاصطناعي." fr="Une équipe de test d'une personne, menée avec l'IA." ru="Команда тестирования из одного человека — на базе ИИ." es="Un equipo de pruebas de una persona, gestionado con IA." />
             </h1>
             {/* 标题居中时导语也居中,避免左对齐段落把首屏撑歪 */}
             <p className="lead mx-auto mt-6 max-w-[60ch]">
@@ -52,11 +52,11 @@ export default function AiWorkflowPage() {
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <LiveStat
                 kind="claw-total"
-                fallback={10868}
+                fallback={12416}
                 label={{ en: "ClawHub downloads", zh: "ClawHub 下载量", ar: "تنزيلات ClawHub", fr: "Téléchargements ClawHub", ru: "Загрузки ClawHub", es: "Descargas de ClawHub" }}
               />
               <span className="inline-flex min-w-0 max-w-full items-center gap-2 rounded-full border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2 text-[14px]">
-                <strong className="shrink-0 font-semibold tabular-nums text-ink">23</strong>
+                <strong className="shrink-0 font-semibold tabular-nums text-ink">24</strong>
                 <span className="min-w-0 truncate text-muted">
                   <T en="skills in the pack" zh="个技能收录在包里" ar="مهارة في الحزمة" fr="compétences dans le pack" ru="навыков в наборе" es="habilidades en el pack" />
                 </span>
@@ -89,7 +89,7 @@ export default function AiWorkflowPage() {
         </div>
       </section>
 
-      {/* Three principles */}
+      {/* Principles */}
       <section className="bg-[var(--color-surface)]">
         <div className="container-ap py-24">
           <Reveal>
@@ -313,7 +313,7 @@ export default function AiWorkflowPage() {
             <p className="lead mx-auto max-w-[44ch]">
               <T
                 en="The AI carries the repetitive execution and reporting; the strategy and the judgment stay with me."
-                zh="AI 承担重复的执行与报告整理,策略与判断留在我手里。"
+                zh="AI 承担重复的执行与报告整理，策略与判断留在我手里。"
                 ar="يتحمّل الذكاء الاصطناعي التنفيذ المتكرر وإعداد التقارير؛ وتبقى الاستراتيجية والحكم معي."
                 fr="L'IA porte l'exécution répétitive et le reporting ; la stratégie et le jugement me reviennent."
                 ru="ИИ берёт рутинное выполнение и отчётность; стратегия и решения остаются за мной."
@@ -324,8 +324,8 @@ export default function AiWorkflowPage() {
               <Link href="/about" className="link-ap">
                 <T en="About me" zh="关于我" ar="نبذة عني" fr="À propos de moi" ru="Обо мне" es="Sobre mí" />
               </Link>
-              <Link href="/products" className="link-ap">
-                <T en="See the products" zh="查看产品" ar="شاهد المنتجات" fr="Voir les produits" ru="Смотреть продукты" es="Ver los productos" />
+              <Link href="/products/relay" className="link-ap">
+                <T en="Install relay" zh="安装 relay" ar="ثبّت relay" fr="Installer relay" ru="Установить relay" es="Instalar relay" />
               </Link>
             </div>
           </Reveal>

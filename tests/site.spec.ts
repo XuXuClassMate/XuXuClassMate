@@ -18,6 +18,7 @@ const ROUTES = [
   { path: "/notes/permissions-multi-tenant", heading: "Where bugs hide: permissions and multi-tenant" },
   { path: "/notes/ai-in-qa", heading: "Where AI actually helps in QA" },
   { path: "/open-source", heading: "Built in the open, shipped to run." },
+  { path: "/stats", heading: "Every number, broken down." },
 ];
 
 for (const route of ROUTES) {
@@ -58,3 +59,28 @@ for (const route of ROUTES) {
     expect(hard, `console errors on ${route.path}:\n${hard.join("\n")}`).toEqual([]);
   });
 }
+
+test("each live number on the home page opens its breakdown", async ({ page }) => {
+  await page.goto("/");
+  for (const id of ["views", "docker", "security", "clawhub", "api", "github"]) {
+    await expect(page.locator(`#stats a[href="/stats#${id}"]`)).toHaveCount(1);
+  }
+  await page.locator('#stats a[href="/stats#docker"]').click();
+  await expect(page).toHaveURL(/\/stats\/?#docker$/);
+  await expect(page.locator("#docker")).toBeInViewport();
+});
+
+test("a product page has commands to copy and questions that open", async ({ page, context, browserName }) => {
+  test.skip(browserName !== "chromium", "clipboard permissions are Chromium-only");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/products/docker-suite");
+  const start = page.locator("#start");
+  const command = await start.locator("pre").first().innerText();
+  await start.getByRole("button").first().click();
+  await expect(start.getByRole("button").first()).toHaveText("Copied");
+  expect((await page.evaluate(() => navigator.clipboard.readText())).trim()).toBe(command.trim());
+
+  const question = page.locator("details").first();
+  await question.locator("summary").click();
+  await expect(question.locator("p")).toBeVisible();
+});

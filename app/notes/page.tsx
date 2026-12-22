@@ -29,7 +29,7 @@ export default function NotesPage() {
             <p className="lead mx-auto mt-5 max-w-[44ch]">
               <T
                 en="How I actually test: performance budgets, Playwright flake, disposable databases, permissions, and AI review — field notes, not outlines."
-                zh="我实际怎么测:性能预算、Playwright 不稳定、用完即弃的库、权限,以及 AI 评审——现场笔记,不是提纲。"
+                zh="我实际怎么测：性能预算、Playwright 不稳定、用完即弃的库、权限，以及 AI 评审——现场笔记，不是提纲。"
                 ar="كيف أختبر فعلاً: ميزانيات أداء، وتذبذب Playwright، وقواعد قابلة للتخلّص، وصلاحيات، ومراجعة الذكاء الاصطناعي — ملاحظات ميدان لا مخططات."
                 fr="Comment je teste vraiment : budgets de perf, instabilité Playwright, bases jetables, permissions, revue IA — notes de terrain, pas des plans."
                 ru="Как я реально тестирую: бюджеты производительности, флак Playwright, одноразовые базы, права, ревью ИИ — полевые заметки, не конспекты."

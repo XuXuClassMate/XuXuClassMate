@@ -17,6 +17,7 @@ const PAGES: Record<string, string> = {
   "/ai-workflow": "2026-12-22",
   "/notes": "2026-12-22",
   "/open-source": "2026-12-22",
+  "/stats": "2026-12-22",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

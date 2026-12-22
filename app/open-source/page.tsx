@@ -4,7 +4,8 @@ import { Reveal } from "@/components/reveal";
 import { Aurora } from "@/components/aurora";
 import { LiveStat } from "@/components/live-stat";
 import { StatBars } from "@/components/stat-bars";
-import { PRODUCTS, GROUP_LABEL } from "@/lib/products";
+import { PRODUCTS } from "@/lib/products";
+import { ProductCard } from "@/components/product-card";
 import { T } from "@/components/i18n";
 import { pageMeta } from "@/lib/seo";
 
@@ -32,12 +33,12 @@ export default function OpenSourcePage() {
               <T en="Open Source" zh="开源" ar="مفتوح المصدر" fr="Open Source" ru="Открытый код" es="Código abierto" />
             </p>
             <h1 className="display-1 mx-auto mt-3 max-w-[18ch]">
-              <T en="Built in the open, shipped to run." zh="开放构建,交付即可运行。" ar="يُبنى علناً، ويُسلَّم ليعمل." fr="Construit au grand jour, livré pour tourner." ru="Создано открыто, поставлено для работы." es="Construido en abierto, entregado para funcionar." />
+              <T en="Built in the open, shipped to run." zh="开放构建，交付即可运行。" ar="يُبنى علناً، ويُسلَّم ليعمل." fr="Construit au grand jour, livré pour tourner." ru="Создано открыто, поставлено для работы." es="Construido en abierto, entregado para funcionar." />
             </h1>
             <p className="lead mx-auto mt-5 max-w-[46ch]">
               <T
                 en="The tools behind the work are public — install them, read the code, or open an issue."
-                zh="这些工作背后的工具都是公开的——安装它们、阅读源码,或提个 issue。"
+                zh="这些工作背后的工具都是公开的——安装它们、阅读源码，或提个 issue。"
                 ar="الأدوات وراء هذا العمل علنية — ثبّتها، واقرأ الكود، أو افتح issue."
                 fr="Les outils derrière ce travail sont publics — installez-les, lisez le code ou ouvrez une issue."
                 ru="Инструменты за этой работой открыты — установите их, читайте код или откройте issue."
@@ -66,14 +67,14 @@ export default function OpenSourcePage() {
         <div className="container-ap py-20">
           <Reveal>
             <h2 className="display-2 max-w-[20ch]">
-              <T en="Open source, by the numbers." zh="开源,用数据说话。" ar="المصدر المفتوح، بالأرقام." fr="L'open source, en chiffres." ru="Открытый код в цифрах." es="Open source, en números." />
+              <T en="Open source, by the numbers." zh="开源，用数据说话。" ar="المصدر المفتوح، بالأرقام." fr="L'open source, en chiffres." ru="Открытый код в цифрах." es="Open source, en números." />
             </h2>
           </Reveal>
           <Reveal>
             <div className="mt-8 flex flex-wrap gap-3">
-              <LiveStat kind="docker-pulls" fallback={85285} label={{ en: "Docker pulls", zh: "Docker 拉取次数", ar: "عمليات سحب Docker", fr: "Pulls Docker", ru: "Docker-загрузок", es: "Pulls de Docker" }} />
-              <LiveStat kind="claw-total" fallback={10868} label={{ en: "ClawHub downloads", zh: "ClawHub 下载量", ar: "تنزيلات ClawHub", fr: "Téléchargements ClawHub", ru: "Загрузки ClawHub", es: "Descargas de ClawHub" }} />
-              <LiveStat kind="api-calls" fallback={4811} label={{ en: "API calls served", zh: "API 调用量", ar: "طلبات API مُخدّمة", fr: "Appels API servis", ru: "Обработано API-запросов", es: "Llamadas API servidas" }} />
+              <LiveStat kind="docker-pulls" fallback={94239} label={{ en: "Docker pulls", zh: "Docker 拉取次数", ar: "عمليات سحب Docker", fr: "Pulls Docker", ru: "Docker-загрузок", es: "Pulls de Docker" }} />
+              <LiveStat kind="claw-total" fallback={12416} label={{ en: "ClawHub downloads", zh: "ClawHub 下载量", ar: "تنزيلات ClawHub", fr: "Téléchargements ClawHub", ru: "Загрузки ClawHub", es: "Descargas de ClawHub" }} />
+              <LiveStat kind="api-calls" fallback={5678} label={{ en: "API calls served", zh: "API 调用量", ar: "طلبات API مُخدّمة", fr: "Appels API servis", ru: "Обработано API-запросов", es: "Llamadas API servidas" }} />
             </div>
           </Reveal>
           <Reveal>
@@ -82,6 +83,9 @@ export default function OpenSourcePage() {
                 <T en="Top images by Docker pulls" zh="镜像拉取排行" ar="أعلى الصور حسب عمليات سحب Docker" fr="Top images par pulls Docker" ru="Топ образов по загрузкам Docker" es="Top imágenes por pulls de Docker" />
               </p>
               <StatBars limit={6} />
+              <Link href="/stats" className="link-ap mt-8">
+                <T en="All images, skills and endpoints" zh="查看全部镜像、技能与接口的明细" ar="كل الصور والمهارات ونقاط الوصول" fr="Toutes les images, skills et points d'accès" ru="Все образы, навыки и эндпоинты" es="Todas las imágenes, skills y endpoints" />
+              </Link>
             </div>
           </Reveal>
         </div>
@@ -90,28 +94,8 @@ export default function OpenSourcePage() {
       <section className="container-ap py-16">
         <div className="grid gap-6 sm:grid-cols-2">
           {PRODUCTS.map((p) => (
-            <Reveal key={p.slug}>
-              <Link
-                href={`/products/${p.slug}`}
-                className="card-ap group flex h-full flex-col rounded-[var(--radius-ap)] border border-[var(--color-line)] bg-[var(--color-bg)] p-8"
-              >
-                <p className="text-[13px] font-medium text-muted">
-                  <T {...GROUP_LABEL[p.group]} />
-                </p>
-                <h2 className="mt-2 text-[24px] font-semibold tracking-tight">
-                  <T {...p.name} />
-                </h2>
-                <p className="mt-2 text-[17px] leading-relaxed text-muted">
-                  <T {...p.summary} />
-                </p>
-                <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[13px]">
-                  {p.specs.slice(0, 2).map((s) => (
-                    <span key={s.label.en} className="text-muted">
-                      <T {...s.label} />: <span className="text-ink"><T {...s.value} /></span>
-                    </span>
-                  ))}
-                </div>
-              </Link>
+            <Reveal key={p.slug} className="h-full">
+              <ProductCard product={p} level={2} showGroup />
             </Reveal>
           ))}
         </div>

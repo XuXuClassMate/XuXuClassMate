@@ -144,6 +144,13 @@ body {
   letter-spacing: 0;
   line-height: 1.14;
 }
+/* 中文大标题只在标点处换行,避免把「真正」「一线」这样的词拆到两行。
+   每行按字宽放宽上限;单句太长放不下时,overflow-wrap 仍允许断开。 */
+:lang(zh) .display-1,
+:lang(zh) .display-2 {
+  max-width: min(100%, 15em);
+  overflow-wrap: anywhere;
+}
 :lang(zh) .lead {
   letter-spacing: 0;
   line-height: 1.5;
@@ -151,6 +158,10 @@ body {
 }
 /* keep-all 只在够宽时启用:窄屏(iPhone 11 414px)遇长词会撑破 overflow-hidden */
 @media (min-width: 768px) {
+  :lang(zh) .display-1,
+  :lang(zh) .display-2 {
+    word-break: keep-all;
+  }
   :lang(zh) .lead {
     overflow-wrap: normal;
     word-break: keep-all;

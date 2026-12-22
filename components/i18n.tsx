@@ -28,7 +28,7 @@ export const LANG_META: Record<Lang, { name: string; short: string }> = {
 };
 
 /** BCP-47 tag for the <html lang> attribute. */
-const HTML_LANG: Record<Lang, string> = {
+export const HTML_LANG: Record<Lang, string> = {
   en: "en",
   zh: "zh-CN",
   ar: "ar",
@@ -122,6 +122,29 @@ export function useTx() {
 export function T(props: Localized) {
   const { lang } = useLang();
   return <>{props[lang] ?? props.en}</>;
+}
+
+/** Like <T>, with `backticks` in the text shown as inline code. */
+export function RichT(props: Localized) {
+  const { lang } = useLang();
+  const parts = (props[lang] ?? props.en).split(/`([^`]+)`/);
+  return (
+    <>
+      {parts.map((part, i) =>
+        i % 2 === 1 ? (
+          <code
+            key={i}
+            dir="ltr"
+            className="rounded-md bg-[var(--color-surface-2)] px-1.5 py-0.5 font-mono text-[0.88em] [overflow-wrap:anywhere] ring-1 ring-inset ring-[var(--color-line)]"
+          >
+            {part}
+          </code>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
 }
 
 /** Locale-aware date, matching the site language. */

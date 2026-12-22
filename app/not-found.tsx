@@ -15,7 +15,7 @@ export default function NotFound() {
       <p className="lead mx-auto mt-5 max-w-[42ch]">
         <T
           en="The site was rebuilt and some old addresses are gone. What you were after is probably in one of these."
-          zh="网站重建过,有些旧地址已经下线。你要找的内容多半在下面这几处。"
+          zh="网站重建过，有些旧地址已经下线。你要找的内容多半在下面这几处。"
           ar="أُعيد بناء الموقع واختفت بعض العناوين القديمة. ما تبحث عنه موجود غالباً في أحد هذه الأقسام."
           fr="Le site a été reconstruit et d'anciennes adresses ont disparu. Ce que vous cherchez est sans doute dans l'une de ces pages."
           ru="Сайт был перестроен, и часть старых адресов исчезла. Скорее всего, нужное найдётся в одном из этих разделов."

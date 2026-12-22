@@ -18,10 +18,10 @@ function HeroLiveStat() {
   const tx = useTx();
   const { lang } = useLang();
   const reduce = useReducedMotion();
-  const [pulls, setPulls] = useState(86000);
+  const [pulls, setPulls] = useState(94000);
   // 静态 HTML 就要带出垫底数字。从 0 起跳时,iOS 若 hydration 失败会永远停在 0。
-  const [shown, setShown] = useState(86000);
-  const fromRef = useRef(86000);
+  const [shown, setShown] = useState(94000);
+  const fromRef = useRef(94000);
 
   useEffect(() => {
     const ac = new AbortController();
@@ -64,7 +64,7 @@ function HeroLiveStat() {
 
   return (
     <Link
-      href="/#stats"
+      href="/stats#docker"
       title={title}
       className="group inline-flex min-w-0 max-w-full items-center gap-2 rounded-full border border-[var(--color-line)] bg-[var(--color-surface)] px-3.5 py-2 text-[14px] transition-colors hover:border-[color-mix(in_srgb,var(--color-accent)_45%,transparent)] sm:gap-2.5 sm:px-4"
     >
@@ -134,7 +134,7 @@ export function Hero() {
         <motion.h1 className="display-1 text-gradient mx-auto mt-3 max-w-[17ch] pb-1" {...rise(0.12)}>
           {tx({
             en: "AI testing tools, built to run.",
-            zh: "AI 测试工具,为运行而生。",
+            zh: "AI 测试工具，为运行而生。",
             ar: "أدوات اختبار بالذكاء الاصطناعي، صُنعت لتعمل.",
             fr: "Des outils de test IA, faits pour tourner.",
             ru: "ИИ-инструменты тестирования, созданные, чтобы работать.",
@@ -144,7 +144,7 @@ export function Hero() {
         <motion.p className="lead mx-auto mt-5 max-w-[46ch]" {...rise(0.2)}>
           {tx({
             en: "From an AI test-case generator to pullable test databases, a Docker Hub gateway, scheduled agents, and ClawHub skills — a small toolbox shipped to production and measured in the open.",
-            zh: "从 AI 测试用例生成器,到可拉取的测试数据库、Docker Hub 网关、定时智能体与 ClawHub 技能——一个交付到生产、并在公开处实时度量的小工具箱。",
+            zh: "从 AI 测试用例生成器，到可拉取的测试数据库、Docker Hub 网关、定时智能体与 ClawHub 技能——一个交付到生产、并在公开处实时度量的小工具箱。",
             ar: "من مولّد حالات اختبار بالذكاء الاصطناعي إلى قواعد بيانات اختبار قابلة للسحب، وبوابة Docker Hub، ووكلاء مجدولين، ومهارات ClawHub — صندوق أدوات صغير سُلّم إلى الإنتاج ويُقاس علناً.",
             fr: "D'un générateur de cas de test IA aux bases de test récupérables, une passerelle Docker Hub, des agents planifiés et des compétences ClawHub — une petite boîte à outils livrée en production et mesurée au grand jour.",
             ru: "От ИИ-генератора тест-кейсов до загружаемых тестовых баз, шлюза Docker Hub, запланированных агентов и навыков ClawHub — небольшой набор инструментов, поставленный в продакшен и измеряемый открыто.",
@@ -189,28 +189,28 @@ function ToolboxWindow() {
   const tools: Tool[] = [
     {
       name: "testcase-generator",
-      kind: { en: "Requirements → reviewed test cases", zh: "需求 → 评审后的测试用例", ar: "المتطلبات → حالات اختبار مُراجَعة", fr: "Exigences → cas de test relus", ru: "Требования → проверенные тест-кейсы", es: "Requisitos → casos de prueba revisados" },
+      kind: { en: "Requirements → reviewed, scored test cases", zh: "需求 → 评审并打分的测试用例", ar: "المتطلبات → حالات اختبار مُراجَعة ومُقيَّمة", fr: "Exigences → cas de test relus et notés", ru: "Требования → проверенные и оценённые кейсы", es: "Requisitos → casos revisados y puntuados" },
       tag: "Docker · MCP",
       accent: "#5ac8fa",
       href: "/products/testcase-generator",
     },
     {
       name: "lyra-portal",
-      kind: { en: "Demo QA report portal with Playwright and JMeter reports", zh: "QA 报告门户演示,内含 Playwright 与 JMeter 报告", ar: "عرض بوابة تقارير جودة بتقارير Playwright وJMeter", fr: "Démo de portail QA avec rapports Playwright et JMeter", ru: "Демо портала QA с отчётами Playwright и JMeter", es: "Demo de portal QA con informes de Playwright y JMeter" },
+      kind: { en: "Demo QA report portal with Playwright and JMeter reports", zh: "QA 报告门户演示，内含 Playwright 与 JMeter 报告", ar: "عرض بوابة تقارير جودة بتقارير Playwright وJMeter", fr: "Démo de portail QA avec rapports Playwright et JMeter", ru: "Демо портала QA с отчётами Playwright и JMeter", es: "Demo de portal QA con informes de Playwright y JMeter" },
       tag: "Playwright · JMeter",
       accent: "#6fd39a",
       href: "/products/lyra-portal",
     },
     {
       name: "test-db-suite",
-      kind: { en: "Pullable, seeded test databases", zh: "可拉取、带种子数据的测试库", ar: "قواعد بيانات اختبار قابلة للسحب ومُهيّأة", fr: "Bases de test récupérables et amorcées", ru: "Загружаемые тестовые БД с данными", es: "Bases de prueba descargables con datos" },
+      kind: { en: "Dameng, Highgo, Kingbase, TiDB: pull and start", zh: "达梦、瀚高、人大金仓、TiDB，拉下来就能启动", ar: "Dameng وHighgo وKingbase وTiDB: اسحب وشغّل", fr: "Dameng, Highgo, Kingbase, TiDB : à récupérer et lancer", ru: "Dameng, Highgo, Kingbase, TiDB: скачай и запусти", es: "Dameng, Highgo, Kingbase, TiDB: descarga y arranca" },
       tag: "Docker",
       accent: "#2dd4bf",
       href: "/products/docker-suite",
     },
     {
       name: "open-stats-gateway",
-      kind: { en: "Docker + ClawHub + GitHub stats, one API", zh: "Docker + ClawHub + GitHub 统计,一个 API", ar: "إحصاءات Docker وClawHub وGitHub عبر API واحد", fr: "Stats Docker + ClawHub + GitHub, une API", ru: "Статистика Docker + ClawHub + GitHub, один API", es: "Stats de Docker + ClawHub + GitHub, una API" },
+      kind: { en: "Docker Hub pull counts, history and badges, one API", zh: "Docker Hub 拉取量、历史与徽章，一个 API", ar: "أعداد سحب Docker Hub وسجلّها وشاراتها عبر API واحد", fr: "Pulls Docker Hub, historique et badges, une seule API", ru: "Загрузки Docker Hub, история и бейджи — один API", es: "Pulls de Docker Hub, historial e insignias, una API" },
       tag: "Cloudflare",
       accent: "#a78bfa",
       href: "/products/docker-hub-api-gateway",

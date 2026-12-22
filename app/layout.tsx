@@ -76,6 +76,8 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* The site has its own dark theme; Dark Reader recolours it and drops icon tints and chart lines. */}
+        <meta name="darkreader-lock" />
         <script dangerouslySetInnerHTML={{ __html: NO_FLASH }} />
         <script
           type="application/ld+json"

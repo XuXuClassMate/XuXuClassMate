@@ -1,128 +1,161 @@
+import { T, type Localized } from "@/components/i18n";
+
 /**
- * A light, refined "product surface" beside each feature chapter. Four distinct
- * motifs cycle by index so a product's chapters never read identical — inputs,
- * a generated list, a review score, and an export chart — each in its own hue.
- * Original UI motifs (not real screenshots). Server component, theme-aware.
+ * The picture beside each feature chapter. Every chapter declares its own content
+ * in lib/product-details.ts, so the picture shows what the text is about: a real
+ * command, a real scoring rubric, the real ports. Drawings, not screenshots.
  */
 
+type Text = string | Localized;
+
+export type Visual =
+  /** Lines starting with "$ " are commands, the rest is output. */
+  | { kind: "terminal"; lines: string[] }
+  | { kind: "rows"; rows: { tag?: string; label: Text; value?: Text }[] }
+  | { kind: "score"; total: number; rows: { label: Text; value: number; max: number }[] }
+  | { kind: "bars"; bars: { label: Text; value: number; text: string }[]; from?: number }
+  | { kind: "chips"; chips: Text[]; note?: Text };
+
 const HUES = ["var(--c-blue)", "var(--c-purple)", "var(--c-teal)", "var(--c-amber)"];
-const ROW =
-  "rounded-lg border border-black/5 bg-white/70 p-3 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.05]";
+const ROW = "rounded-lg border border-black/5 bg-white/70 dark:border-white/10 dark:bg-white/[0.05]";
+const tint = (hue: string, pct: number) => `color-mix(in srgb, ${hue} ${pct}%, transparent)`;
 
-function Body({ motif, hue }: { motif: number; hue: string }) {
-  if (motif === 0) {
-    // Inputs dropped in
-    const tags = ["DOC", "IMG", "TXT"];
-    return (
-      <div className="flex flex-1 flex-col justify-center gap-3 p-6">
-        {tags.map((t) => (
-          <div key={t} className={`flex items-center gap-3 ${ROW}`}>
-            <span
-              className="rounded-md px-2 py-1 font-mono text-[10px] font-semibold"
-              style={{ backgroundColor: `color-mix(in srgb, ${hue} 16%, transparent)`, color: hue }}
-            >
-              {t}
-            </span>
-            <span className="h-2 flex-1 rounded-full bg-black/10 dark:bg-white/15" />
-            <span className="h-1.5 w-1.5 rounded-full bg-[#34c759]" />
-          </div>
-        ))}
-      </div>
-    );
-  }
+function Txt({ v }: { v: Text }) {
+  return typeof v === "string" ? <bdi>{v}</bdi> : <T {...v} />;
+}
 
-  if (motif === 1) {
-    // Generated list with priority pills
-    const rows = [
-      { p: "P0", w: "78%" },
-      { p: "P1", w: "64%" },
-      { p: "P2", w: "70%" },
-    ];
-    return (
-      <div className="flex flex-1 flex-col justify-center gap-3 p-6">
-        {rows.map((r) => (
-          <div key={r.p} className={ROW}>
-            <div className="flex items-center justify-between">
-              <span className="h-2.5 w-14 rounded-full" style={{ backgroundColor: hue, opacity: 0.75 }} />
-              <span
-                className="rounded-full px-2 py-0.5 text-[9px] font-medium text-white"
-                style={{ backgroundColor: hue }}
-              >
-                {r.p}
-              </span>
-            </div>
-            <span className="mt-2.5 block h-2 rounded-full bg-black/10 dark:bg-white/15" style={{ width: r.w }} />
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  if (motif === 2) {
-    // Review scorecard
-    const rows = [94, 91, 92];
-    return (
-      <div className="flex flex-1 flex-col justify-center gap-4 p-6">
-        <div className="text-center">
-          <span className="text-[40px] font-semibold leading-none tracking-tight text-ink">92</span>
-          <span className="text-[18px] text-muted"> / 100</span>
+function Body({ visual, hue }: { visual: Visual; hue: string }) {
+  switch (visual.kind) {
+    case "terminal":
+      return (
+        <div className="flex flex-1 flex-col justify-center gap-1.5 p-5 font-mono text-[12px] leading-[1.6] sm:p-6 sm:text-[13px]" dir="ltr">
+          {visual.lines.map((l, i) => (
+            <p key={i} className={l.startsWith("$ ") ? "text-ink [overflow-wrap:anywhere]" : "text-muted [overflow-wrap:anywhere]"}>
+              {l.startsWith("$ ") ? (
+                <>
+                  <span style={{ color: hue }}>$</span>
+                  {l.slice(1)}
+                </>
+              ) : (
+                l
+              )}
+            </p>
+          ))}
         </div>
-        <div className="space-y-2">
-          {rows.map((s, i) => (
-            <div key={i} className={`flex items-center gap-3 ${ROW}`}>
-              <span
-                className="grid h-5 w-5 place-items-center rounded-full text-[11px]"
-                style={{ backgroundColor: `color-mix(in srgb, ${hue} 18%, transparent)`, color: hue }}
-              >
-                ✓
+      );
+    case "rows":
+      return (
+        <div className="flex flex-1 flex-col justify-center gap-2 p-5 sm:gap-2.5 sm:p-6">
+          {visual.rows.map((r, i) => (
+            <div key={i} className={`flex items-center gap-3 px-3 py-2.5 ${ROW}`}>
+              {r.tag && (
+                <span
+                  className="shrink-0 rounded-md px-2 py-1 font-mono text-[10px] font-semibold text-ink"
+                  style={{ backgroundColor: tint(hue, 18) }}
+                >
+                  {r.tag}
+                </span>
+              )}
+              <span className="min-w-0 flex-1 text-[13px] leading-snug text-ink sm:text-[14px]">
+                <Txt v={r.label} />
               </span>
-              <span className="h-2 flex-1 rounded-full bg-black/10 dark:bg-white/15" />
-              <span className="font-mono text-[11px] text-muted">{s}</span>
+              {r.value && (
+                <span className="shrink-0 font-mono text-[12px] text-muted">
+                  <Txt v={r.value} />
+                </span>
+              )}
             </div>
           ))}
         </div>
-      </div>
-    );
+      );
+    case "score":
+      return (
+        <div className="flex flex-1 flex-col justify-center gap-4 p-5 sm:p-6">
+          <p className="text-center" dir="ltr">
+            <span className="text-[38px] font-semibold leading-none tracking-tight text-ink">{visual.total}</span>
+            <span className="text-[17px] text-muted"> / 100</span>
+          </p>
+          <div className="space-y-2">
+            {visual.rows.map((r, i) => (
+              <div key={i} className="flex items-center gap-3 text-[13px]">
+                <span className="w-[38%] shrink-0 leading-snug text-ink">
+                  <Txt v={r.label} />
+                </span>
+                <span className="h-2 flex-1 overflow-hidden rounded-full bg-black/10 dark:bg-white/15">
+                  <span className="block h-full rounded-full" style={{ width: `${(r.value / r.max) * 100}%`, backgroundColor: hue }} />
+                </span>
+                <span className="w-12 shrink-0 text-end font-mono text-[12px] text-muted" dir="ltr">
+                  {r.value}/{r.max}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    case "bars": {
+      const from = visual.from ?? 0;
+      const max = Math.max(...visual.bars.map((b) => b.value));
+      return (
+        <div className="flex flex-1 flex-col justify-center gap-3 p-5 sm:p-6">
+          {visual.bars.map((b, i) => (
+            <div key={i} className="flex items-center gap-3 text-[13px]">
+              <span className="w-[34%] shrink-0 leading-snug text-ink">
+                <Txt v={b.label} />
+              </span>
+              <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-black/10 dark:bg-white/15">
+                <span
+                  className="block h-full rounded-full"
+                  style={{ width: `${((b.value - from) / (max - from)) * 100}%`, backgroundColor: hue }}
+                />
+              </span>
+              <span className="w-14 shrink-0 text-end font-mono text-[12px] text-muted" dir="ltr">
+                {b.text}
+              </span>
+            </div>
+          ))}
+        </div>
+      );
+    }
+    case "chips":
+      return (
+        <div className="flex flex-1 flex-col justify-center gap-5 p-5 sm:p-6">
+          <div className="flex flex-wrap justify-center gap-2">
+            {visual.chips.map((c, i) => (
+              <span
+                key={i}
+                className="rounded-full px-3.5 py-2 text-[13px] font-medium text-ink sm:text-[14px]"
+                style={{ backgroundColor: tint(hue, 14), boxShadow: `inset 0 0 0 1px ${tint(hue, 28)}` }}
+              >
+                <Txt v={c} />
+              </span>
+            ))}
+          </div>
+          {visual.note && (
+            <p className="text-center text-[13px] leading-snug text-muted">
+              <Txt v={visual.note} />
+            </p>
+          )}
+        </div>
+      );
   }
-
-  // motif 3 — export / bar chart
-  const bars = [46, 72, 58, 88, 64];
-  return (
-    <div className="flex flex-1 items-end gap-2.5 px-7 pb-8 pt-4">
-      {bars.map((h, i) => (
-        <span
-          key={i}
-          className="flex-1 rounded-t-md"
-          style={{
-            height: `${h}%`,
-            background: `linear-gradient(to top, ${hue}, color-mix(in srgb, ${hue} 55%, transparent))`,
-          }}
-        />
-      ))}
-    </div>
-  );
 }
 
-export function FeatureVisual({ index, label }: { index: number; label: string }) {
-  const motif = index % 4;
-  const hue = HUES[motif];
-
+export function FeatureVisual({ visual, index, label }: { visual: Visual; index: number; label: string }) {
+  const hue = HUES[index % HUES.length];
   return (
-    <div className="relative flex aspect-[4/3] flex-col overflow-hidden rounded-[var(--radius-ap)] border border-[var(--color-line)] bg-[linear-gradient(165deg,#f6f8fc,#e7edf6)] dark:bg-[linear-gradient(165deg,#1a1a1d,#0b0b0c)]">
+    <div className="relative flex min-h-[300px] flex-col overflow-hidden rounded-[var(--radius-ap)] border border-[var(--color-line)] bg-[linear-gradient(165deg,#f6f8fc,#e7edf6)] shadow-[var(--shadow-card)] md:aspect-[4/3] dark:bg-[linear-gradient(165deg,#1a1a1d,#0b0b0c)]">
       <div
         className="pointer-events-none absolute inset-0"
-        style={{
-          background: `radial-gradient(90% 70% at 82% -8%, color-mix(in srgb, ${hue} 20%, transparent), transparent 60%)`,
-        }}
+        style={{ background: `radial-gradient(90% 70% at 82% -8%, ${tint(hue, 20)}, transparent 60%)` }}
       />
-      <div className="relative flex items-center gap-1.5 border-b border-black/5 px-4 py-3 dark:border-white/10">
+      <div className="relative flex items-center gap-1.5 border-b border-black/5 px-4 py-3 dark:border-white/10" dir="ltr">
         <span className="h-2.5 w-2.5 rounded-full bg-black/10 dark:bg-white/15" />
         <span className="h-2.5 w-2.5 rounded-full bg-black/10 dark:bg-white/15" />
         <span className="h-2.5 w-2.5 rounded-full bg-black/10 dark:bg-white/15" />
         <span className="ml-2 font-mono text-[11px] text-muted">{label}</span>
       </div>
       <div className="relative flex flex-1">
-        <Body motif={motif} hue={hue} />
+        <Body visual={visual} hue={hue} />
       </div>
     </div>
   );

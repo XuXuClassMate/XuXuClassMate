@@ -1,6 +1,6 @@
-import Link from "next/link";
 import type { Metadata } from "next";
-import { PRODUCTS, GROUPS, GROUP_LABEL, type ProductGroup } from "@/lib/products";
+import { PRODUCTS, GROUPS, GROUP_COLOR, GROUP_ID, GROUP_LABEL, type ProductGroup } from "@/lib/products";
+import { ProductCard } from "@/components/product-card";
 import { Reveal } from "@/components/reveal";
 import { Aurora } from "@/components/aurora";
 import { T } from "@/components/i18n";
@@ -11,12 +11,6 @@ const GROUP_ICON: Record<ProductGroup, IconName> = {
   "Quality Engineering": "quality",
   "Developer Infrastructure": "infra",
   "AI / Agent": "ai",
-};
-
-const GROUP_COLOR: Record<ProductGroup, string> = {
-  "Quality Engineering": "var(--c-blue)",
-  "Developer Infrastructure": "var(--c-teal)",
-  "AI / Agent": "var(--c-purple)",
 };
 
 export const metadata: Metadata = pageMeta({
@@ -42,7 +36,7 @@ export default function ProductsPage() {
             <p className="lead mx-auto mt-5 max-w-[44ch]">
               <T
                 en="A small, opinionated toolbox for quality engineering — each one shipped to be used, not just shown."
-                zh="一个有主见的小型质量工程工具箱——每一件都为被使用而交付,而不只是展示。"
+                zh="一个有主见的小型质量工程工具箱——每一件都为被使用而交付，而不只是展示。"
                 ar="صندوق أدوات صغير وذو رأي لهندسة الجودة — كل أداة صُنعت لتُستخدَم لا لتُعرَض فقط."
                 fr="Une petite boîte à outils affirmée pour l'ingénierie qualité — chacune livrée pour être utilisée, pas seulement montrée."
                 ru="Небольшой продуманный набор инструментов для инженерии качества — каждый сделан, чтобы им пользовались, а не только показывали."
@@ -56,44 +50,20 @@ export default function ProductsPage() {
       {GROUPS.map((group) => {
         const items = PRODUCTS.filter((p) => p.group === group);
         if (!items.length) return null;
-        const single = items.length === 1;
         return (
-          <section key={group} className="container-ap py-12">
+          <section key={group} id={GROUP_ID[group]} className="container-ap scroll-mt-[var(--nav-h)] py-12">
             <Reveal>
-              <h2 className="flex items-center gap-2.5 text-[21px] font-semibold text-muted">
+              <h2 className="flex items-center gap-2.5 text-[21px] font-semibold text-ink">
                 <span style={{ color: GROUP_COLOR[group] }}>
                   <Icon name={GROUP_ICON[group]} size={22} />
                 </span>
                 <T {...GROUP_LABEL[group]} />
               </h2>
             </Reveal>
-            <div
-              className={
-                single ? "mt-6" : "mt-6 grid gap-6 sm:grid-cols-2"
-              }
-            >
+            <div className="mt-6 grid gap-6 sm:grid-cols-2">
               {items.map((p) => (
-                <Reveal key={p.slug}>
-                  <Link
-                    href={`/products/${p.slug}`}
-                    className={
-                      single
-                        ? "card-ap group flex flex-col gap-4 rounded-[var(--radius-ap)] bg-[var(--color-surface)] p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10"
-                        : "card-ap group flex h-full flex-col rounded-[var(--radius-ap)] bg-[var(--color-surface)] p-8"
-                    }
-                  >
-                    <div className={single ? "max-w-[46ch]" : ""}>
-                      <h3 className="text-[26px] font-semibold tracking-tight">
-                        <T {...p.name} />
-                      </h3>
-                      <p className="mt-2 text-[17px] leading-relaxed text-muted">
-                        <T {...p.tagline} />
-                      </p>
-                    </div>
-                    <span className="link-ap mt-6 sm:mt-0 sm:shrink-0">
-                      <T en="Learn more" zh="了解更多" ar="اعرف المزيد" fr="En savoir plus" ru="Подробнее" es="Saber más" />
-                    </span>
-                  </Link>
+                <Reveal key={p.slug} className="h-full">
+                  <ProductCard product={p} />
                 </Reveal>
               ))}
             </div>

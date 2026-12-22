@@ -41,7 +41,7 @@ const PRINCIPLES: { title: Localized; body: Localized }[] = [
     },
     body: {
       en: "A test strategy only counts when it runs in a real environment. Tools ship as something you can install and pull, not a slide.",
-      zh: "测试策略只有在真实环境中跑起来才算数。工具以可安装、可拉取的形式交付,而不是一页 PPT。",
+      zh: "测试策略只有在真实环境中跑起来才算数。工具以可安装、可拉取的形式交付，而不是一页 PPT。",
       ar: "لا تُحتسب استراتيجية الاختبار إلا حين تعمل في بيئة حقيقية. تُسلَّم الأدوات كشيء يمكن تثبيته وسحبه، لا كشريحة عرض.",
       fr: "Une stratégie de test ne compte que si elle tourne dans un vrai environnement. Les outils se livrent à installer et à récupérer, pas en diapositive.",
       ru: "Стратегия тестирования имеет смысл, только когда работает в реальной среде. Инструменты поставляются как то, что можно установить и загрузить, а не как слайд.",
@@ -51,7 +51,7 @@ const PRINCIPLES: { title: Localized; body: Localized }[] = [
   {
     title: {
       en: "AI drafts, people decide",
-      zh: "AI 起草,人来决定",
+      zh: "AI 起草，人来决定",
       ar: "الذكاء يصيغ، والبشر يقرّرون",
       fr: "L'IA rédige, les humains décident",
       ru: "ИИ составляет, люди решают",
@@ -95,7 +95,7 @@ const PRINCIPLES: { title: Localized; body: Localized }[] = [
     },
     body: {
       en: "Field notes on Playwright, Docker testing, and AI in QA — from real work, so the next person moves faster.",
-      zh: "关于 Playwright、Docker 测试与 QA 中 AI 的一线笔记——写自真实工作,好让下一个人走得更快。",
+      zh: "关于 Playwright、Docker 测试与 QA 中 AI 的一线笔记——写自真实工作，好让下一个人走得更快。",
       ar: "ملاحظات ميدانية عن Playwright واختبار Docker والذكاء الاصطناعي في ضمان الجودة — من عمل حقيقي ليتقدّم من يليك أسرع.",
       fr: "Des notes de terrain sur Playwright, les tests Docker et l'IA en QA — issues de travail réel, pour que le suivant aille plus vite.",
       ru: "Полевые заметки о Playwright, тестировании с Docker и ИИ в QA — из реальной работы, чтобы следующий двигался быстрее.",
@@ -115,12 +115,12 @@ export default function AboutPage() {
               <T en="About" zh="关于" ar="نبذة" fr="À propos" ru="О нас" es="Acerca de" />
             </p>
             <h1 className="display-1 mx-auto mt-3 max-w-[16ch]">
-              <T en="Quality engineering, shipped." zh="把质量工程,真正交付出去。" ar="هندسة جودة، مُسلَّمة." fr="L'ingénierie qualité, livrée." ru="Инженерия качества, поставленная." es="Ingeniería de calidad, entregada." />
+              <T en="Quality engineering, shipped." zh="把质量工程，真正交付出去。" ar="هندسة جودة، مُسلَّمة." fr="L'ingénierie qualité, livrée." ru="Инженерия качества, поставленная." es="Ingeniería de calidad, entregada." />
             </h1>
             <p className="lead mx-auto mt-5 max-w-[46ch]">
               <T
                 en="I'm a QA Engineer and SDET building AI testing tools and the infrastructure to run them — test automation, API and performance testing, Docker test environments, and AI test generation."
-                zh="我是一名 QA 工程师与 SDET,构建 AI 测试工具及其运行所需的基础设施——测试自动化、接口与性能测试、Docker 测试环境,以及 AI 测试生成。"
+                zh="我是一名 QA 工程师与 SDET，构建 AI 测试工具及其运行所需的基础设施——测试自动化、接口与性能测试、Docker 测试环境，以及 AI 测试生成。"
                 ar="أنا مهندس جودة و SDET أبني أدوات اختبار بالذكاء الاصطناعي والبنية التي تشغّلها — أتمتة الاختبار، واختبار الواجهات والأداء، وبيئات اختبار Docker، وتوليد الاختبارات بالذكاء الاصطناعي."
                 fr="Je suis ingénieur QA et SDET : je construis des outils de test IA et l'infrastructure pour les faire tourner — automatisation des tests, tests d'API et de performance, environnements de test Docker et génération de tests par IA."
                 ru="Я QA-инженер и SDET, создаю ИИ-инструменты тестирования и инфраструктуру для их запуска — автоматизация тестов, тестирование API и производительности, тестовые среды Docker и генерация тестов ИИ."
@@ -130,12 +130,12 @@ export default function AboutPage() {
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <LiveStat
                 kind="docker-pulls"
-                fallback={85285}
+                fallback={94239}
                 label={{ en: "Docker pulls", zh: "Docker 拉取次数", ar: "عمليات سحب Docker", fr: "Pulls Docker", ru: "Docker-загрузок", es: "Pulls de Docker" }}
               />
               <LiveStat
                 kind="claw-total"
-                fallback={10868}
+                fallback={12416}
                 label={{ en: "ClawHub downloads", zh: "ClawHub 下载量", ar: "تنزيلات ClawHub", fr: "Téléchargements ClawHub", ru: "Загрузки ClawHub", es: "Descargas de ClawHub" }}
               />
             </div>
@@ -146,10 +146,10 @@ export default function AboutPage() {
       <section className="bg-[var(--color-surface)]">
         <div className="container-ap py-24">
           <Reveal>
-            <p className="mx-auto max-w-[24ch] text-center text-[clamp(28px,3.6vw,44px)] font-semibold leading-tight tracking-tight">
+            <p className="mx-auto max-w-[32ch] text-center text-[clamp(26px,3.2vw,40px)] font-semibold leading-tight tracking-tight text-balance">
               <T
                 en="From test automation into installable AI testing tools — the through-line is work that runs."
-                zh="从测试自动化,到可安装的 AI 测试工具——贯穿始终的,是能跑起来的工作。"
+                zh="从测试自动化，到可安装的 AI 测试工具——贯穿始终的，是能跑起来的工作。"
                 ar="من أتمتة الاختبار إلى أدوات اختبار قابلة للتثبيت بالذكاء الاصطناعي — الخيط الناظم هو عمل يعمل فعلاً."
                 fr="De l'automatisation des tests aux outils de test IA installables — le fil conducteur, c'est le travail qui tourne."
                 ru="От автоматизации тестов к устанавливаемым ИИ-инструментам тестирования — сквозная линия это работа, которая работает."
@@ -190,12 +190,12 @@ export default function AboutPage() {
               <T en="Capabilities" zh="核心能力" ar="القدرات" fr="Compétences" ru="Компетенции" es="Capacidades" />
             </p>
             <h2 className="display-2 mt-3 max-w-[18ch]">
-              <T en="What I test, and how." zh="我测什么,怎么测。" ar="ماذا أختبر، وكيف." fr="Ce que je teste, et comment." ru="Что я тестирую и как." es="Qué pruebo, y cómo." />
+              <T en="What I test, and how." zh="我测什么，怎么测。" ar="ماذا أختبر، وكيف." fr="Ce que je teste, et comment." ru="Что я тестирую и как." es="Qué pruebo, y cómo." />
             </h2>
           </Reveal>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {CAPABILITIES.map((c, i) => (
-              <Reveal key={c.title.en} delay={(i % 3) * 0.06}>
+              <Reveal key={c.title.en} delay={(i % 3) * 0.06} className={i === CAPABILITIES.length - 1 && i % 3 === 0 ? "lg:col-span-3" : undefined}>
                 <article className="card-ap h-full rounded-[var(--radius-ap)] bg-[var(--color-bg)] p-7">
                   <span
                     className="grid h-11 w-11 place-items-center rounded-xl"
@@ -268,7 +268,7 @@ export default function AboutPage() {
               <T en="What I deliver" zh="主要产出" ar="ما أُسلّمه" fr="Ce que je livre" ru="Что я поставляю" es="Lo que entrego" />
             </p>
             <h2 className="display-2 mt-3 max-w-[18ch]">
-              <T en="Evidence, not just opinions." zh="交付证据,而不只是结论。" ar="أدلّة، لا مجرّد آراء." fr="Des preuves, pas juste des avis." ru="Доказательства, а не только мнения." es="Evidencia, no solo opiniones." />
+              <T en="Evidence, not just opinions." zh="交付证据，而不只是结论。" ar="أدلّة، لا مجرّد آراء." fr="Des preuves, pas juste des avis." ru="Доказательства, а не только мнения." es="Evidencia, no solo opiniones." />
             </h2>
           </Reveal>
           <div className="mt-12 grid gap-6 sm:grid-cols-2">
@@ -297,7 +297,7 @@ export default function AboutPage() {
             <p className="lead mx-auto mt-5 max-w-[44ch]">
               <T
                 en="Shipping the AI test-case generator as an installable product, keeping the test-database images pullable, and learning Web3 testing and Kubernetes."
-                zh="把 AI 测试用例生成器做成可安装的产品,持续维护可拉取的测试数据库镜像,并在学习 Web3 测试与 Kubernetes。"
+                zh="把 AI 测试用例生成器做成可安装的产品，持续维护可拉取的测试数据库镜像，并在学习 Web3 测试与 Kubernetes。"
                 ar="أطلق مولّد حالات الاختبار كمنتج قابل للتثبيت، وأبقي صور قواعد بيانات الاختبار قابلة للسحب، وأتعلّم اختبار Web3 وKubernetes."
                 fr="Je livre le générateur de cas de test IA comme produit installable, je garde les images de bases de test récupérables, et j'apprends le test Web3 et Kubernetes."
                 ru="Выпускаю ИИ-генератор тест-кейсов как устанавливаемый продукт, поддерживаю загружаемые образы тестовых баз и изучаю тестирование Web3 и Kubernetes."

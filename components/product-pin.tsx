@@ -29,7 +29,7 @@ const STEPS: { k: string; title: Localized; body: Localized }[] = [
     },
     body: {
       en: "Drop in a PDF, a screenshot, or a plain spec. Acceptance criteria are read before a single case is written.",
-      zh: "丢进一份 PDF、一张截图或一段文档。在写下第一条用例之前,先读懂验收标准。",
+      zh: "丢进一份 PDF、一张截图或一段文档。在写下第一条用例之前，先读懂验收标准。",
       ar: "أسقِط ملف PDF أو لقطة شاشة أو مواصفات بسيطة. تُقرأ معايير القبول قبل كتابة أي حالة.",
       fr: "Déposez un PDF, une capture ou une simple spécification. Les critères d'acceptation sont lus avant d'écrire le moindre cas.",
       ru: "Добавьте PDF, скриншот или простую спецификацию. Критерии приёмки читаются до написания первого кейса.",
@@ -48,7 +48,7 @@ const STEPS: { k: string; title: Localized; body: Localized }[] = [
     },
     body: {
       en: "Structured cases with steps, expected results, and priority — grounded in the requirement, not invented.",
-      zh: "结构化用例,含步骤、预期结果与优先级——源自需求,而非凭空生成。",
+      zh: "结构化用例，含步骤、预期结果与优先级——源自需求，而非凭空生成。",
       ar: "حالات منظّمة بخطوات ونتائج متوقعة وأولوية — مستندة إلى المتطلب لا مُختلَقة.",
       fr: "Des cas structurés avec étapes, résultats attendus et priorité — ancrés dans l'exigence, non inventés.",
       ru: "Структурированные кейсы с шагами, ожидаемыми результатами и приоритетом — на основе требования, а не выдуманные.",
@@ -57,22 +57,8 @@ const STEPS: { k: string; title: Localized; body: Localized }[] = [
   },
   {
     k: "03",
-    title: {
-      en: "People review",
-      zh: "人来评审",
-      ar: "مراجعة بشرية",
-      fr: "Revue humaine",
-      ru: "Люди проверяют",
-      es: "Revisión humana",
-    },
-    body: {
-      en: "QA, dev, and product score coverage, logic, and clarity. Only a set that clears the bar ships.",
-      zh: "QA、研发与产品对覆盖度、逻辑与清晰度打分。只有达标的用例集才会交付。",
-      ar: "يقيّم فريق الجودة والتطوير والمنتج التغطية والمنطق والوضوح. لا يُسلَّم إلا ما يتجاوز الحدّ.",
-      fr: "QA, dev et produit notent la couverture, la logique et la clarté. Seul un ensemble qui passe la barre est livré.",
-      ru: "QA, разработка и продукт оценивают покрытие, логику и ясность. Поставляется только набор, прошедший порог.",
-      es: "QA, desarrollo y producto puntúan la cobertura, la lógica y la claridad. Solo se entrega un conjunto que supera el umbral.",
-    },
+    title: { en: "Three roles review", zh: "三个角色评审", ar: "ثلاثة أدوار تراجع", fr: "Trois rôles relisent", ru: "Три роли проверяют", es: "Tres roles revisan" },
+    body: { en: "The AI reads its own draft as a test, a dev, and a product manager, then scores it out of 100. Below 90 it rewrites and scores again, up to five rounds.", zh: "AI 分别站在测试、研发、产品经理的角度重读自己的初稿，按百分制打分。不到 90 分就改写再评，最多五轮。", ar: "يقرأ الذكاء الاصطناعي مسودته بعين مدير اختبار ومدير تطوير ومدير منتج، ثم يمنحها درجة من 100. ودون 90 يعيد الكتابة والتقييم حتى خمس جولات.", fr: "L'IA relit son brouillon en tant que responsable test, dev et produit, puis le note sur 100. Sous 90, elle réécrit et note à nouveau, jusqu'à cinq fois.", ru: "ИИ перечитывает черновик как менеджер по тестированию, разработке и продукту и ставит оценку из 100. Ниже 90 — переписывает и оценивает снова, до пяти раз.", es: "La IA relee su borrador como responsable de pruebas, de desarrollo y de producto, y lo puntúa sobre 100. Por debajo de 90 reescribe y vuelve a puntuar, hasta cinco rondas." },
   },
   {
     k: "04",
@@ -86,7 +72,7 @@ const STEPS: { k: string; title: Localized; body: Localized }[] = [
     },
     body: {
       en: "One reviewed set, three artifacts: Excel, Markdown, and XMind. Same scenarios, different surfaces.",
-      zh: "一份评审过的用例集,三种产物:Excel、Markdown 与 XMind。同样的场景,不同的载体。",
+      zh: "一份评审过的用例集，三种产物：Excel、Markdown 与 XMind。同样的场景，不同的载体。",
       ar: "مجموعة مُراجَعة واحدة، وثلاثة مخرجات: Excel وMarkdown وXMind. نفس السيناريوهات بواجهات مختلفة.",
       fr: "Un ensemble relu, trois formats : Excel, Markdown et XMind. Mêmes scénarios, surfaces différentes.",
       ru: "Один проверенный набор, три формата: Excel, Markdown и XMind. Те же сценарии, разные поверхности.",
@@ -114,7 +100,7 @@ const L = {
   },
   heading: {
     en: "From a requirement to a reviewed set.",
-    zh: "从一份需求,到一份评审过的用例集。",
+    zh: "从需求，到过审用例。",
     ar: "من متطلب إلى مجموعة مُراجَعة.",
     fr: "D'une exigence à un ensemble relu.",
     ru: "От требования к проверенному набору.",
@@ -401,11 +387,11 @@ function StepVisual({ index }: { index: number }) {
   }
 
   if (index === 2) {
-    // People review — scorecard
+    // Three AI reviewer roles — scorecard
     const reviewers: { who: Localized; score: number }[] = [
-      { who: { en: "QA", zh: "QA", ar: "الجودة", fr: "QA", ru: "QA", es: "QA" }, score: 94 },
-      { who: { en: "Dev", zh: "研发", ar: "التطوير", fr: "Dev", ru: "Разработка", es: "Desarrollo" }, score: 91 },
-      { who: { en: "Product", zh: "产品", ar: "المنتج", fr: "Produit", ru: "Продукт", es: "Producto" }, score: 92 },
+      { who: { en: "Test Manager", zh: "测试经理", ar: "مدير الاختبار", fr: "Resp. test", ru: "Менеджер по тестированию", es: "Resp. de pruebas" }, score: 94 },
+      { who: { en: "Dev Manager", zh: "研发经理", ar: "مدير التطوير", fr: "Resp. dev", ru: "Менеджер разработки", es: "Resp. de desarrollo" }, score: 91 },
+      { who: { en: "Product Manager", zh: "产品经理", ar: "مدير المنتج", fr: "Resp. produit", ru: "Менеджер продукта", es: "Resp. de producto" }, score: 92 },
     ];
     return (
       <Shell label="review">

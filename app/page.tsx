@@ -6,8 +6,10 @@ import { LiveStats } from "@/components/live-stats";
 import { Services } from "@/components/services";
 import { Reveal } from "@/components/reveal";
 import { buttonVariants } from "@/components/ui/button";
-import { T, type Localized } from "@/components/i18n";
+import { T, LocalDate, type Localized } from "@/components/i18n";
 import { Icon, type IconName } from "@/components/icons";
+import { HUES } from "@/lib/hues";
+import { NOTES } from "@/lib/notes";
 import { Aurora } from "@/components/aurora";
 import { AI_ROLES, AI_HUMAN_NOTE } from "@/lib/about-content";
 import { pageMeta, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
@@ -24,44 +26,23 @@ const FAMILIES: {
   {
     icon: "quality",
     color: "var(--c-blue)",
-    href: "/products",
+    href: "/products#quality",
     title: { en: "Quality Engineering", zh: "质量工程", ar: "هندسة الجودة", fr: "Ingénierie qualité", ru: "Инженерия качества", es: "Ingeniería de calidad" },
-    desc: {
-      en: "AI test-case generation with a scored human review, and a demo QA report portal with real Playwright and JMeter reports.",
-      zh: "AI 生成测试用例并经量化的人工评审,外加一个内含真实 Playwright 与 JMeter 报告的 QA 报告门户演示。",
-      ar: "توليد حالات اختبار بالذكاء الاصطناعي مع مراجعة بشرية مُقيَّمة، وعرض لبوابة تقارير جودة بتقارير Playwright وJMeter حقيقية.",
-      fr: "Génération de cas de test par IA avec revue humaine notée, et une démo de portail de rapports QA avec de vrais rapports Playwright et JMeter.",
-      ru: "ИИ-генерация тест-кейсов с оценочной проверкой человеком и демо портала QA-отчётов с реальными отчётами Playwright и JMeter.",
-      es: "Generación de casos de prueba con IA y revisión humana puntuada, más una demo de portal de informes QA con informes reales de Playwright y JMeter.",
-    },
+    desc: { en: "A test-case generator that drafts from your requirement and reviews its own work as three roles, and a demo QA portal with real Playwright and JMeter reports to open.", zh: "能读懂需求、起草用例，并以三种角色自我评审的用例生成器；还有一个可以直接打开的 QA 报告门户演示，里面是真实的 Playwright 与 JMeter 报告。", ar: "مولّد حالات اختبار يصوغ من متطلباتك ويراجع عمله بثلاثة أدوار، وبوابة جودة تجريبية بتقارير Playwright وJMeter حقيقية يمكنك فتحها.", fr: "Un générateur de cas de test qui part de votre exigence et relit son travail sous trois rôles, et un portail QA de démo avec de vrais rapports Playwright et JMeter à ouvrir.", ru: "Генератор тест-кейсов, который пишет по вашему требованию и проверяет себя в трёх ролях, и демо-портал QA с настоящими отчётами Playwright и JMeter.", es: "Un generador de casos de prueba que parte de tu requisito y revisa su trabajo con tres roles, y un portal QA de demostración con informes reales de Playwright y JMeter." },
   },
   {
     icon: "infra",
     color: "var(--c-teal)",
-    href: "/products",
+    href: "/products#infrastructure",
     title: { en: "Developer Infrastructure", zh: "开发者基础设施", ar: "البنية التحتية للمطوّرين", fr: "Infrastructure développeur", ru: "Инфраструктура разработки", es: "Infraestructura para desarrolladores" },
-    desc: {
-      en: "Pullable, seeded test databases and a Docker Hub API gateway.",
-      zh: "可拉取、带种子数据的测试库,以及 Docker Hub API 网关。",
-      ar: "قواعد بيانات اختبار قابلة للسحب ومزوّدة بالبيانات، وبوابة API لـ Docker Hub.",
-      fr: "Des bases de test récupérables et initialisées, et une passerelle API Docker Hub.",
-      ru: "Загружаемые тестовые базы с данными и API-шлюз Docker Hub.",
-      es: "Bases de prueba descargables y con datos, y una pasarela API de Docker Hub.",
-    },
+    desc: { en: "Dameng, Highgo, Kingbase, and TiDB as images you can pull and start with one command, and an open API for Docker Hub pull counts, history, and badges.", zh: "达梦、瀚高、人大金仓、TiDB 打成镜像，一条命令就能拉取启动；还有一个开放 API，可以查 Docker Hub 的拉取量、历史走势，并生成徽章。", ar: "قواعد Dameng وHighgo وKingbase وTiDB كصور تسحبها وتشغّلها بأمر واحد، وواجهة API مفتوحة لأعداد السحب من Docker Hub وسجلّها وشاراتها.", fr: "Dameng, Highgo, Kingbase et TiDB en images à récupérer et lancer d'une commande, et une API ouverte pour les pulls Docker Hub, leur historique et des badges.", ru: "Dameng, Highgo, Kingbase и TiDB в виде образов, которые запускаются одной командой, и открытый API для загрузок Docker Hub, их истории и бейджей.", es: "Dameng, Highgo, Kingbase y TiDB como imágenes que se descargan y arrancan con un comando, y una API abierta con los pulls de Docker Hub, su historial e insignias." },
   },
   {
     icon: "ai",
     color: "var(--c-purple)",
-    href: "/products/globalpulse",
+    href: "/products#agents",
     title: { en: "AI / Agent", zh: "AI / 智能体", ar: "ذكاء اصطناعي / وكيل", fr: "IA / agent", ru: "ИИ / агент", es: "IA / agente" },
-    desc: {
-      en: "Scheduled market briefings and a trading toolkit, on the edge.",
-      zh: "定时市场简报与交易工具,运行在边缘。",
-      ar: "إحاطات سوق مجدولة وأدوات تداول، على الحافة.",
-      fr: "Briefings de marché planifiés et une boîte à outils de trading, sur le edge.",
-      ru: "Запланированные рыночные брифинги и набор для трейдинга — на краю сети.",
-      es: "Briefings de mercado programados y un kit de trading, en el edge.",
-    },
+    desc: { en: "relay, a pack of 24 skills that lets one person run a team of assistants, and GlobalPulse, which sends market briefings on a schedule.", zh: "relay 是一套 24 个技能的工作流，让一个人也能带一队 AI 助手；GlobalPulse 则按计划定时推送市场简报。", ar: "relay حزمة من 24 مهارة تتيح لشخص واحد إدارة فريق من المساعدين، وGlobalPulse يرسل إحاطات السوق وفق جدول.", fr: "relay, un pack de 24 skills qui permet à une personne de mener une équipe d'assistants, et GlobalPulse, qui envoie des briefings de marché planifiés.", ru: "relay — набор из 24 навыков, с которым один человек ведёт команду ассистентов, и GlobalPulse, который присылает рыночные сводки по расписанию.", es: "relay, un paquete de 24 skills con el que una persona dirige un equipo de asistentes, y GlobalPulse, que envía resúmenes de mercado programados." },
   },
   {
     icon: "generate",
@@ -109,12 +90,12 @@ export default function Home() {
               <T en="Overview" zh="总览" ar="نظرة عامة" fr="Aperçu" ru="Обзор" es="Resumen" />
             </p>
             <h2 className="display-2 mt-3 max-w-[20ch]">
-              <T en="Everything I build, in one place." zh="我做的一切,汇于一处。" ar="كل ما أبنيه، في مكان واحد." fr="Tout ce que je construis, au même endroit." ru="Всё, что я создаю — в одном месте." es="Todo lo que construyo, en un solo lugar." />
+              <T en="Everything I build, in one place." zh="我做的一切，汇于一处。" ar="كل ما أبنيه، في مكان واحد." fr="Tout ce que je construis, au même endroit." ru="Всё, что я создаю — в одном месте." es="Todo lo que construyo, en un solo lugar." />
             </h2>
             <p className="lead mt-5 max-w-[60ch]">
               <T
                 en="A QA Engineer & SDET's toolbox — AI testing tools, developer infrastructure, agent skills, and the services that run them. Built in the open, measured live."
-                zh="一位 QA 工程师 / SDET 的工具箱——AI 测试工具、开发者基础设施、智能体技能,以及支撑它们运行的服务。开放构建,实时度量。"
+                zh="一位 QA 工程师 / SDET 的工具箱——AI 测试工具、开发者基础设施、智能体技能，以及支撑它们运行的服务。开放构建，实时度量。"
                 ar="صندوق أدوات مهندس جودة و SDET — أدوات اختبار بالذكاء الاصطناعي، وبنية تحتية للمطوّرين، ومهارات وكلاء، والخدمات التي تشغّلها. بُني علناً، ويُقاس مباشرةً."
                 fr="La boîte à outils d'un ingénieur QA & SDET — outils de test IA, infrastructure développeur, compétences d'agent, et les services qui les font tourner. Construit au grand jour, mesuré en direct."
                 ru="Набор инструментов QA-инженера и SDET — ИИ-инструменты тестирования, инфраструктура разработки, навыки агентов и сервисы, которые их запускают. Создано открыто, измеряется вживую."
@@ -171,34 +152,33 @@ export default function Home() {
       <section id="ai-workflow" className="bg-panel text-panel-ink">
         <div className="container-ap py-28">
           <Reveal>
-            <p className="eyebrow" style={{ color: "#5ac8fa" }}>
+            <p className="eyebrow">
               <T en="AI collaboration" zh="AI 协作" ar="التعاون مع الذكاء الاصطناعي" fr="Collaboration IA" ru="Работа с ИИ" es="Colaboración con IA" />
             </p>
             <h2 className="display-2 mt-3 max-w-[20ch] text-panel-ink">
-              <T en="A one-person test team, run with AI." zh="用 AI 带起来的一人测试团队。" ar="فريق اختبار من شخص واحد، يُدار بالذكاء الاصطناعي." fr="Une équipe de test d'une personne, menée avec l'IA." ru="Команда тестирования из одного человека — на базе ИИ." es="Un equipo de pruebas de una persona, gestionado con IA." />
+              <T en="A one-person test team, run with AI." zh={"用\u00a0AI\u00a0带起来的\u200b一人测试团队。"} ar="فريق اختبار من شخص واحد، يُدار بالذكاء الاصطناعي." fr="Une équipe de test d'une personne, menée avec l'IA." ru="Команда тестирования из одного человека — на базе ИИ." es="Un equipo de pruebas de una persona, gestionado con IA." />
             </h2>
             <p className="mt-5 max-w-[52ch] text-[17px] leading-relaxed text-panel-muted">
               <T {...AI_HUMAN_NOTE} />
             </p>
           </Reveal>
-          <div className="mt-10 flex flex-wrap gap-3">
-            {AI_ROLES.map((r, i) => {
-              const hues = ["#2997ff", "#cf6bf2", "#40d6c8", "#ff9f0a", "#ff6b9d", "#5ac8fa"];
-              return (
-                <span
-                  key={r.title.en}
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2 text-[14px] text-panel-ink"
-                >
-                  <span style={{ color: hues[i % hues.length] }}>
-                    <Icon name={r.icon} size={16} />
+          <ul className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {AI_ROLES.map((r, i) => (
+              <Reveal as="li" key={r.title.en} delay={(i % 3) * 0.05} className="border-t border-[var(--color-panel-line)] pt-5">
+                <h3 className="flex items-center gap-2.5 text-[18px] font-semibold tracking-tight text-panel-ink">
+                  <span style={{ color: HUES[i % HUES.length] }}>
+                    <Icon name={r.icon} size={20} />
                   </span>
                   <T {...r.title} />
-                </span>
-              );
-            })}
-          </div>
+                </h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-panel-muted text-pretty">
+                  <T {...r.body} />
+                </p>
+              </Reveal>
+            ))}
+          </ul>
           <div className="mt-9">
-            <Link href="/ai-workflow" className="link-ap" style={{ color: "#5ac8fa" }}>
+            <Link href="/ai-workflow" className="link-ap">
               <T en="See how it works" zh="了解工作方式" ar="شاهد كيف يعمل" fr="Voir comment ça marche" ru="Как это работает" es="Ver cómo funciona" />
             </Link>
           </div>
@@ -221,19 +201,39 @@ export default function Home() {
             <p className="lead mx-auto mt-5 max-w-[46ch]">
               <T
                 en="Playwright at scale, Docker test infrastructure, and AI agents in QA — written from real work, not theory."
-                zh="大规模 Playwright、Docker 测试基础设施,以及 QA 中的 AI 智能体——写自真实工作,而非空谈。"
+                zh="大规模 Playwright、Docker 测试基础设施，以及 QA 中的 AI 智能体——写自真实工作，而非空谈。"
                 ar="Playwright على نطاق واسع، وبنية اختبار Docker، ووكلاء الذكاء الاصطناعي في ضمان الجودة — مكتوبة من عمل حقيقي لا من نظريات."
                 fr="Playwright à grande échelle, l'infrastructure de test Docker et les agents IA en QA — écrit à partir de travail réel, pas de théorie."
                 ru="Playwright в масштабе, тестовая инфраструктура на Docker и ИИ-агенты в QA — из реальной работы, а не теории."
                 es="Playwright a escala, infraestructura de pruebas con Docker y agentes de IA en QA — escrito desde el trabajo real, no la teoría."
               />
             </p>
-            <div className="mt-7 flex justify-center">
-              <Link href="/notes" className="link-ap">
-                <T en="Read the notes" zh="阅读笔记" ar="اقرأ الملاحظات" fr="Lire les notes" ru="Читать заметки" es="Leer las notas" />
-              </Link>
-            </div>
           </Reveal>
+          <ul className="mt-12 grid gap-6 text-start md:grid-cols-3">
+            {NOTES.slice(0, 3).map((n, i) => (
+              <Reveal as="li" key={n.slug} delay={i * 0.06}>
+                <Link href={`/notes/${n.slug}`} className="card-ap flex h-full flex-col rounded-[var(--radius-ap)] border border-[var(--color-line)] bg-[var(--color-surface)] p-7">
+                  <p className="text-[13px] text-muted">
+                    <T {...n.category} /> · <T {...n.readingTime} />
+                  </p>
+                  <h3 className="mt-3 text-[20px] font-semibold leading-snug tracking-tight text-pretty">
+                    <T {...n.title} />
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-muted text-pretty">
+                    <T {...n.excerpt} />
+                  </p>
+                  <p className="mt-auto pt-5 text-[13px] text-muted">
+                    <LocalDate iso={n.date} />
+                  </p>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
+          <div className="mt-10 flex justify-center">
+            <Link href="/notes" className="link-ap py-2">
+              <T en="All notes" zh="全部笔记" ar="كل الملاحظات" fr="Toutes les notes" ru="Все заметки" es="Todas las notas" />
+            </Link>
+          </div>
         </div>
       </section>
 

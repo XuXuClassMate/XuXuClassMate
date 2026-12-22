@@ -21,6 +21,18 @@ const COLS: {
         href: "/products/docker-suite",
       },
       {
+        label: { en: "relay", zh: "relay", ar: "relay", fr: "relay", ru: "relay", es: "relay" },
+        href: "/products/relay",
+      },
+      {
+        label: { en: "Open Stats Gateway", zh: "Open Stats Gateway", ar: "Open Stats Gateway", fr: "Open Stats Gateway", ru: "Open Stats Gateway", es: "Open Stats Gateway" },
+        href: "/products/docker-hub-api-gateway",
+      },
+      {
+        label: { en: "GlobalPulse", zh: "GlobalPulse", ar: "GlobalPulse", fr: "GlobalPulse", ru: "GlobalPulse", es: "GlobalPulse" },
+        href: "/products/globalpulse",
+      },
+      {
         label: { en: "All products", zh: "全部产品", ar: "كل المنتجات", fr: "Tous les produits", ru: "Все продукты", es: "Todos los productos" },
         href: "/products",
       },
@@ -38,12 +50,16 @@ const COLS: {
         href: "/notes",
       },
       {
-        label: { en: "Open source", zh: "开源", ar: "مفتوح المصدر", fr: "Open source", ru: "Открытый код", es: "Código abierto" },
-        href: "/open-source",
+        label: { en: "Live stats", zh: "实时统计", ar: "إحصاءات مباشرة", fr: "Stats en direct", ru: "Живая статистика", es: "Estadísticas en vivo" },
+        href: "/stats",
       },
       {
-        label: { en: "GitHub", zh: "GitHub", ar: "GitHub", fr: "GitHub", ru: "GitHub", es: "GitHub" },
-        href: "https://github.com/InnoNestX",
+        label: { en: "Live demo", zh: "在线 Demo", ar: "عرض مباشر", fr: "Démo en direct", ru: "Живое демо", es: "Demo en vivo" },
+        href: "https://demo.xuxuclassmate.com",
+      },
+      {
+        label: { en: "Open source", zh: "开源", ar: "مفتوح المصدر", fr: "Open source", ru: "Открытый код", es: "Código abierto" },
+        href: "/open-source",
       },
     ],
   },
@@ -55,12 +71,20 @@ const COLS: {
         href: "/about",
       },
       {
-        label: { en: "Products", zh: "产品", ar: "المنتجات", fr: "Produits", ru: "Продукты", es: "Productos" },
-        href: "/products",
-      },
-      {
         label: { en: "Contact", zh: "联系", ar: "تواصل", fr: "Contact", ru: "Контакты", es: "Contacto" },
         href: "/about#contact",
+      },
+      {
+        label: { en: "GitHub", zh: "GitHub", ar: "GitHub", fr: "GitHub", ru: "GitHub", es: "GitHub" },
+        href: "https://github.com/InnoNestX",
+      },
+      {
+        label: { en: "Docker Hub", zh: "Docker Hub", ar: "Docker Hub", fr: "Docker Hub", ru: "Docker Hub", es: "Docker Hub" },
+        href: "https://hub.docker.com/u/xuxuclassmate",
+      },
+      {
+        label: { en: "ClawHub", zh: "ClawHub", ar: "ClawHub", fr: "ClawHub", ru: "ClawHub", es: "ClawHub" },
+        href: "https://clawhub.ai/xuxuclassmate",
       },
     ],
   },
@@ -98,9 +122,15 @@ export function SiteFooter() {
               <ul className="space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.href + l.label.en}>
-                    <Link href={l.href} className="transition-colors hover:text-ink">
-                      <T {...l.label} />
-                    </Link>
+                    {l.href.startsWith("http") ? (
+                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ink">
+                        <T {...l.label} />
+                      </a>
+                    ) : (
+                      <Link href={l.href} className="transition-colors hover:text-ink">
+                        <T {...l.label} />
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

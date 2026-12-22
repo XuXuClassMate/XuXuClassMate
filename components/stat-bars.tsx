@@ -8,11 +8,11 @@ const USER = "xuxuclassmate";
 type Row = { name: string; count: number };
 
 const FALLBACK: Row[] = [
-  { name: "dameng", count: 41949 },
-  { name: "highgo", count: 26957 },
-  { name: "kingbase", count: 2654 },
-  { name: "trading-assistant", count: 2297 },
-  { name: "testcase-generator", count: 1839 },
+  { name: "dameng", count: 45759 },
+  { name: "highgo", count: 29112 },
+  { name: "kingbase", count: 2798 },
+  { name: "trading-assistant", count: 2610 },
+  { name: "testcase-generator", count: 2033 },
 ];
 
 /** Horizontal bar chart of the top Docker images by pull count (live). */
@@ -61,7 +61,7 @@ export function StatBars({ limit = 6 }: { limit?: number }) {
     <div ref={ref} className="space-y-3.5">
       {rows.map((r) => (
         <div key={r.name} className="flex items-center gap-4">
-          <span className="w-28 shrink-0 truncate font-mono text-[13px] text-muted" dir="ltr">
+          <span className="w-36 shrink-0 truncate font-mono text-[13px] text-muted" dir="ltr">
             {r.name}
           </span>
           <div className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)]" aria-hidden="true">

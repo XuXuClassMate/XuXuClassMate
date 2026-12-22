@@ -3,7 +3,7 @@ import type { IconName } from "@/components/icons";
 
 export const WF_SUMMARY: Localized = {
   en: "Instead of one do-everything assistant, the work is split across a lead, test execution, defects, notifications, code, and docs — tied together by a role chart, handoff rules, long-term memory, and safety redlines. One QA engineer runs it like a small team, stepping in only at the key decisions.",
-  zh: "把一个“什么都做”的 AI 助手,拆成主管、测试执行、缺陷管理、通知、编码、文档各管一摊,用分工表、交接规则、长期记忆与安全红线串起来。一名 QA 工程师像带一支小团队一样跑完全流程,只在关键节点拍板。",
+  zh: "把一个“什么都做”的 AI 助手，拆成主管、测试执行、缺陷管理、通知、编码、文档各管一摊，用分工表、交接规则、长期记忆与安全红线串起来。一名 QA 工程师像带一支小团队一样跑完全流程，只在关键节点拍板。",
   ar: "بدلاً من مساعد واحد يفعل كل شيء، يُوزَّع العمل على مشرف وتنفيذ اختبار وعيوب وإشعارات وبرمجة وتوثيق — مربوطة بجدول أدوار وقواعد تسليم وذاكرة طويلة المدى وخطوط أمان حمراء. مهندس جودة واحد يديرها كفريق صغير، ويتدخّل فقط عند القرارات الرئيسية.",
   fr: "Au lieu d'un assistant qui fait tout, le travail est réparti entre un superviseur, l'exécution des tests, les défauts, les notifications, le code et la doc — reliés par une table des rôles, des règles de passation, une mémoire long terme et des lignes rouges de sécurité. Un seul ingénieur QA le pilote comme une petite équipe, n'intervenant qu'aux décisions clés.",
   ru: "Вместо одного «универсального» ассистента работа распределена между руководителем, исполнением тестов, дефектами, уведомлениями, кодом и документами — связанными таблицей ролей, правилами передачи, долговременной памятью и красными линиями безопасности. Один QA-инженер управляет этим как небольшой командой, вмешиваясь только в ключевых решениях.",
@@ -14,7 +14,7 @@ export const PRINCIPLES: { title: Localized; body: Localized }[] = [
   {
     title: {
       en: "The lead dispatches, never executes",
-      zh: "主管只调度,不干活",
+      zh: "主管只调度，不干活",
       ar: "المشرف يوزّع ولا ينفّذ",
       fr: "Le superviseur répartit, n'exécute jamais",
       ru: "Руководитель распределяет, но не исполняет",
@@ -40,7 +40,7 @@ export const PRINCIPLES: { title: Localized; body: Localized }[] = [
     },
     body: {
       en: "Whatever you say to whichever assistant, a task outside its job is pushed back to the lead to reassign — never quietly done on the side.",
-      zh: "不管你对哪个助手说什么,不属于它职责的任务,它就推回主管重新分派,而不是“顺手做了”。",
+      zh: "不管你对哪个助手说什么，不属于它职责的任务，它就推回主管重新分派，而不是“顺手做了”。",
       ar: "مهما قلت ولأي مساعد، أي مهمة خارج اختصاصه تُعاد إلى المشرف لإعادة توزيعها — لا تُنجَز خلسة.",
       fr: "Quoi que vous disiez, à quel assistant que ce soit, une tâche hors de son rôle est renvoyée au superviseur pour réassignation — jamais faite en douce.",
       ru: "Что бы вы ни сказали и какому бы ассистенту, задача вне его роли возвращается руководителю для переназначения — её не делают втихую.",
@@ -50,7 +50,7 @@ export const PRINCIPLES: { title: Localized; body: Localized }[] = [
   {
     title: {
       en: "One outlet per external write",
-      zh: "外部写操作,只有一个出口",
+      zh: "外部写操作，只有一个出口",
       ar: "منفذ واحد لكل كتابة خارجية",
       fr: "Une seule sortie par écriture externe",
       ru: "Один выход на каждый внешний запись-канал",
@@ -58,7 +58,7 @@ export const PRINCIPLES: { title: Localized; body: Localized }[] = [
     },
     body: {
       en: "Messages go only through Notify, the defect system only through Defects, the knowledge base only through Docs, code and deploys only through Code — so when something breaks, you know exactly who to check.",
-      zh: "消息只走通知助手,缺陷系统只走缺陷管理助手,知识库只走文档助手,代码与部署只走编码助手——出了问题一眼就知道该查谁。",
+      zh: "消息只走通知助手，缺陷系统只走缺陷管理助手，知识库只走文档助手，代码与部署只走编码助手——出了问题一眼就知道该查谁。",
       ar: "الرسائل عبر مساعد الإشعار فقط، ونظام العيوب عبر مساعد العيوب فقط، وقاعدة المعرفة عبر مساعد التوثيق فقط، والكود والنشر عبر مساعد البرمجة فقط — فإذا حدث خطأ تعرف بالضبط من تراجع.",
       fr: "Les messages passent uniquement par Notify, le système de défauts par Défauts, la base de connaissances par Docs, le code et les déploiements par Code — en cas de problème, vous savez exactement qui vérifier.",
       ru: "Сообщения — только через Notify, система дефектов — только через Defects, база знаний — только через Docs, код и деплой — только через Code: если что-то сломалось, сразу ясно, кого проверять.",
@@ -76,7 +76,7 @@ export const PRINCIPLES: { title: Localized; body: Localized }[] = [
     },
     body: {
       en: "The verdict follows the newest spec, not the test case: matches → pass, doesn't → file it, unclear → number it and hand it to me. An outdated case never fails a correct build.",
-      zh: "判定依据是最新需求,而不是用例本身:符合即过,不符合直接提单,拿不准就编号交给我。用例过时,绝不因此判一个正确的版本不通过。",
+      zh: "判定依据是最新需求，而不是用例本身：符合即过，不符合直接提单，拿不准就编号交给我。用例过时，绝不因此判一个正确的版本不通过。",
       ar: "يتبع الحكم أحدث مواصفة لا حالة الاختبار: مطابق ← ينجح، غير مطابق ← سجّله، غير واضح ← رقّمه وسلّمه لي. حالة قديمة لا تُسقِط بناءً صحيحاً أبداً.",
       fr: "Le verdict suit la spec la plus récente, pas le cas de test : conforme → passe, non conforme → à consigner, incertain → numéroté et remis à moi. Un cas obsolète ne fait jamais échouer un build correct.",
       ru: "Вердикт следует за свежей спецификацией, а не за кейсом: совпало → проходит, нет → завести дефект, неясно → пронумеровать и передать мне. Устаревший кейс никогда не валит корректную сборку.",
@@ -86,7 +86,7 @@ export const PRINCIPLES: { title: Localized; body: Localized }[] = [
   {
     title: {
       en: "Testing never queues — it scales out",
-      zh: "测试不排队,而是并行扩容",
+      zh: "测试不排队，而是并行扩容",
       ar: "الاختبار لا ينتظر في طابور — بل يتوسّع",
       fr: "Les tests ne font pas la queue — ils montent en parallèle",
       ru: "Тестирование не стоит в очереди — оно масштабируется",
@@ -94,7 +94,7 @@ export const PRINCIPLES: { title: Localized; body: Localized }[] = [
     },
     body: {
       en: "When batches pile up or a single one is too big for the day, the lead spins up temporary test helpers to run in parallel — named, scoped, and retired when the batch is done.",
-      zh: "当批次堆积、或单个批次大到当天测不完,主管就临时拉起测试助手并行跑——按规则命名、限定权限,批次结束即回收。",
+      zh: "当批次堆积、或单个批次大到当天测不完，主管就临时拉起测试助手并行跑——按规则命名、限定权限，批次结束即回收。",
       ar: "عند تراكم الدفعات أو كِبَر دفعة واحدة على يوم واحد، يُنشئ المشرف مساعدي اختبار مؤقتين للعمل بالتوازي — بأسماء ونطاق محدّد، ويُسرَّحون عند انتهاء الدفعة.",
       fr: "Quand les lots s'accumulent ou qu'un seul est trop gros pour la journée, le superviseur lance des assistants de test temporaires en parallèle — nommés, cadrés, puis retirés une fois le lot fini.",
       ru: "Когда партии копятся или одна слишком велика на день, руководитель запускает временных тест-помощников параллельно — с именами, областью и роспуском по завершении.",
@@ -112,7 +112,7 @@ export const PRINCIPLES: { title: Localized; body: Localized }[] = [
     },
     body: {
       en: "Data is generated by calling the designated data-factory project first — never by bothering devs. Any config touched for a test is noted and restored the moment the check is done.",
-      zh: "造数优先调用指定的造数项目,而不是麻烦研发。为测试改动的任何配置都记下原值,验证一结束就立刻改回。",
+      zh: "造数优先调用指定的造数项目，而不是麻烦研发。为测试改动的任何配置都记下原值，验证一结束就立刻改回。",
       ar: "تُولَّد البيانات باستدعاء مشروع مصنع البيانات المخصّص أولاً — لا بإزعاج المطوّرين. وأي إعداد يُغيَّر للاختبار يُسجَّل ويُعاد فور انتهاء الفحص.",
       fr: "Les données sont générées en appelant d'abord le projet data-factory désigné — jamais en dérangeant les devs. Toute config modifiée pour un test est notée et restaurée dès la vérification faite.",
       ru: "Данные генерируются вызовом назначенного проекта-фабрики данных — а не беспокойством разработчиков. Любой изменённый для теста конфиг фиксируется и возвращается сразу после проверки.",
@@ -126,7 +126,7 @@ export const FLOW: { n: string; title: Localized; body: Localized }[] = [
     n: "01",
     title: {
       en: "Requirement in, lead splits",
-      zh: "需求进来,主管拆任务",
+      zh: "需求进来，主管拆任务",
       ar: "يصل المتطلب، المشرف يقسّم",
       fr: "Exigence reçue, le superviseur découpe",
       ru: "Пришло требование — руководитель делит",
@@ -145,7 +145,7 @@ export const FLOW: { n: string; title: Localized; body: Localized }[] = [
     n: "02",
     title: {
       en: "Cases drafted, then loaded",
-      zh: "写用例稿,再落库",
+      zh: "写用例稿，再落库",
       ar: "تُكتب الحالات ثم تُحمَّل",
       fr: "Cas rédigés, puis chargés",
       ru: "Кейсы составлены, затем загружены",
@@ -153,7 +153,7 @@ export const FLOW: { n: string; title: Localized; body: Localized }[] = [
     },
     body: {
       en: "The test assistant writes cases (md + json + a visual draft) from the acceptance criteria; the defect assistant loads them — the test assistant never touches the defect system directly.",
-      zh: "测试助手按验收标准产出用例(md + json + 可视化稿);缺陷管理助手落库——测试助手从不直接碰缺陷系统。",
+      zh: "测试助手按验收标准产出用例（md + json + 可视化稿）；缺陷管理助手落库——测试助手从不直接碰缺陷系统。",
       ar: "يكتب مساعد الاختبار الحالات (md + json + مسودة مرئية) من معايير القبول؛ ويحمّلها مساعد العيوب — ولا يلمس مساعد الاختبار نظام العيوب مباشرة.",
       fr: "L'assistant de test rédige les cas (md + json + maquette) à partir des critères d'acceptation ; l'assistant défauts les charge — l'assistant de test ne touche jamais directement le système de défauts.",
       ru: "Ассистент тестов пишет кейсы (md + json + визуальный черновик) по критериям приёмки; ассистент дефектов загружает их — ассистент тестов не трогает систему дефектов напрямую.",
@@ -164,7 +164,7 @@ export const FLOW: { n: string; title: Localized; body: Localized }[] = [
     n: "03",
     title: {
       en: "Execute, data-driven",
-      zh: "执行,数据驱动",
+      zh: "执行，数据驱动",
       ar: "التنفيذ، مدفوع بالبيانات",
       fr: "Exécution, pilotée par les données",
       ru: "Выполнение, на данных",
@@ -172,7 +172,7 @@ export const FLOW: { n: string; title: Localized; body: Localized }[] = [
     },
     body: {
       en: "API-level data generation and simulated third-party callbacks (success, failure, delay, duplicate, out-of-order); headless browser first, real devices only when needed.",
-      zh: "接口层造数 + 模拟第三方回调(成功、失败、延迟、重复、乱序);无头浏览器优先,必要时才上真机。",
+      zh: "接口层造数 + 模拟第三方回调（成功、失败、延迟、重复、乱序）；无头浏览器优先，必要时才上真机。",
       ar: "توليد البيانات على مستوى الواجهة ومحاكاة ردود الطرف الثالث (نجاح، فشل، تأخير، تكرار، ترتيب مضطرب)؛ المتصفح بلا واجهة أولاً، والأجهزة الحقيقية عند الحاجة فقط.",
       fr: "Génération de données au niveau API et rappels tiers simulés (succès, échec, délai, doublon, hors-ordre) ; navigateur headless d'abord, appareils réels seulement si nécessaire.",
       ru: "Генерация данных на уровне API и имитация сторонних колбэков (успех, сбой, задержка, дубль, нарушение порядка); сначала headless-браузер, реальные устройства — только при необходимости.",
@@ -183,7 +183,7 @@ export const FLOW: { n: string; title: Localized; body: Localized }[] = [
     n: "04",
     title: {
       en: "Online report, numbered",
-      zh: "在线报告,带编号",
+      zh: "在线报告，带编号",
       ar: "تقرير على الإنترنت، مُرقّم",
       fr: "Rapport en ligne, numéroté",
       ru: "Онлайн-отчёт, с номерами",
@@ -191,7 +191,7 @@ export const FLOW: { n: string; title: Localized; body: Localized }[] = [
     },
     body: {
       en: "A report page opens with a numbered “suspected issues to confirm” list; the chat summary uses the exact same numbers.",
-      zh: "报告页开头是编号的“疑似问题待确认”清单;聊天摘要用完全一致的编号。",
+      zh: "报告页开头是编号的“疑似问题待确认”清单；聊天摘要用完全一致的编号。",
       ar: "تبدأ صفحة التقرير بقائمة مرقّمة بـ«مشكلات مشتبهة للتأكيد»؛ ويستخدم ملخّص المحادثة الأرقام نفسها تماماً.",
       fr: "Une page de rapport s'ouvre sur une liste numérotée de « problèmes suspectés à confirmer » ; le résumé du chat reprend exactement les mêmes numéros.",
       ru: "Страница отчёта открывается нумерованным списком «предполагаемых проблем к подтверждению»; в сводке чата те же номера.",
@@ -210,7 +210,7 @@ export const FLOW: { n: string; title: Localized; body: Localized }[] = [
     },
     body: {
       en: "I reply by number which are bugs. Confirmed ones go to the defect assistant to file; notify DMs the right engineer, one merged message per person.",
-      zh: "我按编号回复哪些是 bug。确认的交给缺陷管理助手提单;通知助手私信对应研发,同一人合并成一条消息。",
+      zh: "我按编号回复哪些是 bug。确认的交给缺陷管理助手提单；通知助手私信对应研发，同一人合并成一条消息。",
       ar: "أردّ بالأرقام أيها عيوب. المؤكّدة تذهب لمساعد العيوب للتسجيل؛ ويراسل مساعد الإشعار المهندس المناسب برسالة واحدة مدمجة لكل شخص.",
       fr: "Je réponds par numéro lesquels sont des bugs. Les confirmés vont à l'assistant défauts ; Notify envoie un message privé au bon ingénieur, un message fusionné par personne.",
       ru: "Я отвечаю по номерам, что баги. Подтверждённые идут ассистенту дефектов; Notify пишет нужному инженеру — одно объединённое сообщение на человека.",
@@ -229,7 +229,7 @@ export const FLOW: { n: string; title: Localized; body: Localized }[] = [
     },
     body: {
       en: "After a fix, retest reads the developer's note, then closes the defect or reactivates it with evidence — blocked cases are listed separately, not failed.",
-      zh: "修复后,复测先读研发的修复说明,再关单或附数据重新激活——被阻塞无法判定的单独列出,不算失败。",
+      zh: "修复后，复测先读研发的修复说明，再关单或附数据重新激活——被阻塞无法判定的单独列出，不算失败。",
       ar: "بعد الإصلاح، تقرأ إعادة الاختبار ملاحظة المطوّر، ثم تُغلق العيب أو تعيد تفعيله بالأدلة — الحالات المحجوبة تُدرَج على حدة ولا تُعدّ فاشلة.",
       fr: "Après un correctif, le retest lit la note du développeur, puis clôt le défaut ou le réactive avec preuves — les cas bloqués sont listés à part, non échoués.",
       ru: "После исправления ретест читает заметку разработчика, затем закрывает дефект или реактивирует его с доказательствами — заблокированные кейсы выносятся отдельно, не как провал.",
@@ -308,7 +308,7 @@ export const SAFETY: Localized[] = [
   },
   {
     en: "Account files read at runtime, deleted after use",
-    zh: "账号文件运行时读取,用完即删",
+    zh: "账号文件运行时读取，用完即删",
     ar: "ملفات الحسابات تُقرأ وقت التشغيل وتُحذف بعد الاستخدام",
     fr: "Fichiers de comptes lus à l'exécution, supprimés après usage",
     ru: "Файлы учёток читаются в рантайме и удаляются после использования",
@@ -341,17 +341,10 @@ export const SAFETY: Localized[] = [
 ];
 
 export const WF_HEADINGS: Record<string, Localized> = {
-  principles: {
-    en: "Three rules hold it together",
-    zh: "三条规则把它串起来",
-    ar: "ثلاث قواعد تجمعها معاً",
-    fr: "Trois règles qui tiennent l'ensemble",
-    ru: "Три правила держат всё вместе",
-    es: "Tres reglas lo mantienen unido",
-  },
+  principles: { en: "Six rules hold it together", zh: "六条规则把它串起来", ar: "ست قواعد تُمسك به", fr: "Six règles tiennent le tout", ru: "Шесть правил держат всё вместе", es: "Seis reglas lo sostienen" },
   roles: {
     en: "Six roles, one responsibility each",
-    zh: "六个角色,各管一摊",
+    zh: "六个角色，各管一摊",
     ar: "ستة أدوار، لكل منها مسؤولية واحدة",
     fr: "Six rôles, une responsabilité chacun",
     ru: "Шесть ролей, у каждой своя зона",
@@ -375,23 +368,23 @@ export const WF_HEADINGS: Record<string, Localized> = {
   },
   safety: {
     en: "Safety redlines, no exceptions",
-    zh: "安全红线,没有例外",
+    zh: "安全红线，没有例外",
     ar: "خطوط الأمان الحمراء، بلا استثناء",
     fr: "Lignes rouges de sécurité, sans exception",
     ru: "Красные линии безопасности, без исключений",
     es: "Líneas rojas de seguridad, sin excepciones",
   },
   skills: {
-    en: "The skill library: 23 skills, 9 groups",
-    zh: "技能库:23 个技能,9 个分组",
-    ar: "مكتبة المهارات: 23 مهارة، 9 مجموعات",
-    fr: "La bibliothèque de compétences : 23 compétences, 9 groupes",
-    ru: "Библиотека навыков: 23 навыка, 9 групп",
-    es: "La biblioteca de habilidades: 23 habilidades, 9 grupos",
+    en: "The skill library: 24 skills, 9 groups",
+    zh: "技能库：24 个技能，9 个分组",
+    ar: "مكتبة المهارات: 24 مهارة، 9 مجموعات",
+    fr: "La bibliothèque de compétences : 24 compétences, 9 groupes",
+    ru: "Библиотека навыков: 24 навыка, 9 групп",
+    es: "La biblioteca de habilidades: 24 habilidades, 9 grupos",
   },
   example: {
     en: "A requirement, end to end",
-    zh: "一个需求,端到端走一遍",
+    zh: "一个需求，端到端走一遍",
     ar: "متطلب واحد، من البداية إلى النهاية",
     fr: "Une exigence, de bout en bout",
     ru: "Одно требование, от начала до конца",
@@ -427,7 +420,7 @@ export const TOOLS: { name: string; icon: IconName }[] = [
   { name: "GrokBot", icon: "dispatch" },
 ];
 
-/* ---- The 23-skill library, grouped. Names kept as short role labels; the
+/* ---- The 24-skill library, grouped. Names kept as short role labels; the
    one-liner captures what each skill actually enforces. ---- */
 export const SKILL_GROUPS: {
   group: Localized;
@@ -451,7 +444,7 @@ export const SKILL_GROUPS: {
         name: { en: "Escalate to supervisor", zh: "上报主管", ar: "التصعيد للمشرف", fr: "Escalade au superviseur", ru: "Эскалация руководителю", es: "Escalar al supervisor" },
         desc: {
           en: "Every assistant's intake rule: do your own work, forward the clearly-owned, push cross-domain back to the lead.",
-          zh: "每个助手的接单规则:本职就做,归属明确的转交,跨域推回主管。",
+          zh: "每个助手的接单规则：本职就做，归属明确的转交，跨域推回主管。",
           ar: "قاعدة الاستلام لكل مساعد: نفّذ اختصاصك، ومرّر واضح الملكية، وأعِد المتعدّد المجالات إلى المشرف.",
           fr: "Règle d'admission de chaque assistant : fais ton travail, transmets ce qui a un propriétaire clair, renvoie le transverse au superviseur.",
           ru: "Правило приёмки для каждого: делай своё, передавай явно чужое, возвращай межзональное руководителю.",
@@ -462,7 +455,7 @@ export const SKILL_GROUPS: {
         name: { en: "Parallel helper scale-out", zh: "并行助手扩容", ar: "توسيع المساعدين المتوازي", fr: "Montée en charge parallèle", ru: "Параллельное масштабирование", es: "Escalado de ayudantes paralelos" },
         desc: {
           en: "When and how to spin up temporary test helpers, how to name and scope them, and when to retire them.",
-          zh: "何时、如何拉起临时测试助手,如何命名与限权,以及何时回收。",
+          zh: "何时、如何拉起临时测试助手，如何命名与限权，以及何时回收。",
           ar: "متى وكيف تُنشئ مساعدي اختبار مؤقتين، وكيف تسمّيهم وتحدّد نطاقهم، ومتى تُسرّحهم.",
           fr: "Quand et comment lancer des assistants de test temporaires, comment les nommer et les cadrer, et quand les retirer.",
           ru: "Когда и как поднимать временных тест-помощников, как их называть и ограничивать, когда распускать.",
@@ -473,11 +466,22 @@ export const SKILL_GROUPS: {
         name: { en: "Self-improvement", zh: "自我进步", ar: "التحسين الذاتي", fr: "Auto-amélioration", ru: "Самосовершенствование", es: "Auto-mejora" },
         desc: {
           en: "Idle-time patrol for gaps between roles; turns every correction into a dated, durable rule.",
-          zh: "闲时巡检分工缝隙,把每次纠正沉淀成带日期的长期规则。",
+          zh: "闲时巡检分工缝隙，把每次纠正沉淀成带日期的长期规则。",
           ar: "دورية وقت الفراغ لسدّ الفجوات بين الأدوار؛ تحوّل كل تصحيح إلى قاعدة دائمة مؤرّخة.",
           fr: "Patrouille à vide des écarts entre rôles ; transforme chaque correction en règle datée et durable.",
           ru: "Патруль в простое по зазорам между ролями; превращает каждую правку в датированное устойчивое правило.",
           es: "Patrulla en inactividad de huecos entre roles; convierte cada corrección en una regla fechada y duradera.",
+        },
+      },
+      {
+        name: { en: "Workflow scorecard", zh: "流程记分卡", ar: "بطاقة تقييم سير العمل", fr: "Grille d'évaluation du flux", ru: "Оценочная карта процесса", es: "Tarjeta de puntuación del flujo" },
+        desc: {
+          en: "Checks that every key step ran in order, then scores the run out of 100 with one line of evidence per dimension.",
+          zh: "先检查关键步骤是否按顺序都做了，再按百分制给整个流程打分，每个维度附一行依据。",
+          ar: "تتحقّق من تنفيذ كل خطوة أساسية بالترتيب، ثم تقيّم التشغيل من 100 بسطر دليل لكل بُعد.",
+          fr: "Vérifie que chaque étape clé a eu lieu dans l'ordre, puis note le run sur 100 avec une ligne de preuve par dimension.",
+          ru: "Проверяет, что все ключевые шаги выполнены по порядку, затем оценивает прогон из 100 со строкой доказательства по каждому измерению.",
+          es: "Comprueba que cada paso clave se hizo en orden y puntúa la ejecución sobre 100 con una línea de evidencia por dimensión.",
         },
       },
     ],
@@ -505,7 +509,7 @@ export const SKILL_GROUPS: {
         name: { en: "Test-case design", zh: "用例设计", ar: "تصميم الحالات", fr: "Conception des cas", ru: "Проектирование кейсов", es: "Diseño de casos" },
         desc: {
           en: "A coverage matrix drives the cases; three artifacts (md + json + a visual draft) come from one source of truth.",
-          zh: "用覆盖矩阵生成用例;md + json + 可视化稿三份产物同源。",
+          zh: "用覆盖矩阵生成用例；md + json + 可视化稿三份产物同源。",
           ar: "مصفوفة تغطية تقود الحالات؛ ثلاثة مخرجات (md + json + مسودة مرئية) من مصدر واحد.",
           fr: "Une matrice de couverture pilote les cas ; trois artefacts (md + json + maquette) issus d'une source unique.",
           ru: "Матрица покрытия задаёт кейсы; три артефакта (md + json + визуальный черновик) из одного источника.",
@@ -516,7 +520,7 @@ export const SKILL_GROUPS: {
         name: { en: "Test-case review", zh: "用例评审", ar: "مراجعة الحالات", fr: "Revue des cas", ru: "Ревью кейсов", es: "Revisión de casos" },
         desc: {
           en: "A self-review checklist, then submit for review and resolve comments — cases load only once they clear the bar.",
-          zh: "先走自评审清单,再送审、处理意见——通过后才落库。",
+          zh: "先走自评审清单，再送审、处理意见——通过后才落库。",
           ar: "قائمة مراجعة ذاتية، ثم الإرسال للمراجعة ومعالجة الملاحظات — لا تُحمَّل الحالات إلا بعد اجتياز الحدّ.",
           fr: "Une checklist d'auto-revue, puis soumission et traitement des commentaires — les cas ne sont chargés qu'une fois validés.",
           ru: "Чеклист самопроверки, затем отправка на ревью и отработка замечаний — кейсы грузятся только пройдя порог.",
@@ -527,7 +531,7 @@ export const SKILL_GROUPS: {
         name: { en: "Test-case publish", zh: "用例落库", ar: "نشر الحالات", fr: "Publication des cas", ru: "Публикация кейсов", es: "Publicación de casos" },
         desc: {
           en: "Rich-text load into the case system — back up first, then read back to confirm every case matches.",
-          zh: "富文本落库到用例系统——先备份,再回读核对每条用例一致。",
+          zh: "富文本落库到用例系统——先备份，再回读核对每条用例一致。",
           ar: "تحميل نصّي غني إلى نظام الحالات — انسخ احتياطياً أولاً ثم اقرأ مجدداً للتأكد من تطابق كل حالة.",
           fr: "Chargement en texte riche dans le système de cas — sauvegarder d'abord, puis relire pour confirmer chaque cas.",
           ru: "Загрузка в систему кейсов в rich-text — сначала бэкап, затем перечитывание для сверки каждого кейса.",
@@ -543,7 +547,7 @@ export const SKILL_GROUPS: {
         name: { en: "Test-data factory", zh: "造数工厂", ar: "مصنع بيانات الاختبار", fr: "Fabrique de données", ru: "Фабрика тест-данных", es: "Fábrica de datos" },
         desc: {
           en: "Data-generation priority, calling the designated factory, five callback shapes, and restoring every config that was touched.",
-          zh: "造数优先级、调用指定造数项目、五种回调情况,以及把改过的配置全部改回。",
+          zh: "造数优先级、调用指定造数项目、五种回调情况，以及把改过的配置全部改回。",
           ar: "أولوية توليد البيانات، واستدعاء المصنع المخصّص، وخمسة أشكال ردود، وإعادة كل إعداد مُسّ.",
           fr: "Priorité de génération, appel de la fabrique désignée, cinq formes de rappel, et restauration de toute config modifiée.",
           ru: "Приоритет генерации, вызов назначенной фабрики, пять форм колбэков и возврат каждого тронутого конфига.",
@@ -565,7 +569,7 @@ export const SKILL_GROUPS: {
         name: { en: "Permission testing", zh: "权限测试", ar: "اختبار الصلاحيات", fr: "Test des permissions", ru: "Тестирование прав", es: "Pruebas de permisos" },
         desc: {
           en: "Assign roles first, then work the matrix: horizontal and vertical escalation, and data-scope at the data layer.",
-          zh: "先分配权限,再跑矩阵:横向与纵向越权,以及数据层的数据范围。",
+          zh: "先分配权限，再跑矩阵：横向与纵向越权，以及数据层的数据范围。",
           ar: "خصّص الأدوار أولاً، ثم اعمل على المصفوفة: تصعيد أفقي ورأسي، ونطاق البيانات في طبقة البيانات.",
           fr: "Assigner les rôles d'abord, puis travailler la matrice : escalade horizontale et verticale, et portée des données au niveau données.",
           ru: "Сначала назначить роли, потом матрица: горизонтальная и вертикальная эскалация и область данных на уровне данных.",
@@ -576,7 +580,7 @@ export const SKILL_GROUPS: {
         name: { en: "App & device testing", zh: "应用与设备测试", ar: "اختبار التطبيق والأجهزة", fr: "Test app & appareils", ru: "Тестирование приложений и устройств", es: "Pruebas de app y dispositivos" },
         desc: {
           en: "Edge cases, compatibility and native capabilities; multi-device comparison; redacted log bundles.",
-          zh: "异常场景、兼容性与原生能力;多机型对比;日志脱敏打包。",
+          zh: "异常场景、兼容性与原生能力；多机型对比；日志脱敏打包。",
           ar: "الحالات الحدّية والتوافق والقدرات الأصلية؛ مقارنة أجهزة متعددة؛ حزم سجلّات مُخفّاة.",
           fr: "Cas limites, compatibilité et capacités natives ; comparaison multi-appareils ; logs masqués en paquet.",
           ru: "Краевые случаи, совместимость и нативные возможности; сравнение устройств; пакеты логов с маскированием.",
@@ -587,7 +591,7 @@ export const SKILL_GROUPS: {
         name: { en: "Performance testing", zh: "性能测试", ar: "اختبار الأداء", fr: "Test de performance", ru: "Тестирование производительности", es: "Pruebas de rendimiento" },
         desc: {
           en: "A stable environment as the baseline, quantifiable recommendations, and a capped report-retention rule.",
-          zh: "以稳定环境为基准、给出可量化建议,并设报告保留上限。",
+          zh: "以稳定环境为基准、给出可量化建议，并设报告保留上限。",
           ar: "بيئة مستقرة كأساس، وتوصيات قابلة للقياس، وقاعدة حدّ أقصى للاحتفاظ بالتقارير.",
           fr: "Un environnement stable comme référence, des recommandations quantifiables, et une règle de rétention plafonnée.",
           ru: "Стабильная среда как база, измеримые рекомендации и правило лимита хранения отчётов.",
@@ -630,7 +634,7 @@ export const SKILL_GROUPS: {
         name: { en: "Bug retest", zh: "缺陷复测", ar: "إعادة اختبار العلل", fr: "Retest de bug", ru: "Ретест багов", es: "Retest de bugs" },
         desc: {
           en: "Read the developer's fix note, confirm it's deployed, then close, reactivate with evidence, or hold if blocked.",
-          zh: "先读研发修复说明、确认已部署,再关单、附证据重新激活,或阻塞则暂挂。",
+          zh: "先读研发修复说明、确认已部署，再关单、附证据重新激活，或阻塞则暂挂。",
           ar: "اقرأ ملاحظة إصلاح المطوّر، تأكّد من النشر، ثم أغلق، أو أعِد التفعيل بالأدلة، أو علّق إن كان محجوباً.",
           fr: "Lire la note de correctif du dev, confirmer le déploiement, puis clore, réactiver avec preuves, ou suspendre si bloqué.",
           ru: "Прочитать заметку об исправлении, подтвердить деплой, затем закрыть, реактивировать с доказательствами или отложить, если заблокировано.",
@@ -641,7 +645,7 @@ export const SKILL_GROUPS: {
         name: { en: "Defect manager", zh: "缺陷管理", ar: "مدير العيوب", fr: "Gestionnaire de défauts", ru: "Менеджер дефектов", es: "Gestor de defectos" },
         desc: {
           en: "The single read/write outlet for the defect system — filing, closing, reassigning, exporting; it never decides what's a bug.",
-          zh: "缺陷系统唯一读写出口——提单、关单、改派、导出;从不判定是不是 bug。",
+          zh: "缺陷系统唯一读写出口——提单、关单、改派、导出；从不判定是不是 bug。",
           ar: "المنفذ الوحيد للقراءة/الكتابة في نظام العيوب — تسجيل وإغلاق وإعادة إسناد وتصدير؛ ولا يقرّر ما هو العيب.",
           fr: "La seule sortie lecture/écriture du système de défauts — dépôt, clôture, réassignation, export ; ne décide jamais ce qui est un bug.",
           ru: "Единственный канал чтения/записи системы дефектов — заведение, закрытие, переназначение, экспорт; не решает, что баг.",
@@ -652,7 +656,7 @@ export const SKILL_GROUPS: {
         name: { en: "Weekly bug stats", zh: "周缺陷统计", ar: "إحصاءات العلل الأسبوعية", fr: "Stats bugs hebdo", ru: "Еженедельная статистика багов", es: "Estadísticas semanales de bugs" },
         desc: {
           en: "Weekly defect statistics computed on one consistent definition, so numbers compare week to week.",
-          zh: "周缺陷统计用统一口径计算,保证逐周可比。",
+          zh: "周缺陷统计用统一口径计算，保证逐周可比。",
           ar: "إحصاءات عيوب أسبوعية محسوبة بتعريف موحّد، فتصبح الأرقام قابلة للمقارنة أسبوعياً.",
           fr: "Statistiques hebdomadaires calculées sur une définition unique, pour comparer d'une semaine à l'autre.",
           ru: "Еженедельная статистика по единому определению, чтобы числа сравнивались неделя к неделе.",
@@ -668,7 +672,7 @@ export const SKILL_GROUPS: {
         name: { en: "Notifier", zh: "通知", ar: "المُشعِر", fr: "Notificateur", ru: "Уведомитель", es: "Notificador" },
         desc: {
           en: "The single messaging outlet: tone templates, one merged message per person, and a read-only contact list.",
-          zh: "唯一消息出口:语气模板、按人合并成一条、只读联系人名单。",
+          zh: "唯一消息出口：语气模板、按人合并成一条、只读联系人名单。",
           ar: "منفذ المراسلة الوحيد: قوالب نبرة، رسالة واحدة مدمجة لكل شخص، وقائمة اتصال للقراءة فقط.",
           fr: "La seule sortie de messagerie : modèles de ton, un message fusionné par personne, et une liste de contacts en lecture seule.",
           ru: "Единственный канал сообщений: шаблоны тона, одно объединённое сообщение на человека и список контактов только для чтения.",
@@ -679,7 +683,7 @@ export const SKILL_GROUPS: {
         name: { en: "Requirement watch", zh: "需求巡检", ar: "مراقبة المتطلبات", fr: "Veille des exigences", ru: "Наблюдение за требованиями", es: "Vigilancia de requisitos" },
         desc: {
           en: "Read-only patrol of the requirements channel, output framed as “impact on testing” — no duplicate alerts, no noise.",
-          zh: "需求群只读巡检,输出一律写成「对测试的影响」——不重复上轮,无更新不打扰。",
+          zh: "需求群只读巡检，输出一律写成「对测试的影响」——不重复上轮，无更新不打扰。",
           ar: "دورية للقراءة فقط لقناة المتطلبات، والمخرجات بصيغة «الأثر على الاختبار» — بلا تنبيهات مكرّرة ولا ضجيج.",
           fr: "Patrouille en lecture seule du canal des exigences, sortie formulée comme « impact sur les tests » — sans alertes en double ni bruit.",
           ru: "Патруль канала требований только для чтения, вывод в форме «влияние на тестирование» — без дублей и шума.",
@@ -695,7 +699,7 @@ export const SKILL_GROUPS: {
         name: { en: "Docs", zh: "文档", ar: "التوثيق", fr: "Docs", ru: "Документы", es: "Docs" },
         desc: {
           en: "The single knowledge-base outlet: weekly plans, defect ledgers, the pending-requirement list — all matching existing page formats.",
-          zh: "知识库唯一出口:周计划、缺陷台账、待测需求列表——格式都随以往页面。",
+          zh: "知识库唯一出口：周计划、缺陷台账、待测需求列表——格式都随以往页面。",
           ar: "المنفذ الوحيد لقاعدة المعرفة: خطط أسبوعية، سجلّات عيوب، قائمة المتطلبات المعلّقة — كلها بتنسيق الصفحات السابقة.",
           fr: "La seule sortie de la base de connaissances : plans hebdo, registres de défauts, liste des exigences en attente — au format des pages existantes.",
           ru: "Единственный канал базы знаний: недельные планы, реестры дефектов, список ожидающих требований — всё в формате прежних страниц.",
@@ -706,7 +710,7 @@ export const SKILL_GROUPS: {
         name: { en: "Release notes", zh: "发版小结", ar: "ملاحظات الإصدار", fr: "Notes de version", ru: "Заметки о релизе", es: "Notas de versión" },
         desc: {
           en: "Release summaries on a fixed format and a clear rule for what gets included.",
-          zh: "发版小结固定格式,并明确收录口径。",
+          zh: "发版小结固定格式，并明确收录口径。",
           ar: "ملخّصات إصدار بتنسيق ثابت وقاعدة واضحة لما يُدرَج.",
           fr: "Résumés de version au format fixe et une règle claire de ce qui est inclus.",
           ru: "Сводки релизов в фиксированном формате и чёткое правило, что включать.",
@@ -736,7 +740,7 @@ export const SKILL_GROUPS: {
 /* ---- Worked example: a fictional requirement run end to end. ---- */
 export const EXAMPLE_INTRO: Localized = {
   en: "A fictional requirement — “reserve a library book, auto-release after 48h, with cross-branch permissions and an external inter-library callback” — run through the whole roster to show the skills chained together.",
-  zh: "一个虚构需求——「预约图书、48 小时未取自动释放,含跨分馆权限与外部馆际互借回调」——完整走一遍整个名册,演示技能如何串起来。",
+  zh: "一个虚构需求——「预约图书、48 小时未取自动释放，含跨分馆权限与外部馆际互借回调」——完整走一遍整个名册，演示技能如何串起来。",
   ar: "متطلب افتراضي — «حجز كتاب في المكتبة، وإطلاق تلقائي بعد 48 ساعة، مع صلاحيات بين الفروع ونداء خارجي للإعارة بين المكتبات» — يُنفَّذ عبر كامل الفريق لإظهار تسلسل المهارات.",
   fr: "Une exigence fictive — « réserver un livre, libération auto après 48 h, avec permissions inter-sites et un rappel de prêt entre bibliothèques » — déroulée sur tout l'effectif pour montrer l'enchaînement des compétences.",
   ru: "Вымышленное требование — «бронь книги, авторелиз через 48 ч, права между филиалами и внешний колбэк межбиблиотечного обмена» — проводится через весь состав, чтобы показать сцепку навыков.",
@@ -756,7 +760,7 @@ export const EXAMPLE_STEPS: { n: string; title: Localized; body: Localized }[] =
     },
     body: {
       en: "Requirement-watch sees product mulling 48h → 72h. It's noted as “impact on testing,” not actioned — discussion-stage changes never rewrite cases.",
-      zh: "需求巡检看到产品在讨论 48 小时改 72 小时。只记为「对测试的影响」,不动用例——讨论中的变更绝不改用例。",
+      zh: "需求巡检看到产品在讨论 48 小时改 72 小时。只记为「对测试的影响」，不动用例——讨论中的变更绝不改用例。",
       ar: "ترصد مراقبة المتطلبات مناقشة المنتج تغيير 48 إلى 72 ساعة. يُسجَّل كـ«أثر على الاختبار» دون تنفيذ — تغييرات مرحلة النقاش لا تعيد كتابة الحالات.",
       fr: "La veille voit le produit hésiter 48 h → 72 h. C'est noté « impact sur les tests », non actionné — les changements en discussion ne réécrivent jamais les cas.",
       ru: "Наблюдение видит, что продукт обдумывает 48ч → 72ч. Это фиксируется как «влияние на тестирование», без действий — изменения на стадии обсуждения не переписывают кейсы.",
@@ -767,7 +771,7 @@ export const EXAMPLE_STEPS: { n: string; title: Localized; body: Localized }[] =
     n: "02",
     title: {
       en: "Lead splits, then cases are designed",
-      zh: "主管拆分,随后设计用例",
+      zh: "主管拆分，随后设计用例",
       ar: "المشرف يقسّم ثم تُصمَّم الحالات",
       fr: "Le superviseur découpe, puis les cas sont conçus",
       ru: "Руководитель делит, затем проектируются кейсы",
@@ -775,7 +779,7 @@ export const EXAMPLE_STEPS: { n: string; title: Localized; body: Localized }[] =
     },
     body: {
       en: "The lead turns one request into numbered subtasks. The coverage matrix yields 146 cases (P0 38 / P1 71 / P2 37); two gaps between spec and prototype are flagged as open questions.",
-      zh: "主管把一句需求拆成编号子任务。覆盖矩阵产出 146 条用例(P0 38 / P1 71 / P2 37);需求与原型的 2 处差异标为待确认。",
+      zh: "主管把一句需求拆成编号子任务。覆盖矩阵产出 146 条用例（P0 38 / P1 71 / P2 37）；需求与原型的 2 处差异标为待确认。",
       ar: "يحوّل المشرف الطلب إلى مهام مرقّمة. تنتج مصفوفة التغطية 146 حالة (P0 38 / P1 71 / P2 37)؛ وتُعلَّم فجوتان بين المواصفة والنموذج كأسئلة مفتوحة.",
       fr: "Le superviseur transforme la demande en sous-tâches numérotées. La matrice donne 146 cas (P0 38 / P1 71 / P2 37) ; deux écarts spec/maquette sont marqués comme questions ouvertes.",
       ru: "Руководитель превращает запрос в пронумерованные подзадачи. Матрица даёт 146 кейсов (P0 38 / P1 71 / P2 37); два расхождения спеки и прототипа помечены как открытые вопросы.",
@@ -794,7 +798,7 @@ export const EXAMPLE_STEPS: { n: string; title: Localized; body: Localized }[] =
     },
     body: {
       en: "50 holds with creation times straddling −47:59:59 … −48:00:01, a multi-IP race for the last copy, and five callback shapes. The global “max holds” config is set to 1, verified, and restored to 3.",
-      zh: "造 50 张取书单,创建时间卡在 −47:59:59 … −48:00:01;多 IP 抢最后一本;五种回调。全局「最大预约数」改成 1 验证后,立即改回 3。",
+      zh: "造 50 张取书单，创建时间卡在 −47:59:59 … −48:00:01；多 IP 抢最后一本；五种回调。全局「最大预约数」改成 1 验证后，立即改回 3。",
       ar: "50 حجزاً بأوقات إنشاء تحيط بـ −47:59:59 … −48:00:01، وسباق متعدّد العناوين على آخر نسخة، وخمسة أشكال نداء. يُضبط إعداد «أقصى حجوزات» إلى 1 ويُتحقَّق ثم يُعاد إلى 3.",
       fr: "50 réservations aux heures de création autour de −47:59:59 … −48:00:01, une course multi-IP pour le dernier exemplaire, et cinq formes de rappel. La config « max réservations » est mise à 1, vérifiée, puis remise à 3.",
       ru: "50 броней со временем создания вокруг −47:59:59 … −48:00:01, гонка нескольких IP за последний экземпляр и пять форм колбэков. Глобальный конфиг «макс. броней» ставится в 1, проверяется и возвращается в 3.",
@@ -805,7 +809,7 @@ export const EXAMPLE_STEPS: { n: string; title: Localized; body: Localized }[] =
     n: "04",
     title: {
       en: "Parallel execution, then verdicts",
-      zh: "并行执行,得出判定",
+      zh: "并行执行，得出判定",
       ar: "تنفيذ متوازٍ ثم أحكام",
       fr: "Exécution parallèle, puis verdicts",
       ru: "Параллельное выполнение, затем вердикты",
@@ -813,7 +817,7 @@ export const EXAMPLE_STEPS: { n: string; title: Localized; body: Localized }[] =
     },
     body: {
       en: "Three streams run at once: web + backend, two real devices, and the permission matrix. Result: 131 pass / 4 fail / 2 blocked / 9 skipped. A duplicate-callback double-charge is a clear miss → filed; a copy-text question the spec didn't cover → to me.",
-      zh: "三路并行:移动网页+后台、两台真机、权限矩阵。结果:通过 131 / 不通过 4 / 阻塞 2 / 未执行 9。重复回调导致扣两次额度,口径明确 → 直接提单;需求没写的文案问题 → 交我。",
+      zh: "三路并行：移动网页+后台、两台真机、权限矩阵。结果：通过 131 / 不通过 4 / 阻塞 2 / 未执行 9。重复回调导致扣两次额度，口径明确 → 直接提单；需求没写的文案问题 → 交我。",
       ar: "ثلاثة مسارات معاً: الويب + الخلفية، وجهازان حقيقيان، ومصفوفة الصلاحيات. النتيجة: 131 ناجح / 4 فاشل / 2 محجوب / 9 غير منفَّذ. خصم مزدوج بسبب نداء مكرّر خطأ واضح ← سُجِّل؛ وسؤال نصّي لم تغطّه المواصفة ← إليّ.",
       fr: "Trois flux en même temps : web + backend, deux appareils réels, et la matrice de permissions. Résultat : 131 passent / 4 échouent / 2 bloqués / 9 non exécutés. Un double débit par rappel dupliqué est un manquement net → consigné ; une question de libellé non couverte → à moi.",
       ru: "Три потока одновременно: веб + бэкенд, два реальных устройства и матрица прав. Итог: 131 прошёл / 4 нет / 2 заблокировано / 9 пропущено. Двойное списание из-за дубля колбэка — явный промах → заведено; вопрос по тексту, не покрытый спекой → мне.",
@@ -832,7 +836,7 @@ export const EXAMPLE_STEPS: { n: string; title: Localized; body: Localized }[] =
     },
     body: {
       en: "The defect assistant files with inline shots; notify sends one merged DM per engineer. Issue numbers match across chat, report, and the defect system; the report opens with the numbered suspected-issue list.",
-      zh: "缺陷助手内嵌截图提单;通知助手按人合并成一条私信。单号在聊天、报告、缺陷系统三处一致;报告开头是编号的疑似问题清单。",
+      zh: "缺陷助手内嵌截图提单；通知助手按人合并成一条私信。单号在聊天、报告、缺陷系统三处一致；报告开头是编号的疑似问题清单。",
       ar: "يسجّل مساعد العيوب بلقطات مضمّنة؛ ويرسل المُشعِر رسالة مدمجة لكل مهندس. تتطابق الأرقام عبر المحادثة والتقرير ونظام العيوب؛ ويبدأ التقرير بقائمة المشكلات المشتبهة المرقّمة.",
       fr: "L'assistant défauts dépose avec captures en ligne ; notify envoie un DM fusionné par ingénieur. Les numéros concordent entre chat, rapport et système de défauts ; le rapport s'ouvre sur la liste numérotée des problèmes suspectés.",
       ru: "Ассистент дефектов заводит со встроенными скриншотами; уведомитель шлёт по одному объединённому ЛС на инженера. Номера совпадают в чате, отчёте и системе дефектов; отчёт открывается нумерованным списком предполагаемых проблем.",
@@ -851,7 +855,7 @@ export const EXAMPLE_STEPS: { n: string; title: Localized; body: Localized }[] =
     },
     body: {
       en: "Two days later: read the developer's note, confirm deploy. One defect closes; one shows a stale front-end bundle (Last-Modified unchanged) → recorded “not deployed, pending,” not failed. The original report is updated in place.",
-      zh: "两天后:读研发说明、确认部署。一张关闭;一张前端包未更新(Last-Modified 没变)→ 记「未部署,待复测」,不判不通过。原报告就地更新。",
+      zh: "两天后：读研发说明、确认部署。一张关闭；一张前端包未更新（Last-Modified 没变）→ 记「未部署，待复测」，不判不通过。原报告就地更新。",
       ar: "بعد يومين: اقرأ ملاحظة المطوّر وأكّد النشر. يُغلق عيب؛ ويُظهر آخر حزمة واجهة قديمة (Last-Modified لم يتغيّر) ← يُسجَّل «لم يُنشر، معلّق» لا فاشلاً. ويُحدَّث التقرير الأصلي في مكانه.",
       fr: "Deux jours plus tard : lire la note du dev, confirmer le déploiement. Un défaut se clôt ; un autre montre un bundle front obsolète (Last-Modified inchangé) → noté « non déployé, en attente », non échoué. Le rapport d'origine est mis à jour sur place.",
       ru: "Через два дня: прочитать заметку разработчика, подтвердить деплой. Один дефект закрывается; другой показывает устаревший фронт-бандл (Last-Modified не изменился) → записано «не задеплоено, ожидает», не провал. Исходный отчёт обновляется на месте.",
