@@ -297,9 +297,9 @@ export const PRODUCTS: Product[] = [
     summary: { en: "An open API over Docker Hub's public numbers: pulls, stars, tags, daily history and comparisons, with SVG cards and badges for a README. It also gathers the ClawHub and GitHub figures shown on this site.", zh: "一个面向 Docker Hub 公开数据的开放 API：拉取量、星标、标签、每日历史与账号对比，还有能直接放进 README 的 SVG 卡片和徽章。本站展示的 ClawHub 与 GitHub 数据也由它汇总。", ar: "واجهة مفتوحة لأرقام Docker Hub العامة: السحب والنجوم والوسوم والتاريخ اليومي والمقارنات، مع بطاقات SVG وشارات لملف README. وتجمع أيضاً أرقام ClawHub وGitHub المعروضة في هذا الموقع.", fr: "Une API ouverte sur les chiffres publics de Docker Hub : pulls, étoiles, tags, historique quotidien et comparaisons, avec cartes SVG et badges pour un README. Elle rassemble aussi les chiffres ClawHub et GitHub affichés sur ce site.", ru: "Открытый API к публичным данным Docker Hub: загрузки, звёзды, теги, ежедневная история и сравнения, а также SVG-карточки и бейджи для README. Он же собирает показанные на этом сайте цифры ClawHub и GitHub.", es: "Una API abierta sobre las cifras públicas de Docker Hub: pulls, estrellas, etiquetas, historial diario y comparaciones, con tarjetas SVG e insignias para un README. También reúne las cifras de ClawHub y GitHub que ves en este sitio." },
     specs: [
       { label: loc("Interface", "接口形态", "الواجهة", "Interface", "Интерфейс", "Interfaz"), value: loc("REST · SVG · Shields", "REST · SVG · Shields", "REST · SVG · Shields", "REST · SVG · Shields", "REST · SVG · Shields", "REST · SVG · Shields") },
-      { label: loc("Endpoints", "接口数", "نقاط النهاية", "Points d'accès", "Эндпоинты", "Endpoints"), value: loc("21, described in OpenAPI", "21 个，均有 OpenAPI 说明", "21، موصوفة في OpenAPI", "21, décrits en OpenAPI", "21, описаны в OpenAPI", "21, descritos en OpenAPI") },
+      { label: loc("Endpoints", "接口数", "نقاط النهاية", "Points d'accès", "Эндпоинты", "Endpoints"), value: loc("30, described in OpenAPI", "30 个，均有 OpenAPI 说明", "30، موصوفة في OpenAPI", "30, décrits en OpenAPI", "30, описаны в OpenAPI", "30, descritos en OpenAPI") },
       { label: loc("Cache", "缓存", "التخزين المؤقت", "Cache", "Кэш", "Caché"), value: loc("2 minutes", "2 分钟", "دقيقتان", "2 minutes", "2 минуты", "2 minutos") },
-      { label: loc("Rate limit", "限流", "حدّ المعدّل", "Limite", "Лимит", "Límite"), value: loc("100 an hour per address", "每个 IP 每小时 100 次", "100 في الساعة لكل عنوان", "100 par heure et par adresse", "100 в час на адрес", "100 por hora y dirección") },
+      { label: loc("Rate limit", "限流", "حدّ المعدّل", "Limite", "Лимит", "Límite"), value: loc("60 a minute per address", "每个 IP 每分钟 60 次", "60 في الدقيقة لكل عنوان", "60 par minute et par adresse", "60 в минуту на адрес", "60 por minuto y dirección") },
       { label: loc("Runs on", "可部署到", "يعمل على", "Tourne sur", "Работает на", "Funciona en"), value: loc("Vercel · Cloudflare Workers", "Vercel · Cloudflare Workers", "Vercel · Cloudflare Workers", "Vercel · Cloudflare Workers", "Vercel · Cloudflare Workers", "Vercel · Cloudflare Workers") },
       { label: loc("Licence", "许可协议", "الرخصة", "Licence", "Лицензия", "Licencia"), value: loc("MIT", "MIT", "MIT", "MIT", "MIT", "MIT") },
     ],
@@ -325,7 +325,7 @@ export const PRODUCTS: Product[] = [
     },
     live: {
       label: loc("Open the console", "打开控制台", "افتح وحدة التحكم", "Ouvrir la console", "Открыть консоль", "Abrir la consola"),
-      href: "https://docker-hub-pull-counter.vercel.app",
+      href: "https://open.xuxuclassmate.com",
     },
   },
   {

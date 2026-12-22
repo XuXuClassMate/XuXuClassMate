@@ -329,14 +329,14 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
       {
         title: loc("Cards and badges for a README", "README 里直接用的卡片和徽章", "بطاقات وشارات لملف README", "Cartes et badges pour un README", "Карточки и бейджи для README", "Tarjetas e insignias para un README"),
         body: loc(
-          "Paste one image link and the numbers stay current, with no build step. Stat cards come in five styles, there is a trend card with a sparkline, and pulls, stars and growth work as Shields badges. The embed endpoint writes the Markdown for you.",
-          "贴一个图片链接，数字就会自己更新，不用构建。统计卡片有五种样式，还有带走势线的趋势卡；拉取量、星标和增长都能做成 Shields 徽章。嵌入接口会直接把 Markdown 写好给你。",
-          "الصق رابط صورة واحداً فتبقى الأرقام محدّثة دون خطوة بناء. تأتي البطاقات بخمسة أنماط، وهناك بطاقة اتجاه بخط بياني صغير، وتعمل عمليات السحب والنجوم والنمو كشارات Shields. وتكتب نقطة التضمين الـMarkdown نيابةً عنك.",
-          "Collez un lien d'image et les chiffres restent à jour, sans étape de build. Les cartes existent en cinq styles, une carte de tendance affiche une courbe, et pulls, étoiles et croissance fonctionnent comme badges Shields. Le point d'accès embed écrit le Markdown pour vous.",
-          "Вставьте одну ссылку на картинку — и цифры остаются свежими без сборки. У карточек пять стилей, есть карточка тренда с графиком, а загрузки, звёзды и рост работают как бейджи Shields. Эндпоинт embed сам пишет Markdown.",
-          "Pega un enlace de imagen y las cifras se mantienen al día, sin compilar nada. Las tarjetas tienen cinco estilos, hay una de tendencia con minigráfico, y pulls, estrellas y crecimiento funcionan como insignias Shields. El endpoint embed te escribe el Markdown.",
+          "Paste one image link and the numbers stay current, with no build step. Stat cards come in six styles, there is a trend card with a sparkline, and pulls, stars and growth work as Shields badges. The embed endpoint writes the Markdown for you.",
+          "贴一个图片链接，数字就会自己更新，不用构建。统计卡片有六种样式，还有带走势线的趋势卡；拉取量、星标和增长都能做成 Shields 徽章。嵌入接口会直接把 Markdown 写好给你。",
+          "الصق رابط صورة واحداً فتبقى الأرقام محدّثة دون خطوة بناء. تأتي البطاقات بستة أنماط، وهناك بطاقة اتجاه بخط بياني صغير، وتعمل عمليات السحب والنجوم والنمو كشارات Shields. وتكتب نقطة التضمين الـMarkdown نيابةً عنك.",
+          "Collez un lien d'image et les chiffres restent à jour, sans étape de build. Les cartes existent en six styles, une carte de tendance affiche une courbe, et pulls, étoiles et croissance fonctionnent comme badges Shields. Le point d'accès embed écrit le Markdown pour vous.",
+          "Вставьте одну ссылку на картинку — и цифры остаются свежими без сборки. У карточек шесть стилей, есть карточка тренда с графиком, а загрузки, звёзды и рост работают как бейджи Shields. Эндпоинт embed сам пишет Markdown.",
+          "Pega un enlace de imagen y las cifras se mantienen al día, sin compilar nada. Las tarjetas tienen seis estilos, hay una de tendencia con minigráfico, y pulls, estrellas y crecimiento funcionan como insignias Shields. El endpoint embed te escribe el Markdown.",
         ),
-        visual: { kind: "chips", chips: ["gradient", "minimal", "dark", "light", "github", "trend", "Shields"], note: loc("Five card styles, a trend card and badges", "五种卡片样式、趋势卡和徽章", "خمسة أنماط وبطاقة اتجاه وشارات", "Cinq styles, une carte de tendance et des badges", "Пять стилей, карточка тренда и бейджи", "Cinco estilos, una tarjeta de tendencia e insignias") },
+        visual: { kind: "chips", chips: ["gradient", "minimal", "dark", "light", "github", "compact", "trend", "Shields"], note: loc("Six card styles, a trend card and badges", "六种卡片样式、趋势卡和徽章", "ستة أنماط وبطاقة اتجاه وشارات", "Six styles, une carte de tendance et des badges", "Шесть стилей, карточка тренда и бейджи", "Seis estilos, una tarjeta de tendencia e insignias") },
       },
       {
         title: loc("The history Docker Hub does not keep", "Docker Hub 不保留的历史", "التاريخ الذي لا يحفظه Docker Hub", "L'historique que Docker Hub ne garde pas", "История, которую Docker Hub не хранит", "El historial que Docker Hub no guarda"),
@@ -363,19 +363,19 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
       {
         title: loc("Open, with fair limits", "开放使用，限流清楚", "مفتوح بحدود واضحة", "Ouvert, avec des limites claires", "Открыто, с понятными лимитами", "Abierto, con límites claros"),
         body: loc(
-          "No sign-up and no key. Answers are cached for two minutes, and fresh=1 skips the cache when you need the newest figure. Each address gets 100 requests an hour; after that the API answers 429 and says how long to wait. Every endpoint is described in an OpenAPI file and can be tried in the web console.",
-          "不用注册，也不用密钥。结果缓存两分钟，需要最新数字时加 fresh=1 跳过缓存。每个 IP 每小时 100 次，超出后返回 429 并告诉你要等多久。所有接口都写进了 OpenAPI 文件，也能在网页控制台里直接试。",
-          "لا تسجيل ولا مفتاح. تُخزَّن الإجابات مؤقتاً دقيقتين، ويتجاوز fresh=1 التخزين حين تحتاج أحدث رقم. لكل عنوان 100 طلب في الساعة، وبعدها تجيب الواجهة بـ429 وتخبرك بمدة الانتظار. وكل النقاط موصوفة في ملف OpenAPI ويمكن تجربتها في وحدة التحكم.",
-          "Ni inscription ni clé. Les réponses sont en cache deux minutes, et fresh=1 le contourne si vous voulez le dernier chiffre. Chaque adresse a droit à 100 requêtes par heure ; au-delà, l'API répond 429 et indique l'attente. Tout est décrit dans un fichier OpenAPI et testable dans la console web.",
-          "Без регистрации и ключа. Ответы кэшируются на две минуты, а fresh=1 обходит кэш, когда нужна самая свежая цифра. На адрес приходится 100 запросов в час, затем API отвечает 429 и сообщает, сколько ждать. Все эндпоинты описаны в файле OpenAPI, их можно попробовать в веб-консоли.",
-          "Sin registro ni clave. Las respuestas se guardan en caché dos minutos, y fresh=1 la evita cuando quieres el último dato. Cada dirección tiene 100 peticiones por hora; después la API responde 429 e indica cuánto esperar. Todo está descrito en un archivo OpenAPI y se puede probar en la consola web.",
+          "No sign-up and no key. Answers are cached for two minutes, and fresh=1 skips the cache when you need the newest figure. Cached answers are free; beyond them each address gets 60 requests a minute, then the API answers 429 and says how long to wait. Every endpoint is described in an OpenAPI file and can be tried in the web console.",
+          "不用注册，也不用密钥。结果缓存两分钟，需要最新数字时加 fresh=1 跳过缓存。命中缓存不计次数，其余请求每个 IP 每分钟 60 次，超出后返回 429 并告诉你要等多久。所有接口都写进了 OpenAPI 文件，也能在网页控制台里直接试。",
+          "لا تسجيل ولا مفتاح. تُخزَّن الإجابات مؤقتاً دقيقتين، ويتجاوز fresh=1 التخزين حين تحتاج أحدث رقم. الإجابات المخزّنة لا تُحسب، ولما عداها 60 طلباً في الدقيقة لكل عنوان، وبعدها تجيب الواجهة بـ429 وتخبرك بمدة الانتظار. وكل النقاط موصوفة في ملف OpenAPI ويمكن تجربتها في وحدة التحكم.",
+          "Ni inscription ni clé. Les réponses sont en cache deux minutes, et fresh=1 le contourne si vous voulez le dernier chiffre. Les réponses en cache ne comptent pas ; pour le reste, chaque adresse a droit à 60 requêtes par minute. Au-delà, l'API répond 429 et indique l'attente. Tout est décrit dans un fichier OpenAPI et testable dans la console web.",
+          "Без регистрации и ключа. Ответы кэшируются на две минуты, а fresh=1 обходит кэш, когда нужна самая свежая цифра. Ответы из кэша не считаются, на остальные даётся 60 запросов в минуту с адреса, затем API отвечает 429 и сообщает, сколько ждать. Все эндпоинты описаны в файле OpenAPI, их можно попробовать в веб-консоли.",
+          "Sin registro ni clave. Las respuestas se guardan en caché dos minutos, y fresh=1 la evita cuando quieres el último dato. Las respuestas en caché no cuentan; para el resto, cada dirección tiene 60 peticiones por minuto. Después la API responde 429 e indica cuánto esperar. Todo está descrito en un archivo OpenAPI y se puede probar en la consola web.",
         ),
         visual: {
           kind: "rows",
           rows: [
             { label: loc("API key", "API 密钥", "مفتاح API", "Clé API", "API-ключ", "Clave API"), value: loc("not needed", "不需要", "غير مطلوب", "inutile", "не нужен", "no hace falta") },
             { label: loc("Cache", "缓存", "التخزين المؤقت", "Cache", "Кэш", "Caché"), value: loc("2 minutes", "2 分钟", "دقيقتان", "2 minutes", "2 минуты", "2 minutos") },
-            { label: loc("Limit per address", "单个 IP 限额", "الحد لكل عنوان", "Limite par adresse", "Лимит на адрес", "Límite por dirección"), value: loc("100 an hour", "每小时 100 次", "100 في الساعة", "100 par heure", "100 в час", "100 por hora") },
+            { label: loc("Limit per address", "单个 IP 限额", "الحد لكل عنوان", "Limite par adresse", "Лимит на адрес", "Límite por dirección"), value: loc("60 a minute", "每分钟 60 次", "60 في الدقيقة", "60 par minute", "60 в минуту", "60 por minuto") },
             { label: loc("Over the limit", "超出限额", "عند التجاوز", "Au-delà", "Сверх лимита", "Por encima"), value: "HTTP 429" },
           ],
         },
@@ -384,9 +384,9 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
     start: {
       intro: loc("Swap in any public Docker Hub username.", "把用户名换成任意公开的 Docker Hub 账号即可。", "استبدل اسم المستخدم بأي حساب Docker Hub عام.", "Remplacez par n'importe quel nom d'utilisateur Docker Hub public.", "Подставьте любое публичное имя пользователя Docker Hub.", "Cambia el nombre por cualquier usuario público de Docker Hub."),
       steps: [
-        { title: loc("Get an account's totals", "查一个账号的总量", "احصل على إجماليات حساب", "Obtenir les totaux d'un compte", "Получите итоги аккаунта", "Obtén los totales de una cuenta"), label: "curl", code: "curl 'https://docker-hub-pull-counter.vercel.app/api/user/stats?username=xuxuclassmate'" },
-        { title: loc("Put a live card in a README", "在 README 里放一张实时卡片", "ضع بطاقة حيّة في README", "Mettre une carte dynamique dans un README", "Добавьте живую карточку в README", "Pon una tarjeta en vivo en un README"), label: "Markdown", code: "![Docker Hub](https://docker-hub-pull-counter.vercel.app/api/docker-stats?username=xuxuclassmate&style=github)" },
-        { title: loc("Compare two accounts", "比较两个账号", "قارن بين حسابين", "Comparer deux comptes", "Сравните два аккаунта", "Compara dos cuentas"), label: "curl", code: "curl 'https://docker-hub-pull-counter.vercel.app/api/compare?usernames=library,bitnami'" },
+        { title: loc("Get an account's totals", "查一个账号的总量", "احصل على إجماليات حساب", "Obtenir les totaux d'un compte", "Получите итоги аккаунта", "Obtén los totales de una cuenta"), label: "curl", code: "curl 'https://open.xuxuclassmate.com/api/user/stats?username=xuxuclassmate'" },
+        { title: loc("Put a live card in a README", "在 README 里放一张实时卡片", "ضع بطاقة حيّة في README", "Mettre une carte dynamique dans un README", "Добавьте живую карточку в README", "Pon una tarjeta en vivo en un README"), label: "Markdown", code: "![Docker Hub](https://open.xuxuclassmate.com/api/docker-stats?username=xuxuclassmate&style=github)" },
+        { title: loc("Compare two accounts", "比较两个账号", "قارن بين حسابين", "Comparer deux comptes", "Сравните два аккаунта", "Compara dos cuentas"), label: "curl", code: "curl 'https://open.xuxuclassmate.com/api/compare?usernames=library,bitnami'" },
       ],
     },
     faq: [

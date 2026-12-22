@@ -21,17 +21,11 @@ export type Stats = {
   pvLast30d: number;
   /** Views per day, oldest first, today last. */
   pvHistory: number[];
-  scans30d: number;
+  /** Requests Cloudflare blocked or challenged in 30 days; null until measured ones arrive. */
+  security: { total: number; blocked: number; challenged: number } | null;
   /** Total Docker pulls per day, oldest first. */
   history: number[];
 };
-
-/**
- * The gateway stores one scan count, taken from Cloudflare on this day, and serves
- * it until something newer is written. While it still serves that value the site
- * dates it instead of calling it "last 30 days".
- */
-export const SCAN_SNAPSHOT = { value: 400960, date: "2026-11-26" };
 
 // Real values read on 2026-12-22. They stand in until the live ones arrive, so the
 // static HTML never shows zeros and the count-up lands without a visible jump.
@@ -49,7 +43,8 @@ const FALLBACK: Stats = {
   pvToday: 5,
   pvLast30d: 926,
   pvHistory: [0, 0, 0, 154, 137, 36, 40, 48, 48, 22, 17, 26, 30, 22, 27, 21, 30, 14, 37, 15, 19, 17, 25, 41, 12, 12, 14, 30, 27, 5],
-  scans30d: SCAN_SNAPSHOT.value,
+  // No stand-in here: this figure is shown only when it has been measured.
+  security: null,
   history: [
     84569, 84846, 85135, 85636, 86471, 86899, 87287, 87451, 88001, 88426,
     88699, 88917, 89318, 89473, 89676, 89969, 90245, 90465, 90795, 91009,
@@ -105,7 +100,7 @@ export function useLiveNumbers(): { data: Stats; live: boolean } {
       .then((v) => {
         if (sig.aborted || !v) return;
         const views = Number(v.total) || 0;
-        const scans = Number(v.scans30d) || 0;
+        const sec = Number(v.security?.total) > 0 ? v.security : null;
         const last30 = Number(v.last30d) || 0;
         const pvHist = series(v.history);
         if (views > 0) {
@@ -121,7 +116,9 @@ export function useLiveNumbers(): { data: Stats; live: boolean } {
           pvToday: views > 0 ? Number(v.today) || 0 : d.pvToday,
           pvLast30d: last30 > 0 ? last30 : d.pvLast30d,
           pvHistory: pvHist.length > 1 ? pvHist : d.pvHistory,
-          scans30d: scans > 0 ? scans : d.scans30d,
+          security: sec
+            ? { total: Number(sec.total), blocked: Number(sec.blocked) || 0, challenged: Number(sec.challenged) || 0 }
+            : d.security,
         }));
       })
       .catch(() => {});

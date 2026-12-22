@@ -7,8 +7,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import Link from "next/link";
-import { HTML_LANG, useLang, useTx } from "@/components/i18n";
-import { SCAN_SNAPSHOT, useLiveNumbers } from "@/components/use-live-numbers";
+import { useLang, useTx } from "@/components/i18n";
+import { useLiveNumbers } from "@/components/use-live-numbers";
 import { formatCompactCount, formatCount } from "@/lib/format-number";
 import { Icon, type IconName } from "@/components/icons";
 
@@ -176,7 +176,7 @@ export function LiveStats() {
   const ghIssues = useCountUp(data.ghIssues, reduce);
   const views = useCountUp(data.pageViews, reduce);
   const pvLast30 = useCountUp(data.pvLast30d, reduce);
-  const scans = useCountUp(data.scans30d, reduce);
+  const scans = useCountUp(data.security?.total ?? 0, reduce);
 
   const fmtHero = (n: number) => formatCompactCount(n, lang, 1_000_000);
   const fmt = (n: number) => formatCompactCount(n, lang, 10_000);
@@ -202,8 +202,16 @@ export function LiveStats() {
     publicImages: tx({ en: data.images === 1 ? "public image" : "public images", zh: "个公开镜像", ar: "صورة عامة", fr: data.images === 1 ? "image publique" : "images publiques", ru: "публичных образов", es: data.images === 1 ? "imagen pública" : "imágenes públicas" }),
   };
 
-  const day = new Intl.DateTimeFormat(HTML_LANG[lang], { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(SCAN_SNAPSHOT.date));
-  const scanSpan = tx({ en: `30 days to ${day}`, zh: `截至${day}的 30 天`, ar: `30 يوماً حتى ${day}`, fr: `30 jours jusqu'au ${day}`, ru: `30 дней до ${day}`, es: `30 días hasta el ${day}` });
+  const blocked = fmt(data.security?.blocked ?? 0);
+  const challenged = fmt(data.security?.challenged ?? 0);
+  const securitySplit = tx({
+    en: `${blocked} blocked, ${challenged} challenged`,
+    zh: `拦截 ${blocked}，验证 ${challenged}`,
+    ar: `${blocked} محظور، ${challenged} للتحقق`,
+    fr: `${blocked} bloquées, ${challenged} vérifiées`,
+    ru: `${blocked} отклонено, ${challenged} на проверке`,
+    es: `${blocked} bloqueadas, ${challenged} verificadas`,
+  });
   const today = formatCount(data.pvToday, lang);
   const pvToday = tx({ en: `${today} today`, zh: `今天 ${today} 次`, ar: `${today} اليوم`, fr: `${today} aujourd'hui`, ru: `${today} сегодня`, es: `${today} hoy` });
   const added = data.history.length > 1 ? data.history[data.history.length - 1] - data.history[data.history.length - 2] : 0;
@@ -223,10 +231,10 @@ export function LiveStats() {
       icon: "permissions",
       href: "/stats#security",
       color: "var(--c-indigo)",
-      value: fmt(scans),
-      exact: formatCount(data.scans30d, lang),
-      label: tx({ en: "Malicious scans blocked", zh: "恶意扫描拦截", ar: "عمليات فحص خبيثة محظورة", fr: "Scans malveillants bloqués", ru: "Заблокировано сканирований", es: "Escaneos maliciosos bloqueados" }),
-      sub: data.scans30d === SCAN_SNAPSHOT.value ? scanSpan : `${t.last30} · ${t.allDomains}`,
+      value: data.security ? fmt(scans) : "—",
+      exact: data.security ? formatCount(data.security.total, lang) : "",
+      label: tx({ en: "Suspicious requests stopped", zh: "可疑请求拦截", ar: "طلبات مشبوهة أُوقفت", fr: "Requêtes suspectes arrêtées", ru: "Остановлено подозрительных запросов", es: "Peticiones sospechosas detenidas" }),
+      sub: data.security ? `${t.last30} · ${securitySplit}` : t.last30,
     },
     {
       icon: "download",
@@ -244,7 +252,7 @@ export function LiveStats() {
       value: fmt(apiCalls),
       exact: formatCount(data.apiCalls, lang),
       label: tx({ en: "API calls served", zh: "API 调用量", ar: "طلبات API مُخدّمة", fr: "Appels API servis", ru: "Обработано API-запросов", es: "Llamadas API servidas" }),
-      sub: tx({ en: "21 public endpoints", zh: "21 个公开接口", ar: "21 نقطة وصول عامة", fr: "21 points d'accès publics", ru: "21 публичный эндпоинт", es: "21 endpoints públicos" }),
+      sub: tx({ en: "30 public endpoints", zh: "30 个公开接口", ar: "30 نقطة وصول عامة", fr: "30 points d'accès publics", ru: "30 публичных эндпоинтов", es: "30 endpoints públicos" }),
     },
     {
       icon: "code",

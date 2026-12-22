@@ -4,22 +4,9 @@ import { useEffect, useState } from "react";
 import { useLang, useTx, type Localized } from "@/components/i18n";
 import { formatCompactCount, formatCount } from "@/lib/format-number";
 
-const GW = "https://docker-hub-pull-counter.vercel.app";
+const GW = "https://open.xuxuclassmate.com";
 const USER = "xuxuclassmate";
 const CLAW = "https://clawhub.ai/api/v1/skills/";
-const CLAW_SLUGS = [
-  "skill-publishing",
-  "free-api-discovery",
-  "feishu-setup-troubleshooting",
-  "ai-testcase-generator",
-  "stock-monitor-fixed",
-  "stock-analysis-fixed",
-  "test-master-fixed",
-  "trading-assistant-core",
-  "whisper-voice-transcription",
-  "custom-mail-skill",
-];
-
 type Kind = "docker-pulls" | "api-calls" | "claw-total" | "claw-skill";
 
 async function fetchValue(kind: Kind, slug: string | undefined, signal: AbortSignal) {
@@ -33,22 +20,12 @@ async function fetchValue(kind: Kind, slug: string | undefined, signal: AbortSig
     return Number(g?.totalCalls) || null;
   }
   if (kind === "claw-skill" && slug) {
-    const d = await json(`${CLAW}${slug}`);
+    const d = await json(`${CLAW}${slug}?owner=${USER}`);
     return d?.owner?.handle === USER ? Number(d?.skill?.stats?.downloads) || null : null;
   }
   if (kind === "claw-total") {
-    const settled = await Promise.allSettled(CLAW_SLUGS.map((s) => json(`${CLAW}${s}`)));
-    let total = 0;
-    let ok = 0;
-    for (const r of settled) {
-      if (r.status !== "fulfilled") continue;
-      const d = r.value;
-      if (d?.owner?.handle === USER && typeof d?.skill?.stats?.downloads === "number") {
-        total += d.skill.stats.downloads;
-        ok += 1;
-      }
-    }
-    return ok > 0 ? total : null;
+    const p = await json(`${GW}/api/portfolio`);
+    return Number(p?.clawDownloads) || null;
   }
   return null;
 }

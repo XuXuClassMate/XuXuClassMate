@@ -3,16 +3,26 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { HTML_LANG, useLang, useTx, type Localized } from "@/components/i18n";
 import { Icon, type IconName } from "@/components/icons";
-import { SCAN_SNAPSHOT, useLiveNumbers } from "@/components/use-live-numbers";
+import { useLiveNumbers } from "@/components/use-live-numbers";
 import { formatCount } from "@/lib/format-number";
 import { cn } from "@/lib/utils";
 import { loc } from "@/lib/notes/shared";
 
-const API = "https://docker-hub-pull-counter.vercel.app";
-const CLAW = "https://clawhub.ai/api/v1/skills/";
+const API = "https://open.xuxuclassmate.com";
 const USER = "xuxuclassmate";
 
 type Row = { name: string; count: number };
+type Security = { total: number; blocked: number; challenged: number; to: string; daily: number[]; countries: Row[] };
+
+/** Cloudflare sends ISO codes, plus T1 for Tor and XX for unknown, which have no country name. */
+function countryName(code: string, locale: string) {
+  if (code === "T1") return "Tor";
+  try {
+    return /^[A-Z]{2}$/.test(code) && code !== "XX" ? (new Intl.DisplayNames(locale, { type: "region" }).of(code) ?? code) : code;
+  } catch {
+    return code;
+  }
+}
 
 // Real values read on 2026-12-22, shown until the live ones arrive.
 const IMAGES: Row[] = Object.entries({
@@ -44,6 +54,7 @@ function useBreakdowns() {
   const [images, setImages] = useState(IMAGES);
   const [skills, setSkills] = useState(SKILLS);
   const [endpoints, setEndpoints] = useState(ENDPOINTS);
+  const [security, setSecurity] = useState<Security | null>(null);
 
   useEffect(() => {
     const ac = new AbortController();
@@ -69,20 +80,36 @@ function useBreakdowns() {
       })
       .catch(() => {});
 
-    Promise.allSettled(SKILLS.map((s) => get(CLAW + s.slug))).then((all) => {
-      if (ac.signal.aborted) return;
-      const rows = SKILLS.map((s, i) => {
-        const r = all[i];
-        const n = r.status === "fulfilled" && r.value?.owner?.handle === USER ? Number(r.value.skill?.stats?.downloads) : 0;
-        return n > 0 ? { ...s, count: n } : s;
-      });
-      setSkills(rows.sort(byCount));
-    });
+    get(`${API}/api/clawhub`)
+      .then((d) => {
+        const rows = ((d?.items ?? []) as { kind: string; id: string; name: string; downloads: number }[])
+          .map((x) => {
+            const skill = x.kind === "skill";
+            return { slug: skill ? x.id : "", name: skill ? x.name : `${x.name} (plugin)`, count: Number(x.downloads) || 0 };
+          })
+          .filter((x) => x.count > 0);
+        if (rows.length) setSkills(rows.sort(byCount));
+      })
+      .catch(() => {});
+
+    get(`${API}/api/security`)
+      .then((d) => {
+        if (!(Number(d?.total) > 0) || !Array.isArray(d.daily)) return;
+        setSecurity({
+          total: Number(d.total),
+          blocked: Number(d.blocked) || 0,
+          challenged: Number(d.challenged) || 0,
+          to: String(d.to),
+          daily: d.daily.map((x: { blocked: number; challenged: number }) => (Number(x.blocked) || 0) + (Number(x.challenged) || 0)),
+          countries: (d.countries ?? []).map((x: { country: string; requests: number }) => ({ name: x.country, count: Number(x.requests) || 0 })),
+        });
+      })
+      .catch(() => {});
 
     return () => ac.abort();
   }, []);
 
-  return { images, skills, endpoints };
+  return { images, skills, endpoints, security };
 }
 
 /** Bars with their names and values written out, so no hover is needed to read them. */
@@ -251,7 +278,10 @@ const TX = {
   claw: loc("ClawHub downloads", "ClawHub 下载量", "تنزيلات ClawHub", "Téléchargements ClawHub", "Загрузки ClawHub", "Descargas de ClawHub"),
   api: loc("API calls served", "API 调用量", "طلبات API المخدّمة", "Appels API servis", "Обработано API-запросов", "Llamadas API servidas"),
   github: loc("GitHub issues opened", "GitHub 提交的 issues", "مشكلات GitHub المفتوحة", "Issues GitHub ouvertes", "Issues на GitHub", "Issues abiertas en GitHub"),
-  security: loc("Malicious scans blocked", "恶意扫描拦截", "عمليات فحص خبيثة محظورة", "Scans malveillants bloqués", "Заблокировано сканирований", "Escaneos maliciosos bloqueados"),
+  security: loc("Suspicious requests stopped", "可疑请求拦截", "طلبات مشبوهة أُوقفت", "Requêtes suspectes arrêtées", "Остановлено подозрительных запросов", "Peticiones sospechosas detenidas"),
+  stoppedPerDay: loc("Stopped per day", "每日拦截", "الموقوفة يومياً", "Arrêtées par jour", "Остановлено по дням", "Detenidas por día"),
+  stoppedUnit: loc("requests stopped", "次请求被拦下", "طلب أُوقف", "requêtes arrêtées", "запросов остановлено", "peticiones detenidas"),
+  byCountry: loc("By country or region", "按国家或地区", "حسب البلد أو المنطقة", "Par pays ou région", "По странам и регионам", "Por país o región"),
   perDay: loc("New pulls a day", "每日新增拉取", "عمليات السحب الجديدة يومياً", "Nouveaux pulls par jour", "Новые загрузки по дням", "Pulls nuevos por día"),
   byImage: loc("By image", "按镜像", "حسب الصورة", "Par image", "По образам", "Por imagen"),
   clawNote: loc(
@@ -276,7 +306,7 @@ export function StatsBoard() {
   const tx = useTx();
   const { lang } = useLang();
   const { data, live } = useLiveNumbers();
-  const { images, skills, endpoints } = useBreakdowns();
+  const { images, skills, endpoints, security } = useBreakdowns();
   // The clock is read after mount: the exported HTML was built on some earlier day.
   const [today, setToday] = useState(() => new Date("2026-12-22T00:00:00Z"));
   // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -284,8 +314,6 @@ export function StatsBoard() {
 
   const n = (v: number) => formatCount(v, lang);
   const daily = data.history.slice(1).map((v, i) => Math.max(0, v - data.history[i]));
-  const snapshot = data.scans30d === SCAN_SNAPSHOT.value;
-  const day = new Intl.DateTimeFormat(HTML_LANG[lang], { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(SCAN_SNAPSHOT.date));
 
   const jump: { id: string; label: Localized }[] = [
     { id: "views", label: TX.views },
@@ -381,7 +409,10 @@ export function StatsBoard() {
             <RankBars
               rows={skills}
               color="var(--c-purple)"
-              hrefOf={(r) => `https://clawhub.ai/${USER}/skills/${skills.find((s) => s.name === r.name)?.slug ?? ""}`}
+              hrefOf={(r) => {
+                const slug = skills.find((s) => s.name === r.name)?.slug;
+                return `https://clawhub.ai/${USER}${slug ? `/skills/${slug}` : ""}`;
+              }}
             />
           </Section>
 
@@ -425,27 +456,43 @@ export function StatsBoard() {
             icon="permissions"
             color="var(--c-indigo)"
             title={TX.security}
-            total={n(data.scans30d)}
+            total={security ? n(security.total) : data.security ? n(data.security.total) : "—"}
             note={
-              snapshot
+              security
                 ? tx(loc(
-                    `Requests that Cloudflare identified as malicious scans across all domains in the 30 days to ${day}. This is a snapshot from that day, not a live figure.`,
-                    `截至${day}的 30 天内，Cloudflare 在全部域名上识别出的恶意扫描请求。这是当天的快照，不是实时数字。`,
-                    `طلبات صنّفتها Cloudflare عمليات فحص خبيثة عبر كل النطاقات خلال 30 يوماً حتى ${day}. وهذه لقطة من ذلك اليوم لا رقم مباشر.`,
-                    `Requêtes identifiées par Cloudflare comme des scans malveillants sur tous les domaines, sur les 30 jours précédant le ${day}. C'est un instantané de ce jour, pas un chiffre en direct.`,
-                    `Запросы, которые Cloudflare определил как вредоносное сканирование по всем доменам за 30 дней до ${day}. Это снимок на тот день, а не живая цифра.`,
-                    `Peticiones que Cloudflare identificó como escaneos maliciosos en todos los dominios en los 30 días hasta el ${day}. Es una instantánea de ese día, no una cifra en vivo.`,
+                    `Requests to xuxuclassmate.com and its subdomains that Cloudflare stopped in the last 30 days (UTC): ${n(security.blocked)} were refused outright and ${n(security.challenged)} had to pass a check first. A few of those checks may have met real visitors. Cloudflare estimates these from a sample of traffic; updated hourly.`,
+                    `近 30 天（UTC）发往 xuxuclassmate.com 及其子域名、被 Cloudflare 拦下的请求：直接拒绝 ${n(security.blocked)} 次，要求先通过验证 ${n(security.challenged)} 次，其中可能有少量真实访客。数字由 Cloudflare 按抽样估算，每小时更新。`,
+                    `طلبات إلى xuxuclassmate.com ونطاقاته الفرعية أوقفتها Cloudflare في آخر 30 يوماً (UTC): رُفض ${n(security.blocked)} مباشرةً وطُلب من ${n(security.challenged)} اجتياز تحقق أولاً، وقد يكون بينها قلة من الزوار الحقيقيين. تقدّرها Cloudflare من عيّنة من الحركة وتُحدَّث كل ساعة.`,
+                    `Requêtes vers xuxuclassmate.com et ses sous-domaines arrêtées par Cloudflare ces 30 derniers jours (UTC) : ${n(security.blocked)} refusées d'emblée et ${n(security.challenged)} soumises à une vérification, dont peut-être quelques vrais visiteurs. Estimation de Cloudflare sur un échantillon du trafic, mise à jour toutes les heures.`,
+                    `Запросы к xuxuclassmate.com и поддоменам, которые Cloudflare остановил за последние 30 дней (UTC): ${n(security.blocked)} отклонено сразу, ${n(security.challenged)} отправлено на проверку, среди них могли быть и реальные посетители. Оценка Cloudflare по выборке трафика, обновляется каждый час.`,
+                    `Peticiones a xuxuclassmate.com y sus subdominios que Cloudflare detuvo en los últimos 30 días (UTC): ${n(security.blocked)} rechazadas directamente y ${n(security.challenged)} sometidas a una verificación, entre ellas quizá algún visitante real. Estimación de Cloudflare a partir de una muestra del tráfico, actualizada cada hora.`,
                   ))
                 : tx(loc(
-                    "Requests that Cloudflare identified as malicious scans across all domains in the last 30 days.",
-                    "近 30 天内，Cloudflare 在全部域名上识别出的恶意扫描请求。",
-                    "طلبات صنّفتها Cloudflare عمليات فحص خبيثة عبر كل النطاقات في آخر 30 يوماً.",
-                    "Requêtes identifiées par Cloudflare comme des scans malveillants sur tous les domaines, sur les 30 derniers jours.",
-                    "Запросы, которые Cloudflare определил как вредоносное сканирование по всем доменам за последние 30 дней.",
-                    "Peticiones que Cloudflare identificó como escaneos maliciosos en todos los dominios en los últimos 30 días.",
+                    "Requests that Cloudflare blocked or challenged in the last 30 days. The figure has not loaded yet.",
+                    "近 30 天内被 Cloudflare 拦截或要求验证的请求。数字还没有加载出来。",
+                    "طلبات حظرتها Cloudflare أو طلبت التحقق منها في آخر 30 يوماً. لم يُحمَّل الرقم بعد.",
+                    "Requêtes bloquées ou vérifiées par Cloudflare ces 30 derniers jours. Le chiffre n'est pas encore chargé.",
+                    "Запросы, которые Cloudflare отклонил или отправил на проверку за последние 30 дней. Значение ещё не загрузилось.",
+                    "Peticiones que Cloudflare bloqueó o verificó en los últimos 30 días. La cifra aún no se ha cargado.",
                   ))
             }
-          />
+            sources={[{ label: loc("Raw numbers", "原始数据", "الأرقام الخام", "Données brutes", "Исходные данные", "Datos en bruto"), href: `${API}/api/security` }]}
+          >
+            {security && (
+              <div className="grid gap-10 lg:grid-cols-2">
+                <div>
+                  <h3 className="mb-4 text-[15px] font-semibold">{tx(TX.stoppedPerDay)}</h3>
+                  <DayBars values={security.daily} lastDay={new Date(`${security.to}T00:00:00Z`)} color="var(--c-indigo)" unit={TX.stoppedUnit} />
+                </div>
+                {security.countries.length > 0 && (
+                  <div>
+                    <h3 className="mb-4 text-[15px] font-semibold">{tx(TX.byCountry)}</h3>
+                    <RankBars narrow rows={security.countries.map((r) => ({ name: countryName(r.name, HTML_LANG[lang]), count: r.count }))} color="var(--c-indigo)" />
+                  </div>
+                )}
+              </div>
+            )}
+          </Section>
         </div>
       </div>
     </>

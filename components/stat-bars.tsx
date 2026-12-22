@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const GW = "https://docker-hub-pull-counter.vercel.app";
+const GW = "https://open.xuxuclassmate.com";
 const USER = "xuxuclassmate";
 
 type Row = { name: string; count: number };
