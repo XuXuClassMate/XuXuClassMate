@@ -1,3 +1,6 @@
-# 假 API 路径不应进索引；与 _redirects 的 /api/* 410 一起生效
+# 假 API 路径不应进索引；与 functions/api/[[path]].ts 的 410 一起生效
 /api/*
   X-Robots-Tag: noindex, nofollow
+# 静态导出给每个页面附带的 RSC 数据（/about.txt 等），不是给人看的页面
+/*.txt
+  X-Robots-Tag: noindex

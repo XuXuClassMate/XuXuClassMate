@@ -23,6 +23,7 @@ type PageMeta = {
   path: string;
   /** Notes are articles; every other page is a plain web page. */
   publishedTime?: string;
+  modifiedTime?: string;
 };
 
 /**
@@ -33,14 +34,14 @@ type PageMeta = {
  * shared with the site-wide card and carries no canonical URL. Every page goes
  * through here so its link preview and its canonical are its own.
  */
-export function pageMeta({ title, description, path, publishedTime }: PageMeta): Metadata {
+export function pageMeta({ title, description, path, publishedTime, modifiedTime }: PageMeta): Metadata {
   const shared = { title, description, url: path, siteName: SITE_NAME, images: [SHARE_IMAGE] };
   return {
     title,
     description,
     alternates: { canonical: path },
     openGraph: publishedTime
-      ? { ...shared, type: "article", publishedTime, authors: [SITE_NAME] }
+      ? { ...shared, type: "article", publishedTime, modifiedTime, authors: [SITE_NAME] }
       : { ...shared, type: "website" },
     twitter: { card: "summary_large_image", title, description, images: [SHARE_IMAGE] },
   };

@@ -5,6 +5,10 @@ const ROUTES = [
   { path: "/products", heading: "Tools that install and run." },
   { path: "/products/testcase-generator", heading: "AI Test Case Generator" },
   { path: "/products/docker-suite", heading: "Test DB Docker Suite" },
+  { path: "/products/relay", heading: "relay" },
+  { path: "/products/docker-hub-api-gateway", heading: "Open Stats Gateway" },
+  { path: "/products/globalpulse", heading: "GlobalPulse" },
+  { path: "/products/lyra-portal", heading: "Lyra Quality Portal" },
   { path: "/about", heading: "Quality engineering, shipped." },
   { path: "/ai-workflow", heading: "A one-person test team, run with AI." },
   { path: "/notes", heading: "Field notes from shipping quality." },
@@ -23,7 +27,9 @@ for (const route of ROUTES) {
       if (m.type() === "error") consoleErrors.push(m.text());
     });
 
-    const res = await page.goto(route.path, { waitUntil: "networkidle" });
+    // Not "networkidle": the live figures come from another service, and a slow
+    // answer there would fail a page that already shows its fallback numbers.
+    const res = await page.goto(route.path, { waitUntil: "load" });
     expect(res?.ok(), `HTTP ok for ${route.path}`).toBeTruthy();
 
     // Key heading present

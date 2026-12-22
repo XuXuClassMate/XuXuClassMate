@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build && rm -rf dist && mv out dist",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "redirects": "node scripts/build-redirects.mjs"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

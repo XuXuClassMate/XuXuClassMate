@@ -11,6 +11,7 @@ export const frontEndPerformance: Note = {
     "Rendimiento front-end que puedes defender",
   ),
   date: "2026-10-12",
+  updated: "2026-11-27",
   readingTime: MIN(14),
   category: CAT.performance,
   excerpt: loc(

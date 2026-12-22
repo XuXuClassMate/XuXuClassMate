@@ -11,6 +11,7 @@ export const disposableTestDatabases: Note = {
     "Bases de datos de prueba desechables con Docker",
   ),
   date: "2026-08-02",
+  updated: "2026-11-27",
   readingTime: MIN(13),
   category: CAT.infra,
   excerpt: loc(

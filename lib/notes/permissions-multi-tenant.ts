@@ -11,6 +11,7 @@ export const permissionsMultiTenant: Note = {
     "Dónde se esconden los bugs: permisos y multi-tenant",
   ),
   date: "2026-07-15",
+  updated: "2026-11-27",
   readingTime: MIN(13),
   category: CAT.security,
   excerpt: loc(

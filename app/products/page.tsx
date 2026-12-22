@@ -20,9 +20,9 @@ const GROUP_COLOR: Record<ProductGroup, string> = {
 };
 
 export const metadata: Metadata = pageMeta({
-  title: "Products — XuXuClassMate",
+  title: "AI testing and QA tools you can run — XuXuClassMate",
   description:
-    "AI testing tools and developer infrastructure, built to install and run: the test-case generator, a live QA portal, test-database images, and more.",
+    "AI testing tools and developer infrastructure, built to install and run: the test-case generator, a live QA report portal, test-database images, and more.",
   path: "/products",
 });
 

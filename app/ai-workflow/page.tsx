@@ -25,9 +25,9 @@ import {
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "AI collaboration workflow — XuXuClassMate",
+  title: "A one-person test team run with AI — XuXuClassMate",
   description:
-    "A one-person test team run with AI: a lead dispatches to role-split assistants (test execution, defects, notifications, code, docs) across a 23-skill library, tied together by handoff rules, memory, and safety redlines. The skills are plain Markdown and run on any agent runtime — OpenClaw, Cursor, ChatGPT, Claude, GrokBot.",
+    "A lead dispatches to role-split AI assistants across a 23-skill library, tied together by handoff rules, memory and safety redlines. Runs on any agent runtime.",
   path: "/ai-workflow",
 });
 

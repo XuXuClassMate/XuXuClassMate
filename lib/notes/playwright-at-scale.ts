@@ -11,6 +11,7 @@ export const playwrightAtScale: Note = {
     "Mantener Playwright rápido cuando la suite crece",
   ),
   date: "2026-09-18",
+  updated: "2026-11-27",
   readingTime: MIN(14),
   category: CAT.automation,
   excerpt: loc(

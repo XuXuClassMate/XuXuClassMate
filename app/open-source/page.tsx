@@ -9,7 +9,7 @@ import { T } from "@/components/i18n";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Open Source — XuXuClassMate",
+  title: "Open-source QA tools and test databases — XuXuClassMate",
   description:
     "Open-source QA and developer-infrastructure projects: test-case generation, test-database images, Docker Hub tooling, and agent skills.",
   path: "/open-source",

@@ -2,7 +2,8 @@ import { defineConfig, devices } from "@playwright/test";
 
 /**
  * Playwright: visual + smoke checks against the production build.
- * Starts `next start` on :3000 and runs the suite at three viewports.
+ * Serves dist/ (run `npm run build` first) the way Cloudflare Pages does, with its
+ * redirects, headers and functions, and runs the suite at three viewports.
  */
 export default defineConfig({
   testDir: "./tests",
@@ -34,7 +35,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "npm run start",
+    command: "npx --yes wrangler@4 pages dev dist --port 3000",
     url: "http://localhost:3000",
     reuseExistingServer: true,
     timeout: 120_000,

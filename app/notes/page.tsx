@@ -7,7 +7,7 @@ import { T, LocalDate } from "@/components/i18n";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Engineering Notes — XuXuClassMate",
+  title: "QA engineering field notes — XuXuClassMate",
   description:
     "Field notes on performance budgets, Playwright flake, disposable test databases, permissions, and AI in QA — written from real work.",
   path: "/notes",

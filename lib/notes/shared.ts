@@ -21,7 +21,10 @@ export type NoteSection = {
 export type Note = {
   slug: string;
   title: Localized;
+  /** First published. */
   date: string;
+  /** Last day the text changed; goes into the sitemap and the article's structured data. */
+  updated: string;
   readingTime: Localized;
   category: Localized;
   excerpt: Localized;

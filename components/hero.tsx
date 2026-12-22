@@ -196,8 +196,8 @@ function ToolboxWindow() {
     },
     {
       name: "lyra-portal",
-      kind: { en: "Demo QA report portal with real Playwright reports", zh: "QA 报告门户演示,内含真实 Playwright 报告", ar: "عرض بوابة تقارير جودة بتقارير Playwright حقيقية", fr: "Démo de portail QA avec de vrais rapports Playwright", ru: "Демо портала QA с реальными отчётами Playwright", es: "Demo de portal QA con informes reales de Playwright" },
-      tag: "Playwright",
+      kind: { en: "Demo QA report portal with Playwright and JMeter reports", zh: "QA 报告门户演示,内含 Playwright 与 JMeter 报告", ar: "عرض بوابة تقارير جودة بتقارير Playwright وJMeter", fr: "Démo de portail QA avec rapports Playwright et JMeter", ru: "Демо портала QA с отчётами Playwright и JMeter", es: "Demo de portal QA con informes de Playwright y JMeter" },
+      tag: "Playwright · JMeter",
       accent: "#6fd39a",
       href: "/products/lyra-portal",
     },

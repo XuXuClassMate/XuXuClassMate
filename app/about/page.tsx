@@ -10,7 +10,7 @@ import { CAPABILITIES, AI_ROLES, AI_HUMAN_NOTE, OUTPUTS } from "@/lib/about-cont
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "About — XuXuClassMate",
+  title: "About: QA engineer and SDET — XuXuClassMate",
   description:
     "QA Engineer and SDET focused on test automation, AI testing, and shipping quality tools that run in production.",
   path: "/about",

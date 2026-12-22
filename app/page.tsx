@@ -27,12 +27,12 @@ const FAMILIES: {
     href: "/products",
     title: { en: "Quality Engineering", zh: "质量工程", ar: "هندسة الجودة", fr: "Ingénierie qualité", ru: "Инженерия качества", es: "Ingeniería de calidad" },
     desc: {
-      en: "AI test-case generation with a scored human review, and a demo QA report portal with real Playwright reports.",
-      zh: "AI 生成测试用例并经量化的人工评审,外加一个内含真实 Playwright 报告的 QA 报告门户演示。",
-      ar: "توليد حالات اختبار بالذكاء الاصطناعي مع مراجعة بشرية مُقيَّمة، وعرض لبوابة تقارير جودة بتقارير Playwright حقيقية.",
-      fr: "Génération de cas de test par IA avec revue humaine notée, et une démo de portail de rapports QA avec de vrais rapports Playwright.",
-      ru: "ИИ-генерация тест-кейсов с оценочной проверкой человеком и демо портала QA-отчётов с реальными отчётами Playwright.",
-      es: "Generación de casos de prueba con IA y revisión humana puntuada, más una demo de portal de informes QA con informes reales de Playwright.",
+      en: "AI test-case generation with a scored human review, and a demo QA report portal with real Playwright and JMeter reports.",
+      zh: "AI 生成测试用例并经量化的人工评审,外加一个内含真实 Playwright 与 JMeter 报告的 QA 报告门户演示。",
+      ar: "توليد حالات اختبار بالذكاء الاصطناعي مع مراجعة بشرية مُقيَّمة، وعرض لبوابة تقارير جودة بتقارير Playwright وJMeter حقيقية.",
+      fr: "Génération de cas de test par IA avec revue humaine notée, et une démo de portail de rapports QA avec de vrais rapports Playwright et JMeter.",
+      ru: "ИИ-генерация тест-кейсов с оценочной проверкой человеком и демо портала QA-отчётов с реальными отчётами Playwright и JMeter.",
+      es: "Generación de casos de prueba con IA y revisión humana puntuada, más una demo de portal de informes QA con informes reales de Playwright y JMeter.",
     },
   },
   {

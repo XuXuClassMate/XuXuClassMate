@@ -23,6 +23,7 @@ export async function generateMetadata({
     description: n.excerpt.en,
     path: `/notes/${n.slug}`,
     publishedTime: `${n.date}T00:00:00Z`,
+    modifiedTime: `${n.updated}T00:00:00Z`,
   });
 }
 
@@ -44,7 +45,7 @@ export default async function NotePage({
         headline: n.title.en,
         description: n.excerpt.en,
         datePublished: n.date,
-        dateModified: n.date,
+        dateModified: n.updated,
         articleSection: n.category.en,
         inLanguage: "en",
         url,

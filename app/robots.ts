@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
 
 // Static export friendly: emitted as /robots.txt at build.
 export const dynamic = "force-static";
@@ -15,7 +16,7 @@ export default function robots(): MetadataRoute.Robots {
       // functions/api/[[path]].ts 返回的 410 Gone —— 这才是把它们移出索引的正确信号。
       disallow: ["/cdn-cgi/"],
     },
-    sitemap: "https://www.xuxuclassmate.com/sitemap.xml",
-    host: "https://www.xuxuclassmate.com",
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

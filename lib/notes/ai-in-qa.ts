@@ -11,6 +11,7 @@ export const aiInQa: Note = {
     "Dónde ayuda realmente la IA en QA",
   ),
   date: "2026-06-21",
+  updated: "2026-11-27",
   readingTime: MIN(13),
   category: CAT.ai,
   excerpt: loc(

@@ -49,8 +49,8 @@ export async function generateMetadata({
   const p = getProduct(slug);
   if (!p) return { title: "Product — XuXuClassMate" };
   return pageMeta({
-    title: `${p.name.en} — XuXuClassMate`,
-    description: p.summary.en,
+    title: `${p.seo.title} — XuXuClassMate`,
+    description: p.seo.description ?? p.summary.en,
     path: `/products/${p.slug}`,
   });
 }

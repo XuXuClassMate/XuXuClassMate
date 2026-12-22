@@ -36,6 +36,10 @@ export type Product = {
   slug: string;
   name: Localized;
   group: ProductGroup;
+  /** Last day the page's content changed; goes into the sitemap. */
+  updated: string;
+  /** Search result title and description, where the name or summary alone says too little or runs too long. */
+  seo: { title: string; description?: string };
   tagline: Localized;
   summary: Localized;
   features: { title: Localized; body: Localized }[];
@@ -73,6 +77,11 @@ export const PRODUCTS: Product[] = [
       es: "relay",
     },
     group: "AI / Agent",
+    updated: "2026-12-22",
+    seo: {
+      title: "relay: a multi-agent dev and test workflow",
+      description: "A model-agnostic multi-agent workflow for development and testing: a supervisor dispatches, specialists each own one write channel, a scoring gate checks it.",
+    },
     tagline: {
       en: "One engineer, a team of AI assistants, one enforced workflow.",
       zh: "一个人,一队 AI 助手,一套强制执行的流程。",
@@ -236,6 +245,8 @@ export const PRODUCTS: Product[] = [
       es: "Generador de casos de prueba con IA",
     },
     group: "Quality Engineering",
+    updated: "2026-12-22",
+    seo: { title: "AI Test Case Generator from requirements" },
     tagline: {
       en: "Requirements in. Reviewable test cases out.",
       zh: "输入需求,产出可评审的测试用例。",
@@ -410,6 +421,8 @@ export const PRODUCTS: Product[] = [
       es: "Suite Docker de bases de prueba",
     },
     group: "Developer Infrastructure",
+    updated: "2026-12-22",
+    seo: { title: "Docker test databases: Dameng, Kingbase, TiDB" },
     tagline: {
       en: "Test databases, one pull away.",
       zh: "测试数据库,一键拉取即用。",
@@ -573,6 +586,8 @@ export const PRODUCTS: Product[] = [
       es: "Open Stats Gateway",
     },
     group: "Developer Infrastructure",
+    updated: "2026-12-22",
+    seo: { title: "Open Stats Gateway: Docker Hub & GitHub stats API" },
     tagline: {
       en: "Docker Hub, ClawHub & GitHub stats — one open API.",
       zh: "Docker Hub、ClawHub、GitHub 统计——一个开放 API。",
@@ -676,6 +691,8 @@ export const PRODUCTS: Product[] = [
       es: "GlobalPulse",
     },
     group: "AI / Agent",
+    updated: "2026-12-22",
+    seo: { title: "GlobalPulse: market briefing agent on Cloudflare" },
     tagline: {
       en: "Scheduled market briefings, on the edge.",
       zh: "定时市场简报,运行在边缘。",
@@ -775,6 +792,11 @@ export const PRODUCTS: Product[] = [
       es: "Portal de calidad Lyra",
     },
     group: "Quality Engineering",
+    updated: "2026-12-22",
+    seo: {
+      title: "Lyra QA report portal: Playwright & JMeter demo",
+      description: "Public demo of a QA report portal: real Playwright reports, native JMeter load-test dashboards and Lighthouse results. One-click sign-in, no signup.",
+    },
     tagline: {
       en: "A QA report portal you can actually open.",
       zh: "一个真的能点进去的 QA 报告门户。",
@@ -783,16 +805,17 @@ export const PRODUCTS: Product[] = [
       ru: "Портал QA-отчётов, который действительно можно открыть.",
       es: "Un portal de informes de QA que de verdad puedes abrir.",
     },
-    // Keep this honest. The portal is a demo: its inspection, i18n and API
-    // reports are real Lookout output, but it replays them on a schedule, and the
-    // other dashboards are seeded sample data. Claim real reports, never a cadence.
+    // Keep this honest. The portal is a demo. Real: the inspection, i18n and API
+    // reports (Lookout output, replayed on a schedule), the JMeter rounds (a local
+    // build with simulated shop, payment and wallet services) and the Lighthouse
+    // results. Everything else is seeded sample data. Claim real reports, never a cadence.
     summary: {
-      en: "A public demo of a QA report portal. Sign in with one click and open inspection, i18n and API reports produced by real Playwright runs, alongside sample data for a shop and wallet.",
-      zh: "一个公开的 QA 报告门户演示。一键登录,即可查看由真实 Playwright 跑测产出的巡检、i18n 审计与 API 报告,其余页面以一套店铺与钱包的示例数据填充。",
-      ar: "عرض عام لبوابة تقارير جودة. سجّل الدخول بنقرة واحدة وافتح تقارير الفحص وتدقيق التعريب والواجهات الناتجة عن تشغيلات Playwright حقيقية، إلى جانب بيانات نموذجية لمتجر ومحفظة.",
-      fr: "Une démo publique d'un portail de rapports QA. Connectez-vous en un clic et ouvrez les rapports d'inspection, d'audit i18n et d'API issus de vrais runs Playwright, à côté de données d'exemple pour une boutique et un portefeuille.",
-      ru: "Публичное демо портала QA-отчётов. Войдите в один клик и откройте отчёты инспекции, аудита i18n и API, полученные реальными прогонами Playwright, рядом с демонстрационными данными магазина и кошелька.",
-      es: "Una demo pública de un portal de informes de QA. Entra con un clic y abre los informes de inspección, auditoría i18n y API generados por ejecuciones reales de Playwright, junto a datos de ejemplo de una tienda y un monedero.",
+      en: "A public demo of a QA report portal. Sign in with one click and open real Playwright reports, native JMeter load-test dashboards and Lighthouse results, alongside sample data for a shop and wallet.",
+      zh: "一个公开的 QA 报告门户演示。一键登录,即可查看真实的 Playwright 报告、JMeter 原生压测报告与 Lighthouse 实测结果,其余页面以一套店铺与钱包的示例数据填充。",
+      ar: "عرض عام لبوابة تقارير جودة. سجّل الدخول بنقرة واحدة وافتح تقارير Playwright حقيقية ولوحات JMeter الأصلية لاختبار الحمل ونتائج Lighthouse، إلى جانب بيانات نموذجية لمتجر ومحفظة.",
+      fr: "Une démo publique d'un portail de rapports QA. Connectez-vous en un clic et ouvrez de vrais rapports Playwright, les tableaux de bord JMeter natifs des tests de charge et des résultats Lighthouse, à côté de données d'exemple pour une boutique et un portefeuille.",
+      ru: "Публичное демо портала QA-отчётов. Войдите в один клик и откройте реальные отчёты Playwright, родные дашборды JMeter с нагрузочных тестов и результаты Lighthouse — рядом с демонстрационными данными магазина и кошелька.",
+      es: "Una demo pública de un portal de informes de QA. Entra con un clic y abre informes reales de Playwright, los paneles nativos de JMeter de las pruebas de carga y resultados de Lighthouse, junto a datos de ejemplo de una tienda y un monedero.",
     },
     features: [
       {
@@ -805,12 +828,12 @@ export const PRODUCTS: Product[] = [
           es: "Informes reales de Playwright",
         },
         body: {
-          en: "The inspection, i18n and API reports come from Lookout, the open-source pipeline behind the portal: it inspects every page, the sign-in flow and API health. A red run gets a taxonomy, not a retry until it turns green.",
-          zh: "巡检、i18n 与 API 报告出自门户背后的开源流水线 Lookout:它会巡检每个页面、登录流程与 API 健康。失败的跑测会被归因分类,而不是一路重试到变绿。",
-          ar: "تقارير الفحص والتعريب والواجهات تأتي من Lookout، خط المعالجة مفتوح المصدر وراء البوابة: يفحص كل صفحة وتدفّق تسجيل الدخول وصحّة الواجهات. التشغيل الفاشل يُصنَّف، لا يُعاد حتى يتحوّل أخضر.",
-          fr: "Les rapports d'inspection, i18n et d'API viennent de Lookout, le pipeline open source derrière le portail : il inspecte chaque page, le flux de connexion et la santé des API. Un run rouge reçoit une taxonomie, pas une reprise jusqu'au vert.",
-          ru: "Отчёты инспекции, i18n и API созданы Lookout, открытым пайплайном за порталом: он проверяет каждую страницу, вход и здоровье API. Красный прогон получает таксономию, а не повтор до зелёного.",
-          es: "Los informes de inspección, i18n y API vienen de Lookout, el pipeline de código abierto detrás del portal: inspecciona cada página, el inicio de sesión y la salud de las API. Una ejecución roja recibe una taxonomía, no un reintento hasta ponerse verde.",
+          en: "The inspection, i18n and API reports come from Lookout, the open-source pipeline behind the portal. Every run brings a summary, a step-by-step Playwright report, screenshots and a timestamped log. A red run gets a taxonomy, not a retry until it turns green.",
+          zh: "巡检、i18n 与 API 报告出自门户背后的开源流水线 Lookout。每次跑测都附带汇总、逐步骤的 Playwright 报告、截图和带时间戳的日志。失败的跑测会被归因分类,而不是一路重试到变绿。",
+          ar: "تقارير الفحص والتعريب والواجهات تأتي من Lookout، خط المعالجة مفتوح المصدر وراء البوابة. يأتي كل تشغيل بملخّص وتقرير Playwright خطوة بخطوة ولقطات وسجل مؤرَّخ. التشغيل الفاشل يُصنَّف، لا يُعاد حتى يتحوّل أخضر.",
+          fr: "Les rapports d'inspection, i18n et d'API viennent de Lookout, le pipeline open source derrière le portail. Chaque run apporte une synthèse, un rapport Playwright pas à pas, des captures et un journal horodaté. Un run rouge reçoit une taxonomie, pas une reprise jusqu'au vert.",
+          ru: "Отчёты инспекции, i18n и API создаёт Lookout, открытый пайплайн за порталом. Каждый прогон приносит сводку, пошаговый отчёт Playwright, скриншоты и журнал с метками времени. Красный прогон получает таксономию, а не повтор до зелёного.",
+          es: "Los informes de inspección, i18n y API vienen de Lookout, el pipeline de código abierto detrás del portal. Cada ejecución trae un resumen, un informe de Playwright paso a paso, capturas y un registro con marcas de tiempo. Una ejecución roja recibe una taxonomía, no un reintento hasta ponerse verde.",
         },
       },
       {
@@ -833,20 +856,20 @@ export const PRODUCTS: Product[] = [
       },
       {
         title: {
-          en: "Reports you can read",
-          zh: "读得懂的报告",
-          ar: "تقارير تُقرأ بسهولة",
-          fr: "Des rapports lisibles",
-          ru: "Отчёты, которые можно читать",
-          es: "Informes que se pueden leer",
+          en: "Load and speed, measured",
+          zh: "压力与速度,都是实测",
+          ar: "الحمل والسرعة، بالقياس",
+          fr: "Charge et vitesse, mesurées",
+          ru: "Нагрузка и скорость — измерены",
+          es: "Carga y velocidad, medidas",
         },
         body: {
-          en: "Every run arrives with a summary report, a step-by-step Playwright report, side-by-side screenshots and a timestamped log — whether it passed or failed.",
-          zh: "每次跑测都附带一份汇总报告、逐步骤的 Playwright 报告、对比截图和带时间戳的日志——无论通过还是失败。",
-          ar: "يصل كل تشغيل مع تقرير ملخّص، وتقرير Playwright خطوة بخطوة، ولقطات متجاورة للمقارنة، وسجل مؤرَّخ — سواء نجح أم فشل.",
-          fr: "Chaque run arrive avec un rapport de synthèse, un rapport Playwright pas à pas, des captures côte à côte et un journal horodaté — qu'il ait réussi ou échoué.",
-          ru: "Каждый прогон приходит со сводным отчётом, пошаговым отчётом Playwright, скриншотами для сравнения и журналом с метками времени — прошёл он или нет.",
-          es: "Cada ejecución llega con un informe resumen, un informe de Playwright paso a paso, capturas lado a lado y un registro con marcas de tiempo — haya pasado o fallado.",
+          en: "Five JMeter scenes each walk a user through a whole business — ordering, payouts, collections, the portal itself — across more than 300 interfaces, at a target of 100 requests a second. Every round opens with JMeter's own dashboard. Load runs against a local build with simulated services, and page speed is measured with Lighthouse.",
+          zh: "五个 JMeter 场景各自带一个用户走完整条业务——下单、代付、代收,以及门户自身——覆盖 300 多个接口,目标为每秒 100 次请求。每一轮都能打开 JMeter 原生报告。压测跑在本地构建与模拟服务上,页面速度则由 Lighthouse 实测。",
+          ar: "خمسة سيناريوهات JMeter يقود كلٌّ منها مستخدماً عبر عمل كامل — الطلب والصرف والتحصيل والبوابة نفسها — عبر أكثر من 300 واجهة، بهدف 100 طلب في الثانية. وتُفتح كل جولة بلوحة JMeter الأصلية. يجري الحمل على بناء محلي بخدمات محاكاة، وتُقاس سرعة الصفحة بـ Lighthouse.",
+          fr: "Cinq scénarios JMeter font chacun parcourir à un utilisateur un métier entier — commande, versements, encaissements, le portail lui-même — sur plus de 300 interfaces, avec un objectif de 100 requêtes par seconde. Chaque tir s'ouvre sur le tableau de bord natif de JMeter. La charge vise un build local avec des services simulés ; la vitesse des pages est mesurée avec Lighthouse.",
+          ru: "Пять сценариев JMeter проводят пользователя через весь процесс — заказ, выплаты, приём платежей и сам портал — это более 300 интерфейсов при цели 100 запросов в секунду. Каждый раунд открывается родным дашбордом JMeter. Нагрузка идёт на локальную сборку с имитацией сервисов, а скорость страниц измеряет Lighthouse.",
+          es: "Cinco escenarios de JMeter llevan a un usuario por un negocio completo — pedidos, pagos a terceros, cobros y el propio portal — a través de más de 300 interfaces, con un objetivo de 100 peticiones por segundo. Cada ronda se abre con el panel nativo de JMeter. La carga va contra una compilación local con servicios simulados, y la velocidad de página se mide con Lighthouse.",
         },
       },
       {
@@ -859,12 +882,12 @@ export const PRODUCTS: Product[] = [
           es: "Un clic para entrar, solo lectura",
         },
         body: {
-          en: "“Use demo account” signs you in without a password. The performance, wallet and release dashboards are seeded with sample data for a cross-border shop, so every screen has something to show.",
-          zh: "点「Use demo account」无需密码即可进入。性能、钱包与发布看板以一套跨境店铺的示例数据填充,所以每个页面都有内容可看。",
-          ar: "زر «Use demo account» يُدخلك دون كلمة مرور. لوحات الأداء والمحفظة والإصدارات مزوّدة ببيانات نموذجية لمتجر عابر للحدود، فلكل شاشة ما تعرضه.",
-          fr: "« Use demo account » vous connecte sans mot de passe. Les tableaux de performance, de portefeuille et de versions sont alimentés par des données d'exemple d'une boutique transfrontalière : chaque écran a quelque chose à montrer.",
-          ru: "«Use demo account» входит без пароля. Дашборды производительности, кошелька и релизов наполнены демонстрационными данными трансграничного магазина, так что каждому экрану есть что показать.",
-          es: "«Use demo account» te da acceso sin contraseña. Los paneles de rendimiento, monedero y versiones llevan datos de ejemplo de una tienda transfronteriza, así que cada pantalla tiene algo que mostrar.",
+          en: "“Use demo account” signs you in without a password. The wallet, traffic and release dashboards are seeded with sample data for a cross-border shop, so every screen has something to show.",
+          zh: "点「Use demo account」无需密码即可进入。钱包、流量与发布看板以一套跨境店铺的示例数据填充,所以每个页面都有内容可看。",
+          ar: "زر «Use demo account» يُدخلك دون كلمة مرور. لوحات المحفظة والزيارات والإصدارات مزوّدة ببيانات نموذجية لمتجر عابر للحدود، فلكل شاشة ما تعرضه.",
+          fr: "« Use demo account » vous connecte sans mot de passe. Les tableaux de portefeuille, de trafic et de versions sont alimentés par des données d'exemple d'une boutique transfrontalière : chaque écran a quelque chose à montrer.",
+          ru: "«Use demo account» входит без пароля. Дашборды кошелька, трафика и релизов наполнены демонстрационными данными трансграничного магазина, так что каждому экрану есть что показать.",
+          es: "«Use demo account» te da acceso sin contraseña. Los paneles de monedero, tráfico y versiones llevan datos de ejemplo de una tienda transfronteriza, así que cada pantalla tiene algo que mostrar.",
         },
       },
     ],
@@ -881,8 +904,8 @@ export const PRODUCTS: Product[] = [
         },
       },
       {
-        label: { en: "Engine", zh: "引擎", ar: "المحرّك", fr: "Moteur", ru: "Движок", es: "Motor" },
-        value: { en: "Playwright", zh: "Playwright", ar: "Playwright", fr: "Playwright", ru: "Playwright", es: "Playwright" },
+        label: { en: "Engines", zh: "引擎", ar: "المحرّكات", fr: "Moteurs", ru: "Движки", es: "Motores" },
+        value: { en: "Playwright · JMeter · Lighthouse", zh: "Playwright · JMeter · Lighthouse", ar: "Playwright · JMeter · Lighthouse", fr: "Playwright · JMeter · Lighthouse", ru: "Playwright · JMeter · Lighthouse", es: "Playwright · JMeter · Lighthouse" },
       },
       {
         label: { en: "Lookout suites", zh: "Lookout 套件", ar: "مجموعات Lookout", fr: "Suites Lookout", ru: "Наборы Lookout", es: "Suites de Lookout" },
@@ -904,6 +927,42 @@ export const PRODUCTS: Product[] = [
           fr: "R2, rétention de 14 jours",
           ru: "R2, хранение 14 дней",
           es: "R2, retención de 14 días",
+        },
+      },
+      {
+        label: {
+          en: "Load-test scenes",
+          zh: "压测场景",
+          ar: "سيناريوهات الحمل",
+          fr: "Scénarios de charge",
+          ru: "Сценарии нагрузки",
+          es: "Escenarios de carga",
+        },
+        value: {
+          en: "5 journeys, 300+ interfaces",
+          zh: "5 条业务链路,300+ 接口",
+          ar: "5 مسارات، أكثر من 300 واجهة",
+          fr: "5 parcours, plus de 300 interfaces",
+          ru: "5 сценариев, 300+ интерфейсов",
+          es: "5 recorridos, más de 300 interfaces",
+        },
+      },
+      {
+        label: {
+          en: "Load target",
+          zh: "压测目标",
+          ar: "هدف الحمل",
+          fr: "Objectif de charge",
+          ru: "Цель нагрузки",
+          es: "Objetivo de carga",
+        },
+        value: {
+          en: "100 TPS on a local build",
+          zh: "本地构建上 100 TPS",
+          ar: "100 TPS على بناء محلي",
+          fr: "100 TPS sur un build local",
+          ru: "100 TPS на локальной сборке",
+          es: "100 TPS en una compilación local",
         },
       },
     ],

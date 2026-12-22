@@ -29,6 +29,7 @@
 /.astro/
 /.idea/
 /.playwright-mcp/
+/.wrangler/
 
 # debug
 npm-debug.log*
