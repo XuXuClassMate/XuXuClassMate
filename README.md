@@ -2,18 +2,18 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/banner-dark.png">
-  <img src="img/banner-light.png" alt="XuXuClassMate — Building AI testing tools & quality engineering systems" width="100%">
+  <img src="img/banner-light.png" alt="XuXuClassMate — Building AI testing tools and quality engineering systems" width="100%">
 </picture>
 
-<br/><br/>
+[![Personal site: xuxuclassmate.com](https://img.shields.io/badge/xuxuclassmate.com-0071E3?style=flat-square&logo=safari&logoColor=white)](https://www.xuxuclassmate.com)
+&nbsp;
+[![Docker Hub profile](https://img.shields.io/badge/Docker%20Hub-0071E3?style=flat-square&logo=docker&logoColor=white)](https://hub.docker.com/u/xuxuclassmate)
+&nbsp;
+[![InnoNestX open-source organization on GitHub](https://img.shields.io/badge/InnoNestX-0071E3?style=flat-square&logo=github&logoColor=white)](https://github.com/InnoNestX)
+&nbsp;
+[![ClawHub profile](https://img.shields.io/badge/ClawHub-0071E3?style=flat-square&logoColor=white)](https://clawhub.ai/xuxuclassmate)
 
-[![Personal site](https://img.shields.io/badge/xuxuclassmate.com-0071E3?style=flat-square&logo=safari&logoColor=white)](https://www.xuxuclassmate.com)
-&nbsp;
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-2496ED?style=flat-square&logo=docker&logoColor=white)](https://hub.docker.com/u/xuxuclassmate)
-&nbsp;
-[![Open source](https://img.shields.io/badge/InnoNestX-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/InnoNestX)
-&nbsp;
-[![ClawHub](https://img.shields.io/badge/ClawHub-6A3DFF?style=flat-square&logoColor=white)](https://clawhub.ai/xuxuclassmate)
+**QA Engineer & SDET building AI-powered testing tools in the open.**
 
 </div>
 
@@ -21,13 +21,20 @@
 
 ### About
 
-- 🧪 Exploring **automation testing**, **test development**, and **software quality engineering**
-- 🚀 Building **AI-powered testing tools** — intelligent test-case generation and pullable test-DB Docker images
-- 🤖 Exploring **AI-driven testing** — integrating AI more deeply into test design, execution, and quality analysis
-- 🧠 Working alongside **Claude** to push the boundaries of **open-source models** — exploring capability limits, constraint removal, and model enhancement
-- 🐳 Built a **Docker Hub Analytics API** (REST API + SVG stats card)
-- 📈 Focused on **business-driven testing**, engineering efficiency, and achieving personal OKRs
+I explore **automation testing**, **test development**, and **software quality engineering** — and build the tools I wish existed: intelligent test-case generation, pullable test-database Docker images, and a Docker Hub Analytics API. Lately that means integrating AI more deeply into test design, execution, and quality analysis, and working alongside **Claude** to push the boundaries of **open-source models**.
+
+- 🎯 Focused on **business-driven testing**, engineering efficiency, and personal OKRs
+- 🔭 Currently: shipping AI testing tools and measuring them in the open
 - 🔎 Find me across platforms as **`xuxuclassmate`**
+
+<details>
+<summary>&nbsp;🧰 Toolbox &amp; interests</summary>
+
+<br/>
+
+`Quality Engineering` · `Test Automation` · `AI Test Generation` · `Docker` · `REST APIs` · `Open-source Models`
+
+</details>
 
 <details>
 <summary>&nbsp;A little more about me</summary>
@@ -44,10 +51,12 @@
 
 ### Selected work
 
-- **[AI Test Case Generator](https://github.com/InnoNestX/testcase-generator)** — multimodal requirements → reviewable, structured test cases
-- **[Test DB Docker Suite](https://hub.docker.com/u/xuxuclassmate)** — ready-to-run database images for QA and development
-- **[Docker Hub API Gateway](https://github.com/InnoNestX/docker-hub-pull-counter)** — REST + SVG stats cards for Docker Hub
-- **[GlobalPulse](https://github.com/InnoNestX/GlobalPulse)** — scheduled market-intelligence briefings on Cloudflare
+| Project | What it does |
+| :--- | :--- |
+| **[AI Test Case Generator](https://github.com/InnoNestX/testcase-generator)**<br><sub>AI · Test design</sub> | Multimodal requirements → reviewable, structured test cases |
+| **[Test DB Docker Suite](https://hub.docker.com/u/xuxuclassmate)**<br><sub>Docker · Test infrastructure</sub> | Ready-to-run database images for QA and development |
+| **[Docker Hub API Gateway](https://github.com/InnoNestX/docker-hub-pull-counter)**<br><sub>REST API · SVG stats</sub> | REST + SVG stats cards for Docker Hub |
+| **[GlobalPulse](https://github.com/InnoNestX/GlobalPulse)**<br><sub>Cloudflare · Agents</sub> | Scheduled market-intelligence briefings on Cloudflare |
 
 ---
 
@@ -55,17 +64,17 @@
 
 <div align="center">
 
-<img height="165em" src="https://github-readme-stats-fast.vercel.app/api?username=XuXuClassMate&show_icons=true&hide_border=true&bg_color=00000000&title_color=0071E3&icon_color=0071E3&text_color=808080" alt="GitHub stats" />
+<a href="https://github.com/XuXuClassMate">
+  <img height="165" src="https://github-readme-stats-fast.vercel.app/api?username=XuXuClassMate&show_icons=true&hide_border=true&bg_color=00000000&title_color=0071E3&icon_color=0071E3&text_color=8E8E93" alt="XuXuClassMate's GitHub statistics" />
+</a>
 &nbsp;
-<img height="165em" src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=XuXuClassMate&layout=compact&hide_border=true&bg_color=00000000&title_color=0071E3&text_color=808080" alt="Top languages" />
-
-<br/><br/>
-
-<a href="https://hub.docker.com/u/xuxuclassmate">
-  <img height="180em" src="https://docker-hub-pull-counter.vercel.app/api/docker-stats?username=xuxuclassmate" alt="Docker Hub stats" />
+<a href="https://github.com/XuXuClassMate">
+  <img height="165" src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=XuXuClassMate&layout=compact&hide_border=true&bg_color=00000000&title_color=0071E3&text_color=8E8E93" alt="Most used programming languages on GitHub" />
 </a>
 
-<br/>
+<a href="https://hub.docker.com/u/xuxuclassmate">
+  <img height="165" src="https://docker-hub-pull-counter.vercel.app/api/docker-stats?username=xuxuclassmate" alt="Docker Hub pull statistics for xuxuclassmate" />
+</a>
 
 <sub>🐳 Powered by my own Docker Hub Analytics API</sub>
 
