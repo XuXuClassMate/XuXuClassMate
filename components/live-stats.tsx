@@ -41,9 +41,9 @@ function useCountUp(target: number, reduce: boolean) {
       finish();
       return;
     }
-    const dur = 1600;
+    const dur = 900;
     const t0 = performance.now();
-    setN(0); // set before first paint (layout effect) — no flash of the fallback
+    const from = targetRef.current;
     let raf = 0;
     const safety = window.setTimeout(finish, dur + 500); // rAF-throttle backstop
     const onHide = () => {
@@ -54,7 +54,7 @@ function useCountUp(target: number, reduce: boolean) {
       if (done.current) return;
       const p = Math.min(1, (t - t0) / dur);
       const e = 1 - Math.pow(1 - p, 3);
-      setN(Math.round(targetRef.current * e));
+      setN(Math.round(from + (targetRef.current - from) * e));
       if (p < 1) raf = requestAnimationFrame(tick);
       else finish();
     };
@@ -109,7 +109,7 @@ function Sparkline({
     >
       <defs>
         <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={color} stopOpacity="0.28" />
+          <stop offset="0%" stopColor={color} stopOpacity="0.16" />
           <stop offset="100%" stopColor={color} stopOpacity="0" />
         </linearGradient>
       </defs>
@@ -178,10 +178,12 @@ export function LiveStats() {
   const pvLast30 = useCountUp(data.pvLast30d, reduce);
   const scans = useCountUp(data.security?.total ?? 0, reduce);
 
-  const fmtHero = (n: number) => formatCompactCount(n, lang, 1_000_000);
+  // One format rule for the whole grid: compact from 10k in every locale,
+  // exact grouped value in the title. Mixing 681,987 with 8.3万 read as two
+  // different systems side by side.
   const fmt = (n: number) => formatCompactCount(n, lang, 10_000);
-  // page-view total: full grouped number until 100M, then compact — never overlong
-  const fmtTotal = (n: number) => formatCompactCount(n, lang, 100_000_000);
+  const fmtHero = fmt;
+  const fmtTotal = fmt;
 
   const t = {
     live: tx({ en: "Live", zh: "实时数据", ar: "مباشر", fr: "En direct", ru: "Вживую", es: "En vivo" }),
@@ -231,7 +233,7 @@ export function LiveStats() {
       icon: "permissions",
       href: "/stats#security",
       color: "var(--c-indigo)",
-      value: data.security ? fmt(scans) : "—",
+      value: data.security ? fmt(scans) : "",
       exact: data.security ? formatCount(data.security.total, lang) : "",
       label: tx({ en: "Suspicious requests stopped", zh: "可疑请求拦截", ar: "طلبات مشبوهة أُوقفت", fr: "Requêtes suspectes arrêtées", ru: "Остановлено подозрительных запросов", es: "Peticiones sospechosas detenidas" }),
       sub: data.security ? `${t.last30} · ${securitySplit}` : t.last30,
@@ -268,7 +270,7 @@ export function LiveStats() {
   return (
     // #stats: the hero's live number links down here.
     <section id="stats" className="bg-[var(--color-surface)]">
-      <div className="container-ap py-28">
+      <div className="container-ap py-20 sm:py-24">
         <span className="inline-flex items-center gap-2 rounded-full border border-[var(--color-line)] bg-[var(--color-bg)] px-3 py-1 text-[13px] font-medium text-ink">
           <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
             {live && (
@@ -281,7 +283,7 @@ export function LiveStats() {
         <h2 className="display-2 mt-4 max-w-[20ch]">{t.title}</h2>
         <p className="lead mt-4 max-w-[54ch]">{t.sub}</p>
 
-        <div className="mt-12 space-y-6">
+        <div className="mt-10 space-y-5 sm:mt-12 sm:space-y-6">
           {/* Two headline cards: page-view scale + Docker momentum */}
           <div className="grid gap-6 md:grid-cols-2">
             {/* Page views — the biggest number */}
@@ -340,20 +342,21 @@ export function LiveStats() {
           {/* Supporting stats, ordered by magnitude */}
           <div className="grid gap-6 grid-cols-2 lg:grid-cols-4">
             {small.map((s) => (
-              <Link key={s.label} href={s.href} className={`${CARD.replace("p-8", "p-5 sm:p-6")} group`} style={GLOW}>
+              <Link key={s.href} href={s.href} className={`${CARD.replace("p-8", "p-5 sm:p-6")} group`} style={GLOW}>
                 <div className="flex items-center">
                   <Chip name={s.icon} color={s.color} />
                   <Go label={t.detail} compact />
                 </div>
                 <div
-                  className="mt-5 truncate text-[clamp(26px,2.4vw,36px)] font-semibold leading-none tracking-tight text-ink tabular-nums"
+                  className="mt-5 flex h-[clamp(26px,2.4vw,36px)] items-center truncate text-[clamp(26px,2.4vw,36px)] font-semibold leading-none tracking-tight text-ink tabular-nums"
                   title={s.exact}
                   dir="ltr"
+                  aria-busy={!s.value}
                 >
-                  {s.value}
+                  {s.value || <span className="skeleton block h-[0.72em] w-20" aria-hidden="true" />}
                 </div>
-                <p className="mt-3 text-[16px] text-muted">{s.label}</p>
-                {s.sub && <p className="mt-1 font-mono text-[12px] text-muted">{s.sub}</p>}
+                <p className="mt-3 text-[16px] leading-snug text-muted">{s.label}</p>
+                {s.sub && <p className="mt-1 font-mono text-[12px] leading-relaxed text-muted [word-break:keep-all]">{s.sub}</p>}
               </Link>
             ))}
           </div>

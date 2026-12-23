@@ -2,18 +2,21 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "@/components/theme";
-import { useLang, LANGS, LANG_META } from "@/components/i18n";
+import { useLang, useTx, LANGS, LANG_META } from "@/components/i18n";
 import { cn } from "@/lib/utils";
 
 /** Light/dark toggle. */
 export function ThemeToggle({ className }: { className?: string }) {
   const { theme, toggle } = useTheme();
+  const tx = useTx();
   const dark = theme === "dark";
   return (
     <button
       type="button"
       onClick={toggle}
-      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+      aria-label={tx(dark
+        ? { en: "Switch to light theme", zh: "切换到浅色模式", ar: "التبديل إلى الوضع الفاتح", fr: "Passer au thème clair", ru: "Включить светлую тему", es: "Cambiar al tema claro" }
+        : { en: "Switch to dark theme", zh: "切换到深色模式", ar: "التبديل إلى الوضع الداكن", fr: "Passer au thème sombre", ru: "Включить тёмную тему", es: "Cambiar al tema oscuro" })}
       className={cn(
         "nav-tap grid h-11 w-11 place-items-center rounded-full text-ink/80 transition-colors hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:text-ink",
         className,
@@ -46,6 +49,7 @@ export function ThemeToggle({ className }: { className?: string }) {
 /** Language picker across the six UN languages. */
 export function LangMenu({ className }: { className?: string }) {
   const { lang, setLang } = useLang();
+  const tx = useTx();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -71,8 +75,8 @@ export function LangMenu({ className }: { className?: string }) {
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label="Change language"
-        className="nav-tap flex h-11 items-center gap-1.5 rounded-full px-2.5 text-ink/80 transition-colors hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:text-ink"
+        aria-label={tx({ en: "Change language", zh: "切换语言", ar: "تغيير اللغة", fr: "Changer de langue", ru: "Сменить язык", es: "Cambiar idioma" })}
+        className="nav-tap flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-full px-2.5 text-ink/80 transition-colors hover:bg-[color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:text-ink"
       >
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.6" />

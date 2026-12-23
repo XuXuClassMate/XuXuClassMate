@@ -29,7 +29,7 @@ export function ProductCard({ product: p, showGroup, level = 3 }: { product: Pro
         >
           <Icon name={ICON[p.slug] ?? "box"} size={22} />
         </span>
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <Heading className="text-[22px] font-semibold leading-tight tracking-tight">
             <T {...p.name} />
           </Heading>
@@ -39,6 +39,7 @@ export function ProductCard({ product: p, showGroup, level = 3 }: { product: Pro
             </p>
           )}
         </div>
+        <span aria-hidden="true" className="ms-auto shrink-0 text-[17px] text-[var(--color-accent)] transition-transform duration-200 group-hover:translate-x-0.5 rtl:-scale-x-100">→</span>
       </div>
       <p className="mt-5 text-[17px] font-medium leading-snug text-ink text-pretty">
         <T {...p.tagline} />

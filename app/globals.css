@@ -9,7 +9,7 @@
   --color-surface: #f5f5f7;
   --color-surface-2: #fafafc;
   --color-ink: #1d1d1f;
-  --color-muted: #6e6e73;
+  --color-muted: #5f5f64;
   --color-accent: #0071e3;
   --color-accent-strong: #0077ed;
   --color-line: rgba(0, 0, 0, 0.1);
@@ -21,7 +21,7 @@
   --color-panel: #f5f5f7;
   --color-panel-2: #ececee;
   --color-panel-ink: #1d1d1f;
-  --color-panel-muted: #6e6e73;
+  --color-panel-muted: #5f5f64;
   --color-panel-line: rgba(0, 0, 0, 0.1);
 
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
@@ -70,7 +70,7 @@ html.dark {
   --color-surface: #16161a;
   --color-surface-2: #202026;
   --color-ink: #f5f5f7;
-  --color-muted: #a7a7ad;
+  --color-muted: #b9b9bf;
   --color-accent: #2997ff;
   --color-accent-strong: #3aa0ff;
   --color-line: rgba(255, 255, 255, 0.14);
@@ -82,7 +82,7 @@ html.dark {
   --color-panel: #1d1d1f;
   --color-panel-2: #0b0b0c;
   --color-panel-ink: #f5f5f7;
-  --color-panel-muted: #a1a1a6;
+  --color-panel-muted: #b9b9bf;
   --color-panel-line: rgba(255, 255, 255, 0.1);
 }
 
@@ -298,14 +298,33 @@ body {
 
   /* Card interaction (C+D): one consistent lift + shadow on hover. */
   .card-ap {
-    transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1),
-      box-shadow 0.4s ease, border-color 0.3s ease;
+    transition: transform 0.22s cubic-bezier(0.22, 0.61, 0.36, 1),
+      box-shadow 0.22s ease, border-color 0.18s ease, background-color 0.18s ease;
+  }
+  .card-ap:active {
+    transform: translateY(-1px) scale(0.995);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card-ap, .card-ap:active { transition: none; transform: none; }
   }
   @media (hover: hover) {
     .card-ap:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow-card-hover);
     }
+  }
+
+  /* Loading skeleton: reserves the exact space of the value it replaces. */
+  .skeleton {
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--color-ink) 10%, transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .skeleton { animation: skeleton-pulse 1.6s ease-in-out infinite; }
+  }
+  @keyframes skeleton-pulse {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
   }
 
   /* Button press feedback (C). */
@@ -352,7 +371,7 @@ body {
     background:
       radial-gradient(
         60% 42% at 50% -4%,
-        color-mix(in srgb, var(--color-accent) 12%, transparent),
+        color-mix(in srgb, var(--color-accent) 7%, transparent),
         transparent 70%
       );
   }
@@ -396,7 +415,7 @@ body {
   position: absolute;
   display: block;
   border-radius: 50%;
-  filter: blur(70px);
+  filter: blur(90px);
   will-change: transform;
 }
 .aurora .a1 {
@@ -404,7 +423,7 @@ body {
   height: 46vw;
   left: -6vw;
   top: -14vw;
-  opacity: 0.3;
+  opacity: 0.18;
   background: radial-gradient(circle, var(--c-blue), transparent 68%);
   animation: aurora-a 24s ease-in-out infinite;
 }
@@ -413,7 +432,7 @@ body {
   height: 40vw;
   right: -8vw;
   top: -8vw;
-  opacity: 0.26;
+  opacity: 0.15;
   background: radial-gradient(circle, var(--c-cyan), transparent 68%);
   animation: aurora-b 28s ease-in-out infinite;
 }
@@ -422,7 +441,7 @@ body {
   height: 40vw;
   left: 30vw;
   top: -2vw;
-  opacity: 0.24;
+  opacity: 0.14;
   background: radial-gradient(circle, var(--c-purple), transparent 66%);
   animation: aurora-c 32s ease-in-out infinite;
 }
@@ -431,14 +450,14 @@ body {
   height: 30vw;
   right: 14vw;
   top: 2vw;
-  opacity: 0.18;
+  opacity: 0.1;
   background: radial-gradient(circle, var(--c-pink), transparent 66%);
   animation: aurora-b 36s ease-in-out infinite;
 }
-html.dark .aurora .a1 { opacity: 0.42; }
-html.dark .aurora .a2 { opacity: 0.36; }
-html.dark .aurora .a3 { opacity: 0.34; }
-html.dark .aurora .a4 { opacity: 0.26; }
+html.dark .aurora .a1 { opacity: 0.3; }
+html.dark .aurora .a2 { opacity: 0.26; }
+html.dark .aurora .a3 { opacity: 0.24; }
+html.dark .aurora .a4 { opacity: 0.15; }
 
 /* 必须写在 .a1–.a4 之后,否则 animation 会被更高优先级盖掉。 */
 @media (max-width: 767px) {

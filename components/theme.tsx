@@ -32,7 +32,11 @@ const ThemeContext = createContext<ThemeCtx | null>(null);
  * explicit choice, we keep following the system live.
  */
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("light");
+  const [theme, setThemeState] = useState<Theme>(() =>
+    typeof document !== "undefined" && document.documentElement.classList.contains("dark")
+      ? "dark"
+      : "light",
+  );
 
   useEffect(() => {
     const root = document.documentElement;

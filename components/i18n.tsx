@@ -20,7 +20,7 @@ export const LANGS: Lang[] = ["en", "zh", "ar", "fr", "ru", "es"];
 /** Native display name + short badge for each language. */
 export const LANG_META: Record<Lang, { name: string; short: string }> = {
   en: { name: "English", short: "EN" },
-  zh: { name: "中文", short: "中" },
+  zh: { name: "中文", short: "中文" },
   ar: { name: "العربية", short: "ع" },
   fr: { name: "Français", short: "FR" },
   ru: { name: "Русский", short: "RU" },
@@ -70,6 +70,7 @@ export function detectLang(): Lang {
 
 function applyLangAttrs(l: Lang) {
   const root = document.documentElement;
+  root.dataset.lang = l;
   root.lang = HTML_LANG[l];
   root.dir = l === "ar" ? "rtl" : "ltr";
 }
@@ -80,7 +81,14 @@ function applyLangAttrs(l: Lang) {
  * resolves the real language on mount — the same trade-off as theme.
  */
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
+  // The inline head script resolved the language before first paint and left
+  // it on <html data-lang>; start from it so the first client render (and
+  // every aria-label) already matches, instead of flashing English first.
+  const [lang, setLangState] = useState<Lang>(() => {
+    if (typeof document === "undefined") return "en";
+    const preset = document.documentElement.dataset.lang;
+    return isLang(preset ?? null) ? (preset as Lang) : "en";
+  });
 
   useEffect(() => {
     const l = detectLang();

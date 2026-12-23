@@ -9,7 +9,7 @@ import { ClientErrorBoundary } from "@/components/client-error-boundary";
 import { PERSON_ID, SHARE_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo";
 
 // Sets the theme class before first paint so there is no light-mode flash.
-const NO_FLASH = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();`;
+const NO_FLASH = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(t==='dark')document.documentElement.classList.add('dark');var langs=['en','zh','ar','fr','ru','es'];var l=localStorage.getItem('lang');if(langs.indexOf(l)<0){l=(navigator.languages&&navigator.languages[0]||navigator.language||'en').toLowerCase().split('-')[0];}if(langs.indexOf(l)<0)l='en';var d=document.documentElement;d.dataset.lang=l;d.lang=l==='zh'?'zh-CN':l;d.dir=l==='ar'?'rtl':'ltr';}catch(e){}})();`;
 
 // Structured data: the site + its author, for search engines and rich results.
 const JSON_LD = {

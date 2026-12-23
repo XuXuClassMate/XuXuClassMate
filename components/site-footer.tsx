@@ -123,11 +123,11 @@ export function SiteFooter() {
                 {col.links.map((l) => (
                   <li key={l.href + l.label.en}>
                     {l.href.startsWith("http") ? (
-                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ink">
+                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[32px] items-center transition-colors hover:text-ink">
                         <T {...l.label} />
                       </a>
                     ) : (
-                      <Link href={l.href} className="transition-colors hover:text-ink">
+                      <Link href={l.href} className="inline-flex min-h-[32px] items-center transition-colors hover:text-ink">
                         <T {...l.label} />
                       </Link>
                     )}
@@ -142,7 +142,7 @@ export function SiteFooter() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo.svg" alt="" width={18} height={18} className="block opacity-80" />
             <span>
-              © 2026 XuXuClassMate. <T {...TAGLINE} />
+              © 2026 XuXuClassMate.{" "}<T {...TAGLINE} />
             </span>
           </p>
           <p className="text-[12px]">
@@ -150,7 +150,7 @@ export function SiteFooter() {
               href="https://www.cloudflare.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-ink"
+              className="inline-flex min-h-[32px] items-center transition-colors hover:text-ink"
             >
               <T {...PROTECT} />
             </a>

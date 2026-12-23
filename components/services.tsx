@@ -128,18 +128,18 @@ export function Services() {
   const tx = useTx();
   return (
     <section id="services" className="bg-[var(--color-surface)]">
-      <div className="container-ap py-28">
+      <div className="container-ap py-20 sm:py-24">
         <h2 className="display-2 max-w-[18ch]">{tx(TITLE)}</h2>
         <p className="lead mt-4 max-w-[46ch]">{tx(LEAD)}</p>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {SERVICES.map((s) => (
             <a
               key={s.title}
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="card-ap group flex flex-col rounded-[var(--radius-ap)] border border-[var(--color-line)] bg-[var(--color-bg)] p-6"
+              className="card-ap group flex min-h-[44px] flex-col rounded-[var(--radius-ap)] border border-[var(--color-line)] bg-[var(--color-bg)] p-5"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">

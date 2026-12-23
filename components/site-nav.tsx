@@ -102,7 +102,7 @@ export function SiteNav() {
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className={cn(
-                      "text-[13px] transition-colors hover:text-ink",
+                      "inline-flex min-h-[44px] items-center text-[13px] transition-colors hover:text-ink",
                       isActive(item.href)
                         ? "text-ink underline decoration-[1.5px] underline-offset-[6px]"
                         : "text-ink/80",
@@ -125,7 +125,7 @@ export function SiteNav() {
             <button
               type="button"
               className="nav-tap flex h-11 w-11 items-center justify-center"
-              aria-label="Menu"
+              aria-label={tx({ en: "Menu", zh: "菜单", ar: "القائمة", fr: "Menu", ru: "Меню", es: "Menú" })}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
             >
@@ -161,7 +161,7 @@ export function SiteNav() {
         inert={!open}
         aria-hidden={!open}
         className={cn(
-          "fixed inset-0 top-[var(--nav-h)] z-40 bg-[var(--color-bg)]",
+          "fixed inset-0 top-[var(--nav-h)] z-40 isolate bg-[var(--color-bg)] shadow-[0_24px_48px_-24px_rgba(0,0,0,0.45)]",
           open ? "block md:hidden" : "pointer-events-none hidden",
         )}
       >
@@ -170,7 +170,7 @@ export function SiteNav() {
             <li key={item.href} className="border-b border-[var(--color-line)]">
               <Link
                 href={item.href}
-                className="block py-4 text-[22px] font-medium tracking-tight text-ink"
+                className="flex min-h-[56px] items-center py-4 text-[22px] font-medium tracking-tight text-ink"
                 onClick={() => setOpen(false)}
               >
                 {tx(item.label)}

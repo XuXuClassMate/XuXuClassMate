@@ -234,10 +234,10 @@ export function ProductPin() {
               : "items-center",
           )}
         >
-          <div className="container-ap grid w-full items-center gap-6 py-8 md:grid-cols-2 md:gap-12 md:py-14">
+          <div className="container-ap grid w-full items-center gap-5 py-6 sm:gap-6 md:grid-cols-2 md:gap-12 md:py-12">
           {/* Copy / steps */}
           <div>
-            <p className="eyebrow" style={{ color: "#5ac8fa" }}>
+            <p className="eyebrow">
               {tx(L.eyebrow)}
             </p>
             <h2 className="display-2 mt-3 text-panel-ink">{tx(L.heading)}</h2>
@@ -254,7 +254,7 @@ export function ProductPin() {
                       : undefined
                   }
                 >
-                  <span className="pin-num font-mono text-[13px] text-[#5ac8fa]">
+                  <span className="pin-num font-mono text-[13px] text-[var(--color-accent)]">
                     {s.k}
                   </span>
                   <h3 className="mt-2 text-[22px] font-semibold tracking-tight text-panel-ink md:text-[24px]">
@@ -270,9 +270,10 @@ export function ProductPin() {
 
           {/* Visual: one surface per step, cross-fading in lockstep with the copy */}
           <div
+            aria-hidden="true"
             className={cn(
               "relative w-full overflow-hidden",
-              pin && "h-[min(36dvh,300px)] md:h-auto md:aspect-[4/3]",
+              pin && "h-[min(34dvh,280px)] md:h-auto md:aspect-[4/3]",
             )}
           >
             {STEPS.map((s, i) => (
@@ -306,12 +307,12 @@ function Shell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-[var(--radius-ap)] border border-white/10 bg-[linear-gradient(160deg,#17171a,#0b0b0c)]">
-      <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
-        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-        <span className="ml-2 font-mono text-[11px] text-[#a1a1a6]">{label}</span>
+    <div className="flex h-full flex-col overflow-hidden rounded-[var(--radius-ap)] border border-[var(--color-panel-line)] bg-[var(--color-panel-2)] text-[var(--color-panel-ink)] shadow-[var(--shadow-card)]">
+      <div className="flex items-center gap-1.5 border-b border-[var(--color-panel-line)] px-4 py-3">
+        <span className="h-2.5 w-2.5 rounded-full bg-[color-mix(in_srgb,var(--color-panel-ink)_18%,transparent)]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[color-mix(in_srgb,var(--color-panel-ink)_18%,transparent)]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[color-mix(in_srgb,var(--color-panel-ink)_18%,transparent)]" />
+        <span className="ml-2 font-mono text-[12px] text-[var(--color-panel-muted)]">{label}</span>
       </div>
       <div className="flex-1 p-5">{children}</div>
     </div>
@@ -334,16 +335,16 @@ function StepVisual({ index }: { index: number }) {
           {inputs.map((f) => (
             <div
               key={f.icon}
-              className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3"
+              className="flex items-center gap-3 rounded-xl border border-[var(--color-panel-line)] bg-[color-mix(in_srgb,var(--color-panel-ink)_4%,transparent)] p-3"
             >
               <span
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-lg font-mono text-[10px] font-semibold"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-lg font-mono text-[11px] font-semibold"
                 style={{ background: `${f.tint}22`, color: f.tint }}
               >
                 {f.icon}
               </span>
-              <span className="text-[14px] text-[#f5f5f7]">{f.name}</span>
-              <span className="ml-auto font-mono text-[11px] text-[#a1a1a6]">
+              <span className="text-[14px] text-[var(--color-panel-ink)]">{f.name}</span>
+              <span className="ml-auto font-mono text-[12px] text-[var(--color-panel-muted)]">
                 {tx(L.ready)}
               </span>
             </div>
@@ -367,16 +368,16 @@ function StepVisual({ index }: { index: number }) {
           {rows.map((r) => (
             <div
               key={r.id}
-              className="rounded-lg border border-white/10 bg-white/[0.03] p-3"
+              className="rounded-lg border border-[var(--color-panel-line)] bg-[color-mix(in_srgb,var(--color-panel-ink)_4%,transparent)] p-3"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[12px] text-[#5ac8fa]">{r.id}</span>
-                <span className="rounded-full bg-[#2997ff] px-2 py-0.5 text-[10px] font-medium text-white">
+                <span className="font-mono text-[12px] text-[var(--color-accent)]">{r.id}</span>
+                <span className="rounded-full bg-[#2997ff] px-2 py-0.5 text-[11px] font-medium text-white">
                   {r.p}
                 </span>
               </div>
               <span
-                className="mt-2 block h-2 rounded-full bg-white/15"
+                className="mt-2 block h-2 rounded-full bg-[color-mix(in_srgb,var(--color-panel-ink)_18%,transparent)]"
                 style={{ width: r.w }}
               />
             </div>
@@ -397,9 +398,9 @@ function StepVisual({ index }: { index: number }) {
       <Shell label="review">
         <div className="flex h-full flex-col justify-center gap-4">
           <div className="text-center">
-            <div className="text-[44px] font-semibold leading-none tracking-tight text-[#f5f5f7]">
+            <div className="text-[44px] font-semibold leading-none tracking-tight text-[var(--color-panel-ink)]">
               92
-              <span className="text-[22px] text-[#a1a1a6]"> / 100</span>
+              <span className="text-[22px] text-[var(--color-panel-muted)]"> / 100</span>
             </div>
             <p className="mt-1.5 text-[12px] font-medium text-[#6fd39a]">
               {tx(L.passed)}
@@ -409,13 +410,13 @@ function StepVisual({ index }: { index: number }) {
             {reviewers.map((r) => (
               <div
                 key={r.who.en}
-                className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2"
+                className="flex items-center gap-3 rounded-lg border border-[var(--color-panel-line)] bg-[color-mix(in_srgb,var(--color-panel-ink)_4%,transparent)] px-3 py-2"
               >
                 <span className="grid h-5 w-5 place-items-center rounded-full bg-[#6fd39a]/20 text-[11px] text-[#6fd39a]">
                   ✓
                 </span>
-                <span className="text-[13px] text-[#f5f5f7]">{tx(r.who)}</span>
-                <span className="ml-auto font-mono text-[12px] text-[#a1a1a6]">
+                <span className="text-[13px] text-[var(--color-panel-ink)]">{tx(r.who)}</span>
+                <span className="ml-auto font-mono text-[12px] text-[var(--color-panel-muted)]">
                   {r.score}
                 </span>
               </div>
@@ -438,15 +439,15 @@ function StepVisual({ index }: { index: number }) {
         {exports.map((f) => (
           <div
             key={f.name}
-            className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3.5"
+            className="flex items-center gap-3 rounded-xl border border-[var(--color-panel-line)] bg-[color-mix(in_srgb,var(--color-panel-ink)_4%,transparent)] p-3.5"
           >
             <span
               className="h-8 w-8 shrink-0 rounded-lg"
               style={{ background: `${f.tint}33`, border: `1px solid ${f.tint}66` }}
             />
-            <span className="text-[14px] text-[#f5f5f7]">{f.name}</span>
-            <span className="font-mono text-[11px] text-[#a1a1a6]">{f.ext}</span>
-            <span className="ml-auto font-mono text-[11px] text-[#6fd39a]">
+            <span className="text-[14px] text-[var(--color-panel-ink)]">{f.name}</span>
+            <span className="font-mono text-[12px] text-[var(--color-panel-muted)]">{f.ext}</span>
+            <span className="ml-auto font-mono text-[12px] text-[#6fd39a]">
               {tx(L.exported)}
             </span>
           </div>

@@ -83,8 +83,8 @@ export default function Home() {
       <LiveStats />
 
       {/* Overview: everything, grouped */}
-      <section id="overview" className="ambient bg-[var(--color-bg)]">
-        <div className="container-ap py-28">
+      <section id="overview" className="ambient overflow-hidden bg-[var(--color-bg)]">
+        <div className="container-ap relative z-10 py-20 sm:py-24">
           <Reveal>
             <p className="eyebrow">
               <T en="Overview" zh="总览" ar="نظرة عامة" fr="Aperçu" ru="Обзор" es="Resumen" />
@@ -103,7 +103,7 @@ export default function Home() {
               />
             </p>
           </Reveal>
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {FAMILIES.map((f) => (
               <Reveal key={f.title.en}>
                 <Link
@@ -150,7 +150,7 @@ export default function Home() {
 
       {/* AI collaboration workflow highlight (dark band) */}
       <section id="ai-workflow" className="bg-panel text-panel-ink">
-        <div className="container-ap py-28">
+        <div className="container-ap py-20 sm:py-24">
           <Reveal>
             <p className="eyebrow">
               <T en="AI collaboration" zh="AI 协作" ar="التعاون مع الذكاء الاصطناعي" fr="Collaboration IA" ru="Работа с ИИ" es="Colaboración con IA" />
@@ -162,7 +162,7 @@ export default function Home() {
               <T {...AI_HUMAN_NOTE} />
             </p>
           </Reveal>
-          <ul className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 grid gap-x-10 gap-y-7 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
             {AI_ROLES.map((r, i) => (
               <Reveal as="li" key={r.title.en} delay={(i % 3) * 0.05} className="border-t border-[var(--color-panel-line)] pt-5">
                 <h3 className="flex items-center gap-2.5 text-[18px] font-semibold tracking-tight text-panel-ink">
@@ -190,7 +190,7 @@ export default function Home() {
 
       {/* Engineering notes teaser */}
       <section id="engineering" className="ambient bg-[var(--color-bg)]">
-        <div className="container-ap py-28 text-center">
+        <div className="container-ap py-20 text-center sm:py-24">
           <Reveal>
             <p className="eyebrow">
               <T en="Engineering" zh="工程" ar="الهندسة" fr="Ingénierie" ru="Инженерия" es="Ingeniería" />
@@ -240,7 +240,7 @@ export default function Home() {
       {/* Closing CTA */}
       <section id="try" className="relative overflow-hidden bg-[var(--color-bg)]">
         <Aurora />
-        <div className="container-ap py-32 text-center">
+        <div className="container-ap py-20 text-center sm:py-24">
           <Reveal>
             <h2 className="display-1 mx-auto max-w-[18ch]">
               <T en="Explore the toolbox." zh="逛逛这个工具箱。" ar="استكشف صندوق الأدوات." fr="Explorez la boîte à outils." ru="Загляните в набор инструментов." es="Explora la caja de herramientas." />

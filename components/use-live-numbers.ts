@@ -66,7 +66,7 @@ export function useLiveNumbers(): { data: Stats; live: boolean } {
     try {
       const cached = Number(sessionStorage.getItem("stat-page-views"));
       // eslint-disable-next-line react-hooks/set-state-in-effect -- sessionStorage exists only after mount
-      if (cached > 0) setData((d) => ({ ...d, pageViews: cached }));
+      if (cached > 0) setData((d) => ({ ...d, pageViews: Math.max(cached, d.pageViews) }));
     } catch {
       /* private mode */
     }
@@ -78,18 +78,21 @@ export function useLiveNumbers(): { data: Stats; live: boolean } {
         const healthy = Number(p.clawSkills) > 0 || Number(p.pulls) > 0;
         if (!healthy) return;
         const hist = series(p.history);
+        // Cumulative counters only ever grow; a smaller value from a stale
+        // cache replica must not make the published number jump backwards.
+        const grow = (next: unknown, prev: number) => Math.max(prev, Number(next) || 0);
         setData((d) => ({
           ...d,
-          pulls: Number(p.pulls) || d.pulls,
+          pulls: grow(p.pulls, d.pulls),
           images: Number(p.images) || d.images,
-          apiCalls: Number(p.apiCalls) || d.apiCalls,
+          apiCalls: grow(p.apiCalls, d.apiCalls),
           monthDelta: Number(p.monthDelta) || d.monthDelta,
           history: hist.length > 1 ? hist : d.history,
-          clawDownloads: Number(p.clawDownloads) || d.clawDownloads,
+          clawDownloads: grow(p.clawDownloads, d.clawDownloads),
           clawSkills: Number(p.clawSkills) || d.clawSkills,
           clawPlugins: Number(p.clawPlugins) || d.clawPlugins,
-          ghIssues: Number(p.ghIssues) || d.ghIssues,
-          ghPRs: Number(p.ghPRs) || d.ghPRs,
+          ghIssues: grow(p.ghIssues, d.ghIssues),
+          ghPRs: grow(p.ghPRs, d.ghPRs),
         }));
         setLive(true);
       })
@@ -112,7 +115,7 @@ export function useLiveNumbers(): { data: Stats; live: boolean } {
         }
         setData((d) => ({
           ...d,
-          pageViews: views > 0 ? views : d.pageViews,
+          pageViews: views > 0 ? Math.max(views, d.pageViews) : d.pageViews,
           pvToday: views > 0 ? Number(v.today) || 0 : d.pvToday,
           pvLast30d: last30 > 0 ? last30 : d.pvLast30d,
           pvHistory: pvHist.length > 1 ? pvHist : d.pvHistory,

@@ -118,9 +118,9 @@ export function Hero() {
       : {};
 
   return (
-    <section className="relative overflow-hidden pt-[calc(var(--nav-h)+64px)]">
+    <section className="relative overflow-hidden bg-[var(--color-bg)] pt-[calc(var(--nav-h)+48px)] sm:pt-[calc(var(--nav-h)+64px)]">
       <Aurora />
-      <div className="container-ap pb-20 text-center">
+      <div className="container-ap pb-12 text-center sm:pb-14">
         <motion.p className="eyebrow" {...rise(0.05)}>
           {tx({
             en: "AI-powered Quality Engineering",
@@ -166,7 +166,7 @@ export function Hero() {
 
       {/* Hero visual: the whole toolbox at a glance (distinct from the testcase-generator deep-dive below) */}
       <motion.div
-        className="container-ap pb-24"
+        className="container-ap pb-16 sm:pb-20"
         {...(motionOk
           ? {
               initial: { opacity: 0, y: 48, scale: 0.98 },
@@ -232,12 +232,12 @@ function ToolboxWindow() {
   ];
 
   return (
-    <div className="mx-auto max-w-[920px] overflow-hidden rounded-[var(--radius-ap)] border border-white/10 bg-[#1d1d1f] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.35)]">
-      <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3.5" dir="ltr">
-        <span className="h-3 w-3 rounded-full bg-white/15" />
-        <span className="h-3 w-3 rounded-full bg-white/15" />
-        <span className="h-3 w-3 rounded-full bg-white/15" />
-        <span className="ml-3 flex items-center gap-2 font-mono text-[12px] text-[#a1a1a6]">
+    <div className="mx-auto max-w-[920px] overflow-hidden rounded-[var(--radius-ap)] border border-[var(--color-panel-line)] bg-[var(--color-panel)] text-[var(--color-panel-ink)] shadow-[var(--shadow-card)]">
+      <div className="flex items-center gap-2 border-b border-[var(--color-panel-line)] px-5 py-3.5" dir="ltr">
+        <span className="h-3 w-3 rounded-full bg-[color-mix(in_srgb,var(--color-panel-ink)_18%,transparent)]" />
+        <span className="h-3 w-3 rounded-full bg-[color-mix(in_srgb,var(--color-panel-ink)_18%,transparent)]" />
+        <span className="h-3 w-3 rounded-full bg-[color-mix(in_srgb,var(--color-panel-ink)_18%,transparent)]" />
+        <span className="ml-3 flex items-center gap-2 font-mono text-[12px] text-[var(--color-panel-muted)]">
           <span className="relative flex h-1.5 w-1.5">
             <span className="absolute inline-flex h-full w-full rounded-full bg-[#6fd39a] opacity-70 motion-safe:animate-ping" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#6fd39a]" />
@@ -251,7 +251,7 @@ function ToolboxWindow() {
             href={t.href}
             key={t.name}
             style={{ ["--acc" as string]: t.accent } as React.CSSProperties}
-            className="group flex items-center gap-4 rounded-xl border border-white/10 p-4 text-left transition-colors duration-300 hover:border-[color-mix(in_srgb,var(--acc)_50%,transparent)] hover:bg-[color-mix(in_srgb,var(--acc)_8%,transparent)] hover:shadow-[0_14px_36px_-16px_var(--acc)]"
+            className="group flex min-h-[64px] items-center gap-4 rounded-xl border border-[var(--color-panel-line)] p-4 text-left transition-colors duration-200 hover:border-[color-mix(in_srgb,var(--acc)_50%,transparent)] hover:bg-[color-mix(in_srgb,var(--acc)_8%,transparent)] hover:shadow-[0_14px_36px_-16px_var(--acc)]"
             {...(motionOk
               ? {
                   initial: { opacity: 0, y: 16 },
@@ -273,15 +273,15 @@ function ToolboxWindow() {
             <div className="min-w-0 flex-1">
               {/* 手机上不截断产品名(窄屏放不下时在连字符处换行),≥sm 才单行省略。 */}
               <p className="font-mono text-[13px] sm:truncate" style={{ color: t.accent }}>{t.name}</p>
-              <p className="mt-0.5 text-[14px] text-[#f5f5f7]">{tx(t.kind)}</p>
+              <p className="mt-0.5 text-[14px] text-[var(--color-panel-ink)]">{tx(t.kind)}</p>
             </div>
-            <span className="shrink-0 rounded-full border border-white/10 px-2.5 py-0.5 font-mono text-[11px] text-[#a1a1a6] transition-colors duration-300 group-hover:border-[color-mix(in_srgb,var(--acc)_45%,transparent)] group-hover:text-[#f5f5f7]">
+            <span className="hidden shrink-0 rounded-full border border-[var(--color-panel-line)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--color-panel-muted)] transition-colors duration-200 group-hover:border-[color-mix(in_srgb,var(--acc)_45%,transparent)] group-hover:text-[var(--color-panel-ink)] sm:block">
               {t.tag}
             </span>
             {/* 悬停才出现的箭头:触屏上永远看不到,却会挤占产品名的宽度,窄屏直接不渲染。 */}
             <span
               aria-hidden="true"
-              className="-ml-1 hidden shrink-0 translate-x-[-6px] font-mono text-[15px] opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 sm:block"
+              className="-ml-1 shrink-0 font-mono text-[15px] opacity-70 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100 rtl:-scale-x-100"
               style={{ color: t.accent }}
             >
               →
