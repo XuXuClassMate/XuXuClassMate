@@ -118,7 +118,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
       steps: [
         { title: loc("Install the plugin", "安装插件", "ثبّت الإضافة", "Installer le plugin", "Установите плагин", "Instala el plugin"), label: "Claude Code", code: "/plugin marketplace add InnoNestX/Relay\n/plugin install relay@relay" },
         { title: loc("Start from a requirement, then score the run", "从一条需求开始，再给这次流程打分", "ابدأ من متطلب ثم قيّم التشغيل", "Partir d'une exigence, puis noter le run", "Начните с требования, затем оцените прогон", "Empieza con un requisito y luego puntúa la ejecución"), label: "Claude Code", code: "/relay-start <requirement>\n/relay-score" },
-        { title: loc("Or run it as an MCP server", "或作为 MCP 服务运行", "أو شغّله كخادم MCP", "Ou le lancer comme serveur MCP", "Или запустите как MCP-сервер", "O ejecútalo como servidor MCP"), label: "Docker", code: "docker run -i --rm xuxuclassmate/relay:0.4.2" },
+        { title: loc("Or run it as an MCP server", "或作为 MCP 服务运行", "أو شغّله كخادم MCP", "Ou le lancer comme serveur MCP", "Или запустите как MCP-сервер", "O ejecútalo como servidor MCP"), label: "Docker", code: "docker run -i --rm xuxuclassmate/relay:0.5.0" },
       ],
     },
     faq: [
