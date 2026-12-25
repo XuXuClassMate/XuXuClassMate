@@ -55,11 +55,11 @@ export const aiInQa: Note = {
       paragraphs: [
         loc(
           "Reading a requirement — PDF, screenshot, or a short spec — and producing structured cases is work models do well, especially on volume: extra boundaries, extra locales, the boring sibling of a happy path. Deciding coverage, residual risk, and what we will not test this release stays with people. Relay, the workflow I run as one engineer, makes that split a rule: the lead dispatches, it does not write cases; the generator drafts; I score. If that split is not explicit, the suite becomes whatever the model felt like listing.",
-          "读需求——PDF、截图、短文档——写成结构化用例，模型做得好，尤其是在量上：多几条边界、多几个语言、快乐路径旁边那些乏味的兄弟。覆盖度、剩余风险、这次发版不测什么，留给人。我一个人跑的 relay 把这层分工写成规则：主管只调度，不写用例；生成器出初稿；我打分。分工若不写明，套件就会变成模型当时想列什么就列什么。",
-          "قراءة متطلب وإنتاج حالات منظّمة عمل تجيده النماذج بالحجم. تقرير التغطية والمخاطر يبقى للبشر. relay يجعل هذا الانقسام قاعدة: المشرف يوزّع ولا يكتب؛ المولّد يصوغ؛ أنا أقيّم.",
-          "Lire une exigence et produire des cas structurés, les modèles le font bien en volume. Couverture et risque résiduel : aux humains. relay en fait une règle : le lead dispatch, n'écrit pas ; le générateur jette ; je note.",
-          "Прочитать требование и выдать структурированные кейсы модели делают хорошо в объёме. Покрытие и остаточный риск — людям. relay делает раскол правилом: руководитель распределяет, не пишет; генератор черновит; я оцениваю.",
-          "Leer un requisito y producir casos estructurados los modelos lo hacen bien en volumen. Cobertura y riesgo residual: personas. relay convierte esa división en regla: el lead reparte, no escribe; el generador borra; yo puntúo.",
+          "读需求——PDF、截图、短文档——写成结构化用例，模型做得好，尤其是在量上：多几条边界、多几个语言、快乐路径旁边那些乏味的兄弟。覆盖度、剩余风险、这次发版不测什么，留给人。我一个人跑的 Relay 把这层分工写成规则：主管只调度，不写用例；生成器出初稿；我打分。分工若不写明，套件就会变成模型当时想列什么就列什么。",
+          "قراءة متطلب وإنتاج حالات منظّمة عمل تجيده النماذج بالحجم. تقرير التغطية والمخاطر يبقى للبشر. Relay يجعل هذا الانقسام قاعدة: المشرف يوزّع ولا يكتب؛ المولّد يصوغ؛ أنا أقيّم.",
+          "Lire une exigence et produire des cas structurés, les modèles le font bien en volume. Couverture et risque résiduel : aux humains. Relay en fait une règle : le lead dispatch, n'écrit pas ; le générateur jette ; je note.",
+          "Прочитать требование и выдать структурированные кейсы модели делают хорошо в объёме. Покрытие и остаточный риск — людям. Relay делает раскол правилом: руководитель распределяет, не пишет; генератор черновит; я оцениваю.",
+          "Leer un requisito y producir casos estructurados los modelos lo hacen bien en volumen. Cobertura y riesgo residual: personas. Relay convierte esa división en regla: el lead reparte, no escribe; el generador borra; yo puntúo.",
         ),
       ],
     },

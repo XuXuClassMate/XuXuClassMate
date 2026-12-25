@@ -216,7 +216,7 @@ function ToolboxWindow() {
       href: "/products/docker-hub-api-gateway",
     },
     {
-      name: "relay",
+      name: "Relay",
       kind: { en: "Multi-agent dev+test workflow", zh: "多智能体开发+测试工作流", ar: "سير عمل تطوير واختبار متعدد الوكلاء", fr: "Workflow dev+test multi-agents", ru: "Мультиагентный процесс dev+test", es: "Flujo dev+test multiagente" },
       tag: "ClawHub · Docker",
       accent: "#f5b556",

@@ -5,7 +5,7 @@ const ROUTES = [
   { path: "/products", heading: "Tools that install and run." },
   { path: "/products/testcase-generator", heading: "AI Test Case Generator" },
   { path: "/products/docker-suite", heading: "Test DB Docker Suite" },
-  { path: "/products/relay", heading: "relay" },
+  { path: "/products/relay", heading: "Relay" },
   { path: "/products/docker-hub-api-gateway", heading: "Open Stats Gateway" },
   { path: "/products/globalpulse", heading: "GlobalPulse" },
   { path: "/products/lyra-portal", heading: "Lyra Quality Portal" },

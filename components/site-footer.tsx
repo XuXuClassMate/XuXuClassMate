@@ -21,7 +21,7 @@ const COLS: {
         href: "/products/docker-suite",
       },
       {
-        label: { en: "relay", zh: "relay", ar: "relay", fr: "relay", ru: "relay", es: "relay" },
+        label: { en: "Relay", zh: "Relay", ar: "Relay", fr: "Relay", ru: "Relay", es: "Relay" },
         href: "/products/relay",
       },
       {

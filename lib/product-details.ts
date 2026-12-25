@@ -41,12 +41,12 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
       {
         title: loc("A gate that enforces the flow", "强制流程的打分门禁", "بوّابة تفرض سير العمل", "Une porte qui impose le flux", "Гейт, который держит процесс", "Una puerta que impone el flujo"),
         body: loc(
-          "The gate asks two questions, in this order. Did every key step happen, in sequence? If one is missing, the flow restarts there before any score is given. How well did it go? The run is scored out of 100 on seven dimensions, with one line of evidence each. Below the pass mark, relay lists the lost points and re-runs the weak steps, or hands the decision back to you.",
-          "门禁按顺序问两个问题。第一，关键步骤是否都做了、顺序对不对？缺了哪一步，就先从那一步补起，不打分。第二，做得好不好？按七个维度打满分 100 的分数，每项写一行依据。不到通过线，relay 会列出扣分项、重跑薄弱环节，或者交回给你决定。",
-          "تطرح البوّابة سؤالين بهذا الترتيب. هل تمّت كل الخطوات الأساسية بالتسلسل؟ إن نقصت خطوة أُعيد السير منها قبل منح أي درجة. وكيف كان الأداء؟ يُقيَّم التشغيل من 100 على سبعة أبعاد مع سطر دليل لكل منها. ودون حدّ النجاح يسرد relay النقاط المفقودة ويعيد الخطوات الضعيفة أو يعيد القرار إليك.",
-          "La porte pose deux questions, dans cet ordre. Chaque étape clé a-t-elle eu lieu, dans le bon ordre ? S'il en manque une, le flux reprend là avant toute note. Le travail est-il bon ? Le run est noté sur 100 selon sept dimensions, avec une ligne de preuve pour chacune. Sous le seuil, relay liste les points perdus et relance les étapes faibles, ou vous rend la décision.",
-          "Гейт задаёт два вопроса, именно в этом порядке. Все ли ключевые шаги выполнены по очереди? Если шага не хватает, процесс возвращается к нему до выставления оценки. Насколько хорошо? Прогон оценивается из 100 по семи измерениям, с одной строкой доказательств на каждое. Ниже порога relay перечисляет потерянные баллы и повторяет слабые шаги либо возвращает решение вам.",
-          "La puerta hace dos preguntas, en este orden. ¿Se hicieron todos los pasos clave, en secuencia? Si falta uno, el flujo vuelve a él antes de puntuar. ¿Salió bien? La ejecución se puntúa sobre 100 en siete dimensiones, con una línea de evidencia en cada una. Por debajo del umbral, relay enumera los puntos perdidos y repite los pasos flojos, o te devuelve la decisión.",
+          "The gate asks two questions, in this order. Did every key step happen, in sequence? If one is missing, the flow restarts there before any score is given. How well did it go? The run is scored out of 100 on seven dimensions, with one line of evidence each. Below the pass mark, Relay lists the lost points and re-runs the weak steps, or hands the decision back to you.",
+          "门禁按顺序问两个问题。第一，关键步骤是否都做了、顺序对不对？缺了哪一步，就先从那一步补起，不打分。第二，做得好不好？按七个维度打满分 100 的分数，每项写一行依据。不到通过线，Relay 会列出扣分项、重跑薄弱环节，或者交回给你决定。",
+          "تطرح البوّابة سؤالين بهذا الترتيب. هل تمّت كل الخطوات الأساسية بالتسلسل؟ إن نقصت خطوة أُعيد السير منها قبل منح أي درجة. وكيف كان الأداء؟ يُقيَّم التشغيل من 100 على سبعة أبعاد مع سطر دليل لكل منها. ودون حدّ النجاح يسرد Relay النقاط المفقودة ويعيد الخطوات الضعيفة أو يعيد القرار إليك.",
+          "La porte pose deux questions, dans cet ordre. Chaque étape clé a-t-elle eu lieu, dans le bon ordre ? S'il en manque une, le flux reprend là avant toute note. Le travail est-il bon ? Le run est noté sur 100 selon sept dimensions, avec une ligne de preuve pour chacune. Sous le seuil, Relay liste les points perdus et relance les étapes faibles, ou vous rend la décision.",
+          "Гейт задаёт два вопроса, именно в этом порядке. Все ли ключевые шаги выполнены по очереди? Если шага не хватает, процесс возвращается к нему до выставления оценки. Насколько хорошо? Прогон оценивается из 100 по семи измерениям, с одной строкой доказательств на каждое. Ниже порога Relay перечисляет потерянные баллы и повторяет слабые шаги либо возвращает решение вам.",
+          "La puerta hace dos preguntas, en este orden. ¿Se hicieron todos los pasos clave, en secuencia? Si falta uno, el flujo vuelve a él antes de puntuar. ¿Salió bien? La ejecución se puntúa sobre 100 en siete dimensiones, con una línea de evidencia en cada una. Por debajo del umbral, Relay enumera los puntos perdidos y repite los pasos flojos, o te devuelve la decisión.",
         ),
         visual: {
           kind: "score",
@@ -63,16 +63,35 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
         },
       },
       {
+        title: loc("Parallel, without collisions", "并行，但互不干扰", "توازٍ بلا تصادم", "En parallèle, sans collision", "Параллельно, но без столкновений", "En paralelo, sin choques"),
+        body: loc(
+          "When testing would queue, the supervisor starts temporary helpers. Before they run side by side, any data, config or account they share goes on a protection list with a holder and an end time, so nobody ends someone else's test. Rules for your own project live in one dated file, and that file also lets a single assistant take over every role.",
+          "测试要排队时，主管会拉起临时助手。并行之前，共用的数据、配置和账号先写进保护列表，标明由谁持有、到什么时候，谁也不会结束别人的测试。你自己项目的规则放在一份带日期的文件里；只有一个助手时，它也能靠这份文件接手全部角色。",
+          "حين يوشك الاختبار أن يصطفّ في طابور، يشغّل المشرف مساعدين مؤقتين. وقبل أن يعملوا معاً تُدرج البيانات والإعدادات والحسابات المشتركة في قائمة حماية تحدّد صاحبها ووقت انتهائها، فلا يُنهي أحد اختبار غيره. وتوضع قواعد مشروعك في ملف واحد مؤرّخ، وبه يستطيع مساعد واحد أيضاً تولّي كل الأدوار.",
+          "Quand les tests feraient la queue, le superviseur lance des renforts temporaires. Avant qu'ils travaillent côte à côte, les données, configurations et comptes partagés vont dans une liste de protection, avec un détenteur et une échéance : personne n'interrompt le test d'un autre. Les règles de votre projet tiennent dans un fichier daté, qui permet aussi à un seul assistant de reprendre tous les rôles.",
+          "Когда тесты встали бы в очередь, супервайзер запускает временных помощников. До параллельной работы общие данные, настройки и аккаунты попадают в список защиты с владельцем и сроком, и никто не прерывает чужой тест. Правила вашего проекта лежат в одном датированном файле; с ним и один ассистент может взять на себя все роли.",
+          "Cuando las pruebas harían cola, el supervisor lanza ayudantes temporales. Antes de que trabajen a la vez, los datos, configuraciones y cuentas compartidos van a una lista de protección con responsable y fecha de fin, así nadie corta la prueba de otro. Las reglas de tu proyecto están en un archivo fechado, que también permite a un solo asistente asumir todos los roles.",
+        ),
+        visual: {
+          kind: "rows",
+          rows: [
+            { tag: "list", label: loc("Shared data has a holder", "共用数据有持有者", "للبيانات المشتركة صاحب", "Un détenteur par donnée partagée", "У общих данных есть владелец", "Los datos compartidos tienen responsable") },
+            { tag: "api", label: loc("API first, every request timed", "接口优先，逐个记录耗时", "API أولاً مع قياس كل طلب", "API d'abord, requêtes chronométrées", "Сначала API, время каждого запроса", "Primero la API, todo cronometrado") },
+            { tag: "rules", label: loc("One dated file per project", "每个项目一份带日期的规则", "ملف مؤرّخ لكل مشروع", "Un fichier daté par projet", "Один датированный файл на проект", "Un archivo fechado por proyecto") },
+          ],
+        },
+      },
+      {
         title: loc("Any model, any tool", "任意模型，任意工具", "أي نموذج، أي أداة", "Tout modèle, tout outil", "Любая модель, любой инструмент", "Cualquier modelo, cualquier herramienta"),
         body: loc(
-          "The 24 skills are plain Markdown in English and Chinese, so any assistant that can read a file can follow them. Install relay as a Claude Code plugin, a Cursor rule, a ClawHub skill, an MCP server or a Docker image. Switching models later does not mean rewriting how your team works.",
-          "24 个技能都是中英双语的纯 Markdown，能读文件的助手就能照着做。relay 可以装成 Claude Code 插件、Cursor 规则、ClawHub 技能、MCP 服务或 Docker 镜像。以后换模型，也不用重写团队的工作方式。",
-          "المهارات الأربع والعشرون ملفات Markdown عادية بالإنجليزية والصينية، فيستطيع أي مساعد يقرأ ملفاً أن يتّبعها. ثبّت relay كإضافة Claude Code أو قاعدة Cursor أو مهارة ClawHub أو خادم MCP أو صورة Docker. وتغيير النموذج لاحقاً لا يعني إعادة كتابة طريقة عمل فريقك.",
-          "Les 24 skills sont de simples fichiers Markdown en anglais et en chinois : tout assistant capable de lire un fichier peut les suivre. Installez relay comme plugin Claude Code, règle Cursor, skill ClawHub, serveur MCP ou image Docker. Changer de modèle plus tard n'oblige pas à réécrire votre façon de travailler.",
-          "24 навыка — обычный Markdown на английском и китайском, поэтому им может следовать любой ассистент, умеющий читать файлы. Установите relay как плагин Claude Code, правило Cursor, навык ClawHub, MCP-сервер или Docker-образ. Смена модели не потребует переписывать рабочий процесс команды.",
-          "Las 24 skills son Markdown sencillo en inglés y chino, así que cualquier asistente que lea un archivo puede seguirlas. Instala relay como plugin de Claude Code, regla de Cursor, skill de ClawHub, servidor MCP o imagen Docker. Cambiar de modelo más adelante no obliga a reescribir cómo trabaja tu equipo.",
+          "The 25 skills are plain Markdown in English and Chinese, so any assistant that can read a file can follow them. Install Relay as a Claude Code plugin, a Cursor rule, a ClawHub skill, an MCP server or a Docker image. Switching models later does not mean rewriting how your team works.",
+          "25 个技能都是中英双语的纯 Markdown，能读文件的助手就能照着做。Relay 可以装成 Claude Code 插件、Cursor 规则、ClawHub 技能、MCP 服务或 Docker 镜像。以后换模型，也不用重写团队的工作方式。",
+          "المهارات الخمس والعشرون ملفات Markdown عادية بالإنجليزية والصينية، فيستطيع أي مساعد يقرأ ملفاً أن يتّبعها. ثبّت Relay كإضافة Claude Code أو قاعدة Cursor أو مهارة ClawHub أو خادم MCP أو صورة Docker. وتغيير النموذج لاحقاً لا يعني إعادة كتابة طريقة عمل فريقك.",
+          "Les 25 skills sont de simples fichiers Markdown en anglais et en chinois : tout assistant capable de lire un fichier peut les suivre. Installez Relay comme plugin Claude Code, règle Cursor, skill ClawHub, serveur MCP ou image Docker. Changer de modèle plus tard n'oblige pas à réécrire votre façon de travailler.",
+          "25 навыков — обычный Markdown на английском и китайском, поэтому им может следовать любой ассистент, умеющий читать файлы. Установите Relay как плагин Claude Code, правило Cursor, навык ClawHub, MCP-сервер или Docker-образ. Смена модели не потребует переписывать рабочий процесс команды.",
+          "Las 25 skills son Markdown sencillo en inglés y chino, así que cualquier asistente que lea un archivo puede seguirlas. Instala Relay como plugin de Claude Code, regla de Cursor, skill de ClawHub, servidor MCP o imagen Docker. Cambiar de modelo más adelante no obliga a reescribir cómo trabaja tu equipo.",
         ),
-        visual: { kind: "chips", chips: ["Claude Code", "Cursor", "ChatGPT", "Gemini", "Grok", "DeepSeek", "Muse", "ClawHub", "MCP", "Docker"], note: loc("One pack, 24 Markdown skills", "一套内容，24 个 Markdown 技能", "حزمة واحدة، 24 مهارة Markdown", "Un seul pack, 24 skills Markdown", "Один набор, 24 навыка в Markdown", "Un solo paquete, 24 skills en Markdown") },
+        visual: { kind: "chips", chips: ["Claude Code", "Cursor", "ChatGPT", "Gemini", "Grok", "DeepSeek", "Muse", "ClawHub", "MCP", "Docker"], note: loc("One pack, 25 Markdown skills", "一套内容，25 个 Markdown 技能", "حزمة واحدة، 25 مهارة Markdown", "Un seul pack, 25 skills Markdown", "Один набор, 25 навыков в Markdown", "Un solo paquete, 25 skills en Markdown") },
       },
       {
         title: loc("Red lines come first", "安全红线优先", "الخطوط الحمراء أولاً", "Les lignes rouges d'abord", "Сначала красные линии", "Primero, las líneas rojas"),
@@ -97,22 +116,22 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
     start: {
       intro: loc("Two lines in Claude Code, or one container for any MCP client.", "在 Claude Code 里两行命令，或者用一个容器接入任意 MCP 客户端。", "سطران في Claude Code، أو حاوية واحدة لأي عميل MCP.", "Deux lignes dans Claude Code, ou un conteneur pour tout client MCP.", "Две строки в Claude Code или один контейнер для любого MCP-клиента.", "Dos líneas en Claude Code, o un contenedor para cualquier cliente MCP."),
       steps: [
-        { title: loc("Install the plugin", "安装插件", "ثبّت الإضافة", "Installer le plugin", "Установите плагин", "Instala el plugin"), label: "Claude Code", code: "/plugin marketplace add InnoNestX/relay\n/plugin install relay@relay" },
+        { title: loc("Install the plugin", "安装插件", "ثبّت الإضافة", "Installer le plugin", "Установите плагин", "Instala el plugin"), label: "Claude Code", code: "/plugin marketplace add InnoNestX/Relay\n/plugin install relay@relay" },
         { title: loc("Start from a requirement, then score the run", "从一条需求开始，再给这次流程打分", "ابدأ من متطلب ثم قيّم التشغيل", "Partir d'une exigence, puis noter le run", "Начните с требования, затем оцените прогон", "Empieza con un requisito y luego puntúa la ejecución"), label: "Claude Code", code: "/relay-start <requirement>\n/relay-score" },
         { title: loc("Or run it as an MCP server", "或作为 MCP 服务运行", "أو شغّله كخادم MCP", "Ou le lancer comme serveur MCP", "Или запустите как MCP-сервер", "O ejecútalo como servidor MCP"), label: "Docker", code: "docker run -i --rm xuxuclassmate/relay:0.4.2" },
       ],
     },
     faq: [
       {
-        q: loc("Does relay run my tests by itself?", "relay 会自己跑测试吗？", "هل يشغّل relay اختباراتي بنفسه؟", "relay exécute-t-il mes tests tout seul ?", "relay сам запускает мои тесты?", "¿relay ejecuta mis pruebas por sí solo?"),
-        a: loc("No. relay is the rulebook and the scoring gate. The work is done by the assistant you plug it into, with whatever access you have given that assistant.", "不会。relay 是规则手册和打分门禁，真正干活的是你接入的助手，它能做什么取决于你给它的权限。", "لا. relay هو كتاب القواعد وبوّابة التقييم. أما العمل فينفّذه المساعد الذي تربطه به، وفق الصلاحيات التي منحتها له.", "Non. relay est le règlement et la porte de notation. Le travail est fait par l'assistant auquel vous le branchez, avec les accès que vous lui avez donnés.", "Нет. relay — это свод правил и гейт с оценкой. Работу выполняет подключённый ассистент с теми правами, которые вы ему дали.", "No. relay es el reglamento y la puerta de puntuación. El trabajo lo hace el asistente al que lo conectas, con los permisos que le hayas dado."),
+        q: loc("Does Relay run my tests by itself?", "Relay 会自己跑测试吗？", "هل يشغّل Relay اختباراتي بنفسه؟", "Relay exécute-t-il mes tests tout seul ?", "Relay сам запускает мои тесты?", "¿Relay ejecuta mis pruebas por sí solo?"),
+        a: loc("No. Relay is the rulebook and the scoring gate. The work is done by the assistant you plug it into, with whatever access you have given that assistant.", "不会。Relay 是规则手册和打分门禁，真正干活的是你接入的助手，它能做什么取决于你给它的权限。", "لا. Relay هو كتاب القواعد وبوّابة التقييم. أما العمل فينفّذه المساعد الذي تربطه به، وفق الصلاحيات التي منحتها له.", "Non. Relay est le règlement et la porte de notation. Le travail est fait par l'assistant auquel vous le branchez, avec les accès que vous lui avez donnés.", "Нет. Relay — это свод правил и гейт с оценкой. Работу выполняет подключённый ассистент с теми правами, которые вы ему дали.", "No. Relay es el reglamento y la puerta de puntuación. El trabajo lo hace el asistente al que lo conectas, con los permisos que le hayas dado."),
       },
       {
         q: loc("Can I change the pass mark?", "通过线能改吗？", "هل يمكنني تغيير حدّ النجاح؟", "Puis-je changer le seuil ?", "Можно ли изменить порог?", "¿Puedo cambiar el umbral?"),
         a: loc("Yes. PASS_SCORE in the config is 80 by default. Raise it for releases, lower it while the team is getting used to the flow.", "可以。配置里的 PASS_SCORE 默认是 80。发版时可以调高，团队还在适应时可以调低。", "نعم. القيمة الافتراضية لـ PASS_SCORE في الإعداد هي 80. ارفعها للإصدارات واخفضها ريثما يعتاد الفريق على السير.", "Oui. PASS_SCORE vaut 80 par défaut dans la configuration. Montez-le pour les versions, baissez-le le temps que l'équipe s'habitue.", "Да. PASS_SCORE в конфигурации по умолчанию равен 80. Поднимите его для релизов или снизьте, пока команда привыкает.", "Sí. PASS_SCORE vale 80 por defecto en la configuración. Súbelo para los lanzamientos o bájalo mientras el equipo se acostumbra."),
       },
       {
-        q: loc("Do I have to use all 24 skills?", "24 个技能都要用吗？", "هل يجب استخدام المهارات الـ24 كلها؟", "Faut-il utiliser les 24 skills ?", "Нужно ли использовать все 24 навыка?", "¿Tengo que usar las 24 skills?"),
+        q: loc("Do I have to use all 25 skills?", "25 个技能都要用吗？", "هل يجب استخدام المهارات الـ25 كلها؟", "Faut-il utiliser les 25 skills ?", "Нужно ли использовать все 25 навыков?", "¿Tengo que usar las 25 skills?"),
         a: loc("No. Each skill is its own Markdown file. Start with the supervisor and the scorecard, and add the others as you need them.", "不用。每个技能都是独立的 Markdown 文件，先用主管和评分卡，其余按需要再加。", "لا. كل مهارة ملف Markdown مستقل. ابدأ بالمشرف وبطاقة التقييم وأضف الباقي عند الحاجة.", "Non. Chaque skill est un fichier Markdown distinct. Commencez par le superviseur et la grille de notation, puis ajoutez les autres au besoin.", "Нет. Каждый навык — отдельный файл Markdown. Начните с супервайзера и карты оценки, остальные добавляйте по мере надобности.", "No. Cada skill es un archivo Markdown aparte. Empieza por el supervisor y la tabla de puntuación, y añade las demás cuando las necesites."),
       },
     ],

@@ -76,17 +76,17 @@ export const PRODUCTS: Product[] = [
   {
     slug: "relay",
     name: {
-      en: "relay",
-      zh: "relay",
-      ar: "relay",
-      fr: "relay",
-      ru: "relay",
-      es: "relay",
+      en: "Relay",
+      zh: "Relay",
+      ar: "Relay",
+      fr: "Relay",
+      ru: "Relay",
+      es: "Relay",
     },
     group: "AI / Agent",
-    updated: "2026-12-22",
+    updated: "2026-12-25",
     seo: {
-      title: "relay: a multi-agent dev and test workflow",
+      title: "Relay: a multi-agent dev and test workflow",
       description: "A model-agnostic multi-agent workflow for development and testing: a supervisor dispatches, specialists each own one write channel, a scoring gate checks it.",
     },
     tagline: {
@@ -120,12 +120,12 @@ export const PRODUCTS: Product[] = [
       {
         label: { en: "Skills", zh: "技能", ar: "المهارات", fr: "Skills", ru: "Навыки", es: "Skills" },
         value: {
-          en: "24 · Markdown",
-          zh: "24 个 · Markdown",
-          ar: "24 · Markdown",
-          fr: "24 · Markdown",
-          ru: "24 · Markdown",
-          es: "24 · Markdown",
+          en: "25 · Markdown",
+          zh: "25 个 · Markdown",
+          ar: "25 · Markdown",
+          fr: "25 · Markdown",
+          ru: "25 · Markdown",
+          es: "25 · Markdown",
         },
       },
       {
@@ -168,12 +168,12 @@ export const PRODUCTS: Product[] = [
     repo: "https://github.com/InnoNestX/Relay",
     cta: {
       label: {
-        en: "Install relay — all methods",
-        zh: "安装 relay — 所有方式",
-        ar: "ثبّت relay — كل الطرق",
-        fr: "Installer relay — toutes les méthodes",
-        ru: "Установить relay — все способы",
-        es: "Instalar relay — todos los métodos",
+        en: "Install Relay — all methods",
+        zh: "安装 Relay — 所有方式",
+        ar: "ثبّت Relay — كل الطرق",
+        fr: "Installer Relay — toutes les méthodes",
+        ru: "Установить Relay — все способы",
+        es: "Instalar Relay — todos los métodos",
       },
       note: {
         en: "Jump straight to Claude Code · Cursor · ChatGPT · Gemini · Grok · ClawHub · Docker. MIT · source & docs linked there.",
@@ -183,7 +183,7 @@ export const PRODUCTS: Product[] = [
         ru: "Сразу к Claude Code · Cursor · ChatGPT · Gemini · Grok · ClawHub · Docker. MIT · исходники и доки там.",
         es: "Ve directo a Claude Code · Cursor · ChatGPT · Gemini · Grok · ClawHub · Docker. MIT · código y docs ahí.",
       },
-      href: "https://innonestx.github.io/Relay/#install",
+      href: "https://innonestx.github.io/Relay/install.html",
     },
   },
   {

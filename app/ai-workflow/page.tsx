@@ -27,7 +27,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "A one-person test team run with AI — XuXuClassMate",
   description:
-    "A lead dispatches to role-split AI assistants across a 24-skill library, tied together by handoff rules, memory and safety redlines. Runs on any agent runtime.",
+    "A lead dispatches to role-split AI assistants across a 25-skill library, tied together by handoff rules, memory and safety redlines. Runs on any agent runtime.",
   path: "/ai-workflow",
 });
 
@@ -56,7 +56,7 @@ export default function AiWorkflowPage() {
                 label={{ en: "ClawHub downloads", zh: "ClawHub 下载量", ar: "تنزيلات ClawHub", fr: "Téléchargements ClawHub", ru: "Загрузки ClawHub", es: "Descargas de ClawHub" }}
               />
               <span className="inline-flex min-w-0 max-w-full items-center gap-2 rounded-full border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-2 text-[14px]">
-                <strong className="shrink-0 font-semibold tabular-nums text-ink">24</strong>
+                <strong className="shrink-0 font-semibold tabular-nums text-ink">25</strong>
                 <span className="min-w-0 truncate text-muted">
                   <T en="skills in the pack" zh="个技能收录在包里" ar="مهارة في الحزمة" fr="compétences dans le pack" ru="навыков в наборе" es="habilidades en el pack" />
                 </span>
@@ -325,7 +325,7 @@ export default function AiWorkflowPage() {
                 <T en="About me" zh="关于我" ar="نبذة عني" fr="À propos de moi" ru="Обо мне" es="Sobre mí" />
               </Link>
               <Link href="/products/relay" className="link-ap">
-                <T en="Install relay" zh="安装 relay" ar="ثبّت relay" fr="Installer relay" ru="Установить relay" es="Instalar relay" />
+                <T en="Install Relay" zh="安装 Relay" ar="ثبّت Relay" fr="Installer Relay" ru="Установить Relay" es="Instalar Relay" />
               </Link>
             </div>
           </Reveal>

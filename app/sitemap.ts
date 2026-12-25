@@ -11,10 +11,10 @@ export const dynamic = "force-static";
  * a date that moves on every deploy teaches Google to ignore all of them.
  */
 const PAGES: Record<string, string> = {
-  "/": "2026-12-22",
-  "/products": "2026-12-22",
+  "/": "2026-12-25",
+  "/products": "2026-12-25",
   "/about": "2026-12-22",
-  "/ai-workflow": "2026-12-22",
+  "/ai-workflow": "2026-12-25",
   "/notes": "2026-12-22",
   "/open-source": "2026-12-22",
   "/stats": "2026-12-22",

@@ -375,12 +375,12 @@ export const WF_HEADINGS: Record<string, Localized> = {
     es: "Líneas rojas de seguridad, sin excepciones",
   },
   skills: {
-    en: "The skill library: 24 skills, 9 groups",
-    zh: "技能库：24 个技能，9 个分组",
-    ar: "مكتبة المهارات: 24 مهارة، 9 مجموعات",
-    fr: "La bibliothèque de compétences : 24 compétences, 9 groupes",
-    ru: "Библиотека навыков: 24 навыка, 9 групп",
-    es: "La biblioteca de habilidades: 24 habilidades, 9 grupos",
+    en: "The skill library: 25 skills, 9 groups",
+    zh: "技能库：25 个技能，9 个分组",
+    ar: "مكتبة المهارات: 25 مهارة، 9 مجموعات",
+    fr: "La bibliothèque de compétences : 25 compétences, 9 groupes",
+    ru: "Библиотека навыков: 25 навыков, 9 групп",
+    es: "La biblioteca de habilidades: 25 habilidades, 9 grupos",
   },
   example: {
     en: "A requirement, end to end",
@@ -420,7 +420,7 @@ export const TOOLS: { name: string; icon: IconName }[] = [
   { name: "GrokBot", icon: "dispatch" },
 ];
 
-/* ---- The 24-skill library, grouped. Names kept as short role labels; the
+/* ---- The 25-skill library, grouped. Names kept as short role labels; the
    one-liner captures what each skill actually enforces. ---- */
 export const SKILL_GROUPS: {
   group: Localized;
@@ -563,6 +563,17 @@ export const SKILL_GROUPS: {
           fr: "Headless d'abord, preuve par cas, une table de verdict passe/échoue/bloqué — et finir le lot vite.",
           ru: "Сначала headless, доказательства по каждому кейсу, таблица вердиктов прошёл/нет/заблокирован — и быстрое завершение партии.",
           es: "Headless primero, evidencia por caso, una tabla de veredicto pasa/falla/bloqueado — y terminar el lote rápido.",
+        },
+      },
+      {
+        name: { en: "Fast test execution", zh: "快速执行", ar: "تنفيذ سريع للاختبار", fr: "Exécution rapide des tests", ru: "Быстрое выполнение тестов", es: "Ejecución rápida de pruebas" },
+        desc: {
+          en: "API first and pages only for what an API can't show, every request timed, and a protection list so parallel channels never end each other's data.",
+          zh: "接口优先，页面只补接口看不到的部分；每个请求都记录耗时；用保护列表保证并行通道不会结束彼此的数据。",
+          ar: "واجهة API أولاً والصفحات لما لا تُظهره فقط، وقياس زمن كل طلب، وقائمة حماية تمنع القنوات المتوازية من إنهاء بيانات بعضها.",
+          fr: "L'API d'abord, les pages seulement pour ce qu'elle ne montre pas, chaque requête chronométrée, et une liste de protection pour que les canaux parallèles ne ferment jamais les données d'un autre.",
+          ru: "Сначала API, страницы — только для того, чего API не покажет; время каждого запроса записывается, а список защиты не даёт параллельным каналам завершать чужие данные.",
+          es: "Primero la API y páginas solo para lo que no muestra, cada petición cronometrada y una lista de protección para que los canales paralelos no cierren los datos de otro.",
         },
       },
       {

@@ -10,7 +10,7 @@ QA Engineer · SDET。笔记本上绿灯、真机上白屏的那种事，我当�
 
 ## 现场
 
-**产品。** 需求进、评审后的用例出——生成器会给自己的初稿打分，不够就改写再评。达梦、瀚高、人大金仓、TiDB 打成开箱即用的镜像，pull 下来就能测，用完扔掉。Lyra 是能点进去看的 QA 报告门户：真实的 Playwright 报告，加上走完整条业务、覆盖 300 多个接口的 JMeter 压测。Open Stats Gateway 把 Docker Hub、ClawHub、GitHub 的公开统计收成一个 API。relay 是一个人带一队助手时那套不准「顺手做了」的流程。
+**产品。** 需求进、评审后的用例出——生成器会给自己的初稿打分，不够就改写再评。达梦、瀚高、人大金仓、TiDB 打成开箱即用的镜像，pull 下来就能测，用完扔掉。Lyra 是能点进去看的 QA 报告门户：真实的 Playwright 报告，加上走完整条业务、覆盖 300 多个接口的 JMeter 压测。Open Stats Gateway 把 Docker Hub、ClawHub、GitHub 的公开统计收成一个 API。Relay 是一个人带一队助手时那套不准「顺手做了」的流程。
 
 **笔记。** 性能要写成验收句：谁、哪台设备、哪种网络、哪个分位。Playwright 红了先分类，不准重跑到绿。权限不看按钮藏没藏，看用别人的 ID 打接口是不是 200。
 

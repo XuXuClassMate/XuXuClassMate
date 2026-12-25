@@ -169,7 +169,7 @@ export default async function ProductPage({
               </p>
             </Reveal>
             <Reveal className={i % 2 === 1 ? "md:order-1" : ""}>
-              <FeatureVisual visual={f.visual} index={i} label={`${p.slug} · 0${i + 1}`} />
+              <FeatureVisual visual={f.visual} index={i} label={`${p.slug === "relay" ? p.name.en : p.slug} · 0${i + 1}`} />
             </Reveal>
           </div>
         </section>
