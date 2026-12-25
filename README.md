@@ -21,7 +21,7 @@
 
 ### About
 
-I explore **automation testing**, **test development**, and **software quality engineering** — and build the tools I wish existed: intelligent test-case generation, pullable test-database Docker images, and a Docker Hub Analytics API. Lately that means integrating AI more deeply into test design, execution, and quality analysis, and working alongside **Claude** to push the boundaries of **open-source models**.
+I explore **automation testing**, **test development**, and **software quality engineering** — and build the tools I wish existed: multi-agent dev + test workflows, scheduled production inspection, intelligent test-case generation, pullable test-database Docker images, and a Docker Hub stats API. Lately that means integrating AI more deeply into test design, execution, and quality analysis, and working alongside **Claude** to push the boundaries of **open-source models**.
 
 - 🎯 Focused on **business-driven testing**, engineering efficiency, and personal OKRs
 - 🔭 Currently: shipping AI testing tools and measuring them in the open
@@ -32,7 +32,7 @@ I explore **automation testing**, **test development**, and **software quality e
 
 <br/>
 
-`Quality Engineering` · `Test Automation` · `AI Test Generation` · `Docker` · `REST APIs` · `Open-source Models`
+`Quality Engineering` · `Test Automation` · `AI Test Generation` · `Multi-agent Workflows` · `Playwright` · `Docker` · `REST APIs` · `Open-source Models`
 
 </details>
 
@@ -53,10 +53,15 @@ I explore **automation testing**, **test development**, and **software quality e
 
 | Project | What it does |
 | :--- | :--- |
+| **[Relay](https://github.com/InnoNestX/Relay)**<br><sub>AI agents · MCP</sub> | Multi-agent dev + test workflow with a scoring gate every delivery must pass |
+| **[Lookout](https://github.com/InnoNestX/lookout)**<br><sub>Playwright · Monitoring</sub> | Scheduled production inspection, i18n audit and API checks, with reports and alerts |
+| **[NestGate](https://github.com/InnoNestX/NestGate)**<br><sub>Local AI · Mac</sub> | Private ChatGPT on your own Mac, with optional remote access and no Docker |
+| **[BoostPlugins](https://github.com/InnoNestX/BoostPlugins)**<br><sub>LLM · Python</sub> | Inference-time math, code and instruction-check plugins for any OpenAI-compatible LLM |
 | **[AI Test Case Generator](https://github.com/InnoNestX/testcase-generator)**<br><sub>AI · Test design</sub> | Multimodal requirements → reviewable, structured test cases |
 | **[Test DB Docker Suite](https://hub.docker.com/u/xuxuclassmate)**<br><sub>Docker · Test infrastructure</sub> | Ready-to-run database images for QA and development |
-| **[Docker Hub API Gateway](https://github.com/InnoNestX/docker-hub-pull-counter)**<br><sub>REST API · SVG stats</sub> | REST + SVG stats cards for Docker Hub |
+| **[Open Stats Gateway](https://open.xuxuclassmate.com)**<br><sub>REST API · SVG stats</sub> | Docker Hub stats API, embeddable SVG cards and badges |
 | **[GlobalPulse](https://github.com/InnoNestX/GlobalPulse)**<br><sub>Cloudflare · Agents</sub> | Scheduled market-intelligence briefings on Cloudflare |
+| **[Custom Mail](https://github.com/InnoNestX/Custom-Mail)**<br><sub>Cloudflare Workers · Email</sub> | Private web mail console with Markdown compose and send history |
 
 ---
 
@@ -73,10 +78,10 @@ I explore **automation testing**, **test development**, and **software quality e
 </a>
 
 <a href="https://hub.docker.com/u/xuxuclassmate">
-  <img height="165" src="https://docker-hub-pull-counter.vercel.app/api/docker-stats?username=xuxuclassmate" alt="Docker Hub pull statistics for xuxuclassmate" />
+  <img height="165" src="https://open.xuxuclassmate.com/api/docker-stats?username=xuxuclassmate" alt="Docker Hub pull statistics for xuxuclassmate" />
 </a>
 
-<sub>🐳 Powered by my own Docker Hub Analytics API</sub>
+<sub>🐳 Powered by my own <a href="https://open.xuxuclassmate.com">Open Stats Gateway</a></sub>
 
 </div>
 
