@@ -54,14 +54,12 @@ I explore **automation testing**, **test development**, and **software quality e
 | Project | What it does |
 | :--- | :--- |
 | **[Relay](https://github.com/InnoNestX/Relay)**<br><sub>AI agents · MCP</sub> | Multi-agent dev + test workflow with a scoring gate every delivery must pass |
-| **[Lookout](https://github.com/InnoNestX/lookout)**<br><sub>Playwright · Monitoring</sub> | Scheduled production inspection, i18n audit and API checks, with reports and alerts |
 | **[NestGate](https://github.com/InnoNestX/NestGate)**<br><sub>Local AI · Mac</sub> | Private ChatGPT on your own Mac, with optional remote access and no Docker |
-| **[BoostPlugins](https://github.com/InnoNestX/BoostPlugins)**<br><sub>LLM · Python</sub> | Inference-time math, code and instruction-check plugins for any OpenAI-compatible LLM |
 | **[AI Test Case Generator](https://github.com/InnoNestX/testcase-generator)**<br><sub>AI · Test design</sub> | Multimodal requirements → reviewable, structured test cases |
-| **[Test DB Docker Suite](https://hub.docker.com/u/xuxuclassmate)**<br><sub>Docker · Test infrastructure</sub> | Ready-to-run database images for QA and development |
-| **[Open Stats Gateway](https://open.xuxuclassmate.com)**<br><sub>REST API · SVG stats</sub> | Docker Hub stats API, embeddable SVG cards and badges |
-| **[GlobalPulse](https://github.com/InnoNestX/GlobalPulse)**<br><sub>Cloudflare · Agents</sub> | Scheduled market-intelligence briefings on Cloudflare |
-| **[Custom Mail](https://github.com/InnoNestX/Custom-Mail)**<br><sub>Cloudflare Workers · Email</sub> | Private web mail console with Markdown compose and send history |
+| **[Lookout](https://github.com/InnoNestX/lookout)**<br><sub>Playwright · Monitoring</sub> | Scheduled production inspection, i18n audit and API checks, with reports and alerts |
+| **[BoostPlugins](https://github.com/InnoNestX/BoostPlugins)**<br><sub>LLM · Python</sub> | Inference-time math, code and instruction-check plugins for any OpenAI-compatible LLM |
+
+<sub>Also: [Test DB Docker Suite](https://hub.docker.com/u/xuxuclassmate) · [Open Stats Gateway](https://open.xuxuclassmate.com) · [GlobalPulse](https://github.com/InnoNestX/GlobalPulse) · [Custom Mail](https://github.com/InnoNestX/Custom-Mail) — and contributing to Apache Burr, Hamilton and Fesod.</sub>
 
 ---
 
