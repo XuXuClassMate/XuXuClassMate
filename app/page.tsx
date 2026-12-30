@@ -94,12 +94,12 @@ export default function Home() {
             </h2>
             <p className="lead mt-5 max-w-[60ch]">
               <T
-                en="A QA Engineer & SDET's toolbox — AI testing tools, developer infrastructure, agent skills, and the services that run them. Built in the open, measured live."
-                zh="一位 QA 工程师 / SDET 的工具箱——AI 测试工具、开发者基础设施、智能体技能，以及支撑它们运行的服务。开放构建，实时度量。"
-                ar="صندوق أدوات مهندس جودة و SDET — أدوات اختبار بالذكاء الاصطناعي، وبنية تحتية للمطوّرين، ومهارات وكلاء، والخدمات التي تشغّلها. بُني علناً، ويُقاس مباشرةً."
-                fr="La boîte à outils d'un ingénieur QA & SDET — outils de test IA, infrastructure développeur, compétences d'agent, et les services qui les font tourner. Construit au grand jour, mesuré en direct."
-                ru="Набор инструментов QA-инженера и SDET — ИИ-инструменты тестирования, инфраструктура разработки, навыки агентов и сервисы, которые их запускают. Создано открыто, измеряется вживую."
-                es="La caja de herramientas de un ingeniero QA y SDET — herramientas de prueba con IA, infraestructura para desarrolladores, habilidades de agente y los servicios que las ejecutan. Construido en abierto, medido en vivo."
+                en="A Test development engineer's toolbox — AI testing tools, developer infrastructure, agent skills, and the services that run them. Built in the open, measured live."
+                zh="一位 测试开发工程师 的工具箱——AI 测试工具、开发者基础设施、智能体技能，以及支撑它们运行的服务。开放构建，实时度量。"
+                ar="صندوق أدوات مهندس تطوير اختبارات — أدوات اختبار بالذكاء الاصطناعي، وبنية تحتية للمطوّرين، ومهارات وكلاء، والخدمات التي تشغّلها. بُني علناً، ويُقاس مباشرةً."
+                fr="La boîte à outils d'un ingénieur en développement de tests — outils de test IA, infrastructure développeur, compétences d'agent, et les services qui les font tourner. Construit au grand jour, mesuré en direct."
+                ru="Набор инструментов инженера по разработке тестов — ИИ-инструменты тестирования, инфраструктура разработки, навыки агентов и сервисы, которые их запускают. Создано открыто, измеряется вживую."
+                es="La caja de herramientas de un ingeniero de desarrollo de pruebas — herramientas de prueba con IA, infraestructura para desarrolladores, habilidades de agente y los servicios que las ejecutan. Construido en abierto, medido en vivo."
               />
             </p>
           </Reveal>

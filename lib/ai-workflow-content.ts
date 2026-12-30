@@ -2,8 +2,8 @@ import type { Localized } from "@/components/i18n";
 import type { IconName } from "@/components/icons";
 
 export const WF_SUMMARY: Localized = {
-  en: "Instead of one do-everything assistant, the work is split across a lead, test execution, defects, notifications, code, and docs — tied together by a role chart, handoff rules, long-term memory, and safety redlines. One QA engineer runs it like a small team, stepping in only at the key decisions.",
-  zh: "把一个“什么都做”的 AI 助手，拆成主管、测试执行、缺陷管理、通知、编码、文档各管一摊，用分工表、交接规则、长期记忆与安全红线串起来。一名 QA 工程师像带一支小团队一样跑完全流程，只在关键节点拍板。",
+  en: "Instead of one do-everything assistant, the work is split across a lead, test execution, defects, notifications, code, and docs — tied together by a role chart, handoff rules, long-term memory, and safety redlines. One test development engineer runs it like a small team, stepping in only at the key decisions.",
+  zh: "把一个“什么都做”的 AI 助手，拆成主管、测试执行、缺陷管理、通知、编码、文档各管一摊，用分工表、交接规则、长期记忆与安全红线串起来。一名 测试开发工程师像带一支小团队一样跑完全流程，只在关键节点拍板。",
   ar: "بدلاً من مساعد واحد يفعل كل شيء، يُوزَّع العمل على مشرف وتنفيذ اختبار وعيوب وإشعارات وبرمجة وتوثيق — مربوطة بجدول أدوار وقواعد تسليم وذاكرة طويلة المدى وخطوط أمان حمراء. مهندس جودة واحد يديرها كفريق صغير، ويتدخّل فقط عند القرارات الرئيسية.",
   fr: "Au lieu d'un assistant qui fait tout, le travail est réparti entre un superviseur, l'exécution des tests, les défauts, les notifications, le code et la doc — reliés par une table des rôles, des règles de passation, une mémoire long terme et des lignes rouges de sécurité. Un seul ingénieur QA le pilote comme une petite équipe, n'intervenant qu'aux décisions clés.",
   ru: "Вместо одного «универсального» ассистента работа распределена между руководителем, исполнением тестов, дефектами, уведомлениями, кодом и документами — связанными таблицей ролей, правилами передачи, долговременной памятью и красными линиями безопасности. Один QA-инженер управляет этим как небольшой командой, вмешиваясь только в ключевых решениях.",

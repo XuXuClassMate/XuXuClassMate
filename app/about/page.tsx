@@ -10,9 +10,9 @@ import { CAPABILITIES, AI_ROLES, AI_HUMAN_NOTE, OUTPUTS } from "@/lib/about-cont
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "About: QA engineer and SDET — XuXuClassMate",
+  title: "About: Test development engineer — XuXuClassMate",
   description:
-    "QA Engineer and SDET focused on test automation, AI testing, and shipping quality tools that run in production.",
+    "Test development engineer focused on test automation, AI testing, and shipping quality tools that run in production.",
   path: "/about",
 });
 
@@ -119,12 +119,12 @@ export default function AboutPage() {
             </h1>
             <p className="lead mx-auto mt-5 max-w-[46ch]">
               <T
-                en="I'm a QA Engineer and SDET building AI testing tools and the infrastructure to run them — test automation, API and performance testing, Docker test environments, and AI test generation."
-                zh="我是一名 QA 工程师与 SDET，构建 AI 测试工具及其运行所需的基础设施——测试自动化、接口与性能测试、Docker 测试环境，以及 AI 测试生成。"
-                ar="أنا مهندس جودة و SDET أبني أدوات اختبار بالذكاء الاصطناعي والبنية التي تشغّلها — أتمتة الاختبار، واختبار الواجهات والأداء، وبيئات اختبار Docker، وتوليد الاختبارات بالذكاء الاصطناعي."
+                en="I'm a Test development engineer building AI testing tools and the infrastructure to run them — test automation, API and performance testing, Docker test environments, and AI test generation."
+                zh="我是一名 测试开发工程师，构建 AI 测试工具及其运行所需的基础设施——测试自动化、接口与性能测试、Docker 测试环境，以及 AI 测试生成。"
+                ar="أنا مهندس تطوير اختبارات أبني أدوات اختبار بالذكاء الاصطناعي والبنية التي تشغّلها — أتمتة الاختبار، واختبار الواجهات والأداء، وبيئات اختبار Docker، وتوليد الاختبارات بالذكاء الاصطناعي."
                 fr="Je suis ingénieur QA et SDET : je construis des outils de test IA et l'infrastructure pour les faire tourner — automatisation des tests, tests d'API et de performance, environnements de test Docker et génération de tests par IA."
                 ru="Я QA-инженер и SDET, создаю ИИ-инструменты тестирования и инфраструктуру для их запуска — автоматизация тестов, тестирование API и производительности, тестовые среды Docker и генерация тестов ИИ."
-                es="Soy ingeniero QA y SDET: construyo herramientas de prueba con IA y la infraestructura para ejecutarlas — automatización de pruebas, pruebas de API y rendimiento, entornos de prueba Docker y generación de pruebas con IA."
+                es="Soy ingeniero de desarrollo de pruebas: construyo herramientas de prueba con IA y la infraestructura para ejecutarlas — automatización de pruebas, pruebas de API y rendimiento, entornos de prueba Docker y generación de pruebas con IA."
               />
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">

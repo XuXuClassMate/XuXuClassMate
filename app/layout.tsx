@@ -28,7 +28,7 @@ const JSON_LD = {
       "@type": "Person",
       "@id": PERSON_ID,
       name: SITE_NAME,
-      jobTitle: "QA Engineer · SDET",
+      jobTitle: "Test Development Engineer",
       url: SITE_URL,
       sameAs: [
         "https://github.com/XuXuClassMate",

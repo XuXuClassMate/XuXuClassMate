@@ -91,12 +91,12 @@ const COLS: {
 ];
 
 const TAGLINE: Localized = {
-  en: "QA Engineer · SDET · AI Testing.",
-  zh: "QA 工程师 · SDET · AI 测试",
-  ar: "مهندس جودة · SDET · اختبار بالذكاء الاصطناعي",
-  fr: "Ingénieur QA · SDET · Tests IA",
-  ru: "QA-инженер · SDET · AI-тестирование",
-  es: "Ingeniero QA · SDET · Pruebas con IA",
+  en: "Test Development Engineer · AI Testing.",
+  zh: "测试开发工程师 · AI 测试",
+  ar: "مهندس تطوير اختبارات · اختبار بالذكاء الاصطناعي",
+  fr: "Ingénieur en développement de tests · Tests IA",
+  ru: "Инженер по разработке тестов · AI-тестирование",
+  es: "Ingeniero de desarrollo de pruebas · Pruebas con IA",
 };
 
 /** 版权行右侧短句，与 Data / Demo / Watch 页脚一致 */

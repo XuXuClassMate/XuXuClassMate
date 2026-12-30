@@ -4,7 +4,7 @@
 
 [www.xuxuclassmate.com](https://www.xuxuclassmate.com)
 
-QA Engineer · SDET. A green laptop and a blank iPhone is a defect, not “polish”.
+Test Development Engineer. A green laptop and a blank iPhone is a defect, not “polish”.
 
 This site is the shop floor: tools that already shipped, test databases you can pull, and how I test — including how I stop AI from inventing oracles. The numbers are live. They are not a slide.
 

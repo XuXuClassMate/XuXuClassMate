@@ -45,7 +45,7 @@ export async function GET() {
           Test cases your team can actually review.
         </div>
         <div style={{ display: "flex", marginTop: 40, fontSize: 30, color: "#6e6e73" }}>
-          XuXuClassMate · QA Engineer · SDET · AI testing
+          XuXuClassMate · Test Development Engineer · AI testing
         </div>
       </div>
     ),

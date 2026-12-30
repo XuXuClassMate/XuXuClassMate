@@ -4,7 +4,7 @@
 
 [www.xuxuclassmate.com](https://www.xuxuclassmate.com)
 
-QA Engineer · SDET。笔记本上绿灯、真机上白屏的那种事，我当缺陷报，不当「体验优化」。
+Test Development Engineer。笔记本上绿灯、真机上白屏的那种事，我当缺陷报，不当「体验优化」。
 
 这个站点是工作现场：已经交出去的工具、能拉取的测试库、以及我怎么测、怎么拦 AI 胡说。数字是活的，不写在 PPT 上。
 

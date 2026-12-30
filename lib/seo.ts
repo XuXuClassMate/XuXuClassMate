@@ -4,7 +4,7 @@ export const SITE_NAME = "XuXuClassMate";
 export const SITE_URL = "https://www.xuxuclassmate.com";
 export const SITE_TITLE = "XuXuClassMate — AI testing tools for QA teams";
 export const SITE_DESCRIPTION =
-  "Turn requirements into structured, reviewable test cases, and run them on pullable test databases. QA Engineer · SDET · AI testing.";
+  "Turn requirements into structured, reviewable test cases, and run them on pullable test databases. Test Development Engineer · AI testing.";
 
 /** Stable id of the author node declared once in the root layout's JSON-LD. */
 export const PERSON_ID = `${SITE_URL}/#person`;
