@@ -13,7 +13,7 @@
 &nbsp;
 [![ClawHub profile](https://img.shields.io/badge/ClawHub-0071E3?style=flat-square&logoColor=white)](https://clawhub.ai/xuxuclassmate)
 
-**QA Engineer & SDET building AI-powered testing tools in the open.**
+**Test development engineer building AI-powered testing tools in the open.**
 
 </div>
 
