@@ -63,6 +63,15 @@ for (const slug of ["automation-framework", "custom-mail", "fullstack-e2e", "tra
   MOVED[`products/${slug}`] = MOVED[`work/${slug}`];
 }
 
+// Search Console 404 示例:/products/relayrelay、/products/globalpulseGlobalPulse
+// —— slug 与产品名被拼成了一个地址。送回对应产品页,而不是 404。
+for (const [bad, slug] of [
+  ["relayrelay", "relay"],
+  ["relayRelay", "relay"],
+  ["globalpulseGlobalPulse", "globalpulse"],
+  ["globalpulseglobalpulse", "globalpulse"],
+]) MOVED[`products/${bad}`] = `/products/${slug}`;
+
 const forms = (path) => [path, `${path}/`, `${path}.html`];
 const fixed = [];
 const add = (from, to) => fixed.push(`${from} ${to} 301`);
